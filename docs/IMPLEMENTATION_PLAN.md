@@ -222,7 +222,7 @@ Every phase of every release, in one table. A release adds its phases at the end
 | P6 | Treatment management UI | `docs/phases/P6-treatment-ui/` | 1.0 | P2 | Done |
 | P7 | Home screen and reminder check | `docs/phases/P7-home/` | 1.0 | P2 | Done |
 | P8 | Integration and v1.0 | `docs/phases/P8-integration/` | 1.0 | P5, P6, P7 | Done |
-| P9 | Spanish translation and v1.1 | `docs/phases/P9-spanish/` | 1.1 | P8 | Ready |
+| P9 | Spanish translation and v1.1 | `docs/phases/P9-spanish/` | 1.1 | P8 | In progress |
 
 1.0's phases:
 
