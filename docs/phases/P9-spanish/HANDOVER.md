@@ -25,11 +25,12 @@ Start or continue phase P9 (Spanish translation and v1.1) of the pills reminder.
 
 ## Current state
 
-T1 is done: every text has its Spanish in `values-es/`, `localeFilters` holds `en` and `es`, and the build fails on a missing or extra Spanish text, a missing plural form or a placeholder of another type. `TranslationsTest` checks what Lint doesn't. Not yet checked on a device: T2 measures the app's language on both, and the settings' Spanish names are still the ones P7 read, with two texts left generic until then (Decisions, 29 Nov).
+T1–T3 are done. The app is in Spanish on a Spanish phone, follows Android's language setting for the app, and its Reminders category's name follows each change when the app opens. T2 found that **HyperOS has no menu to Android's language screen for an app**, though the screen itself works on the phone ("Measurements (T2)"). The user decided on a Language line in Settings that opens that screen (Decisions, 29 Nov): the specification, the plan and the SPEC change first, then it is built as a new task.
 
 ## Next steps
 
-1. T2, with the emulator and the phone, and the user for HyperOS's language setting. Add `generateLocaleConfig = true` in `androidResources` and `res/resources.properties` (`unqualifiedResLocale=en`); read the generated config and the merged manifest (exactly `en` and `es`, or stop and ask). Then SPEC §4.3.4's four measurements, and §4.3.5's reminder and channel name after a change with the process alive, on both devices; then the settings' names §4.3.6 still lacks, on the phone. Record it all here.
+1. The SPEC change for the Language line (`phase-docs`, "SPEC change during implementation"): specification v0.16 (`NF-12`, §6's Settings, Q28), plan v0.13 (`D-19`, P9's summary), then P9 SPEC v0.3 with a new T4 for it and T4–T10 renumbered T5–T11. Then merge `main` into this branch.
+2. The new T4: the Language line in Settings, with its tests, and checked on the phone.
 
 ## Tasks
 
@@ -38,8 +39,8 @@ The task IDs come from SPEC.md §7.
 | Task | Status | Notes |
 |---|---|---|
 | T1 | Done | The Spanish files, `TranslationsTest` (8 tests, 10 deliberate bugs caught), Lint's checks shown to fail (5 bugs) |
-| T2 | To do | The app's language measured on both devices; the settings' Spanish names |
-| T3 | To do | The channel's name at app open, if T2 shows it's needed |
+| T2 | Done | Measured on both devices ("Measurements (T2)"); HyperOS has no menu to the language screen, so the SPEC changes (Decisions) |
+| T3 | Done | The `APP_OPEN` reconcile prepares the shade; `RemindersTest` +2 tests, 3 deliberate bugs caught; checked on the emulator and the phone |
 | T4 | To do | Gallery in Spanish: Home, Settings, Take |
 | T5 | To do | Gallery in Spanish: Treatments, Treatment, the editors; the phone once |
 | T6 | To do | The user's review of the wording |
@@ -59,9 +60,32 @@ Anything decided during implementation that isn't in SPEC.md, or that changes it
 | 2026-11-29 | Two counts follow a colon, not the table's "5 registradas": `home_row_progress_no_end` is "%1$s · registradas: %2$s · sin fin", `treatment_progress_no_end` "Tomadas u omitidas: %1$s · sin fin". UI text, so no SPEC change; for the user's review in T6. | They are strings, not plurals, so "5 registradas" would read "1 registradas"; a plural would need a code change, which `NF-8` rules out for a translation. After a colon the word agrees with any count (SPEC §4.3.2's rule). |
 | 2026-11-29 | The debug build's `app_name` is `translatable="false"` too, and only `strings_debug.xml` has `tools:ignore="MissingTranslation"`. | The same name in both languages, like the app's; the debug tools' texts stay English (`NF-11`). Without the ignore, Lint found 35 `MissingTranslation` errors in the debug texts. |
 | 2026-11-29 | Until T2: `settings_notifications_no_pop_up` names the category's pop-up generically ("haz que la categoría Recordatorios aparezca en pantalla"), `settings_battery_hyperos` names HyperOS's battery saver in lower case, and `settings_autostart` is "Autoinicio". | SPEC §4.3.6: T2 reads the phone's names for these. |
+| 2026-11-29 | From T2: `settings_autostart` is "Autoinicio en segundo plano", the title of HyperOS's Autostart list, and `settings_battery_hyperos` names its "Configuraciones de segundo plano", the heading of the app's battery saver page. `settings_notifications_no_pop_up` stays generic: the sentence shows on stock Android too, where the setting has another name (SPEC §4.3.6). | Read on the phone ("Measurements (T2)"). |
+| 2026-11-29 | **HyperOS has no menu to Android's language screen for an app** (T2). The user decided: Settings gets a Language line whose button opens that screen (`Settings.ACTION_APP_LOCALE_SETTINGS`); the app chooses and stores no language itself. Changes `NF-12` and its Q24, and plan `D-19`; a SPEC change and a new task, before the rest. | SPEC §4.3.4: "If it doesn't, the phase stops: the user decides again". The screen opened with the intent works on the phone; only HyperOS's menus don't reach it (the user looked). Options offered: this button, the app's own picker (`LocaleManager`), or no choice. |
+| 2026-11-29 | T3: the `APP_OPEN` reconcile prepares the shade (`Reminders.reconcile`); `Reconciler.kt`'s comment on `ReconcileTrigger` says so. | T2: the process survives a change of language on both devices, so `Reminders.start()`'s one `prepare()` left the category in the old language. Since a change rebuilds the activity, whose `onStart` reconciles with `APP_OPEN`, the name now changes at once when the app is in front. |
+| 2026-11-29 | Finding, no change: with `set-app-locales fr`, the phone shows Spanish, the emulator English. | Android puts the app's languages before the phone's: on the phone `[fr]` falls back to the phone's Spanish, on the emulator to its English. `NF-12`'s "English for any other language" holds for the phone's own language; Android's setting for the app offers only English and Spanish. |
+
+## Measurements (T2)
+
+2026-11-29. **Emulator:** `PillsReminder_API_36`, Android 16, English (US) system. **Phone:** POCO F3, Android 13, HyperOS `OS1.0.6.0.TKHEUXM`, Spanish system, wireless debugging; the debug app freshly installed (it wasn't on the phone), its notifications allowed at the first launch. The app's language set with `cmd locale set-app-locales`, and put back to `[]` on both; the test treatments deleted.
+
+| # | Emulator | Phone |
+|---|---|---|
+| Locale config | `generateLocaleConfig` with `unqualifiedResLocale=en`: the merged manifest has `android:localeConfig="@xml/_generated_res_locale_config"`, which lists exactly `en` and `es` (default `en`; AGP also writes an `xml-v35` copy without the default). D-19 holds as written. | — |
+| A change of language, app on screen | Home redraws at once ("Next takes" to "Próximas tomas"); **the process survives** (same pid). | The same. |
+| The category's name, before T3 | Stayed "Reminders" after the change, also with the app opened again; "Recordatorios" only after `end_process` and a launch. | — (T3 was built first) |
+| The category's name, with T3 | "Recordatorios" at once after the change, and back to "Reminders" with the language reset. | The same: "Reminders" after `en`, "Recordatorios" after the app opened in Spanish. |
+| A reminder posted after a change, same process | In the new language: "2 tomas pendientes", actions "Tomada", "Posponer", "Omitir". | The same: "1 take due" in English, then "1 toma pendiente", "Tomada", "Posponer", "Omitir". |
+| Reminders already in the shade | Keep their language after a change, also after the app opens (Q26). | The same. |
+| `fr` | English, the date picker's texts too ("Change to previous month"). | Spanish: Android falls back to the phone's language (Decisions). |
+| The date picker in Spanish | Rebuilt open, in Spanish: "Fecha", the app's headline "dom 29 nov", Material's "Cambiar al mes anterior", "Cambiar al modo de introducción de texto", day cells "Domingo, 1 de noviembre de 2026"; weeks from Sunday (US region). | — |
+| Android's language screen for the app | `ACTION_APP_LOCALE_SETTINGS` opens `com.android.settings/.localepicker.AppLocalePickerActivity`: "Suggested" Español, "System default", English, Spanish's regions. "System default" there set `[]`. Reached in Settings › System › Languages › App languages. | The same activity, "Idioma de la aplicación": "Predeterminado del sistema", "Español (España)", English, Español. English opens its regions; "United Kingdom" set `[en-GB]`, and the app opened in English. **No HyperOS menu leads to it** (the user looked). |
+| The settings' Spanish names (§4.3.6) | — | HyperOS's battery page for the app (through the battery request's chooser, "Batería y rendimiento", `com.miui.powerkeeper/.ui.HiddenAppsConfigActivity`): headed "Configuraciones de segundo plano", choices "Sin restricciones", "Ahorro de batería (recomendado)", … Left unchanged. The Autostart list's title, "Autoinicio en segundo plano", is P7's. |
+| Installing the debug app | — | Refused three times with `INSTALL_FAILED_USER_RESTRICTED`: HyperOS's prompt (`com.miui.securitycenter/…AdbInstallActivity`) closed itself within 50 ms. The debug app was on HyperOS's list of apps blocked from installing over USB debugging; the user removed it, and the install worked. |
 
 ## Known issues
 
+- **For the skills review** (`phase-close`): the `phone` skill's install pitfalls could add HyperOS's list of apps blocked from installing over USB debugging, which gives `INSTALL_FAILED_USER_RESTRICTED` with its prompt closing at once (T2).
 - **For the skills review** (`phase-close`): the Write and Edit tools write a ` ` typed in a file's text as the raw character (bytes `C2 A0`). In the Spanish XML, Android reads it the same, but the files no longer read like the English ones, and a bugs file's `old` text with the escape no longer matched. T1 wrote the escapes back with a scratchpad script, and wrote `Char(0xA0)` in Kotlin. CLAUDE.md's "Environment" could say so.
 
 - From earlier phases: AGP's Gradle 10 deprecation notice and ktlint's `sun.misc.Unsafe` warnings on JDK 25 are harmless (P1).
@@ -79,6 +103,12 @@ None: no earlier phase left anything for P9, and P9 leaves nothing for later.
 ## Session log
 
 Newest first.
+
+### 2026-11-29 (T2, T3)
+
+- Done: T2's measurements on both devices ("Measurements (T2)"); `generateLocaleConfig` and `res/resources.properties`; two settings' Spanish names. T3: the `APP_OPEN` reconcile prepares the shade, with two `RemindersTest` tests. `./gradlew build` passes: `:app` 270 tests, `:core` 177.
+- Deliberate bugs, T3 (3 of 3 caught): `open-not-preparing` by the opening-the-app test; `every-reconcile-preparing` and `wrong-trigger-preparing` (`APP_START`) by the no-other-reconcile test, the opening-the-app test, the starting-twice test and the observer test.
+- Notes: HyperOS has no menu to Android's language screen for an app; the user chose a Language line in Settings (Decisions). The SPEC change comes next.
 
 ### 2026-11-29 (T1)
 

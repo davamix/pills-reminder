@@ -30,12 +30,12 @@
     <string name="settings_battery">Optimización de batería</string>
     <string name="settings_battery_ok">Desactivada para esta aplicación.</string>
     <string name="settings_battery_missing">Activada: Android puede retrasar los recordatorios. Desactivarla no gasta batería: la aplicación solo se ejecuta para avisar.</string>
-    <string name="settings_battery_hyperos">Esto también pone en Sin restricciones el ahorro de batería de HyperOS para esta aplicación.</string>
+    <string name="settings_battery_hyperos">Esto también pone las Configuraciones de segundo plano de HyperOS en Sin restricciones para esta aplicación.</string>
 
     <string name="settings_hyperos_heading">HyperOS</string>
     <string name="settings_hyperos_intro">La aplicación no puede leer estos ajustes. Revisa cada uno y márcalo como hecho.</string>
-    <string name="settings_autostart">Autoinicio</string>
-    <string name="settings_autostart_text">Activa el Autoinicio, para que los recordatorios vuelvan justo después de actualizar la aplicación. Busca %1$s en la lista.</string>
+    <string name="settings_autostart">Autoinicio en segundo plano</string>
+    <string name="settings_autostart_text">Activa el Autoinicio en segundo plano, para que los recordatorios vuelvan justo después de actualizar la aplicación. Busca %1$s en la lista.</string>
     <string name="settings_floating">Notificaciones flotantes</string>
     <string name="settings_floating_text">Mantén activadas las Notificaciones flotantes, para que los recordatorios aparezcan en pantalla.</string>
     <string name="settings_lock_screen">Notificaciones en la Pantalla de bloqueo</string>

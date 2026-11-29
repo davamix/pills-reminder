@@ -137,6 +137,34 @@ class RemindersTest {
         }
 
     @Test
+    fun `opening the app prepares the shade again, so the category's name follows a change of language`() =
+        runTest {
+            val (reminders, scope) = reminders()
+            reminders.start()
+            advanceUntilIdle()
+
+            reminders.reconcile(ReconcileTrigger.APP_OPEN)
+            reminders.reconcile(ReconcileTrigger.APP_OPEN)
+
+            assertEquals(3, shade.prepared)
+            scope.cancel()
+        }
+
+    @Test
+    fun `no other reconcile prepares the shade again`() =
+        runTest {
+            val (reminders, scope) = reminders()
+            reminders.start()
+            advanceUntilIdle()
+
+            for (trigger in ReconcileTrigger.entries - ReconcileTrigger.APP_OPEN) reminders.reconcile(trigger)
+            reminders.reconcileAndSettle(ReconcileTrigger.ALARM)
+
+            assertEquals(1, shade.prepared)
+            scope.cancel()
+        }
+
+    @Test
     fun `starting twice prepares the shade and observes the data once`() =
         runTest {
             val (reminders, scope) = reminders()

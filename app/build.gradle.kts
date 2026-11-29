@@ -67,6 +67,9 @@ android {
         // texts, such as Material's date picker, are in the app's language, and fall back to English with it (P6 Q8).
         // A translation adds its language here.
         localeFilters += listOf("en", "es")
+        // The manifest's android:localeConfig lists these languages, so Android's language setting for the app offers
+        // them (NF-12, D-19). res/resources.properties says the default resources are English.
+        generateLocaleConfig = true
     }
 
     lint {
