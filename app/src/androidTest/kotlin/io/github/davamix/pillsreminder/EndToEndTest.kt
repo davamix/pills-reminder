@@ -190,7 +190,7 @@ class EndToEndTest {
         compose.tapText(dates.date(suggested, today))
         // The picker opens on the suggested date's month.
         if (YearMonth.from(yesterday) != YearMonth.from(suggested)) {
-            compose.onNodeWithContentDescription(PREVIOUS_MONTH).performClick()
+            compose.onNodeWithContentDescription(text(PREVIOUS_MONTH)).performClick()
         }
         compose.onNode(dayCell(yesterday.dayOfMonth)).performClick()
         compose.tap(R.string.action_ok)
@@ -291,7 +291,11 @@ class EndToEndTest {
         const val REMINDER_TIMEOUT = 10_000L
         const val SCREEN_TIMEOUT = 10_000L
 
-        /** Material 3's date picker, in English (`localeFilters`, P6 Q8). */
-        const val PREVIOUS_MONTH = "Change to previous month"
+        /**
+         * Material 3's date picker's button to the previous month, read in the app's language like the picker
+         * (`localeFilters`, P6 Q8): "Change to previous month", "Cambiar al mes anterior". Material's own string, which
+         * its empty `public.txt` makes private (P9 SPEC §4.4).
+         */
+        val PREVIOUS_MONTH = androidx.compose.material3.R.string.m3c_date_picker_switch_to_previous_month
     }
 }

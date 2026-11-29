@@ -9,6 +9,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
+import androidx.test.espresso.Espresso.closeSoftKeyboard
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.github.davamix.pillsreminder.R
 import io.github.davamix.pillsreminder.core.model.Answer
@@ -42,6 +43,9 @@ class EditStartedTreatmentTest {
         compose.onNodeWithContentDescription(text(R.string.treatment_edit)).performClick()
         compose.tapText("Amoxicillin · 1 capsule")
         compose.type(R.string.editor_every, "12")
+        // The keyboard resizes the window as it comes up: once in the middle of the scroll below, the note was "not
+        // displayed" right after it (P9, CLAUDE.md "Compose UI tests").
+        closeSoftKeyboard()
 
         compose.onNodeWithText(text(R.string.editor_note_started)).performScrollTo().assertIsDisplayed()
         compose.onNodeWithText(text(R.string.editor_note_past)).assertDoesNotExist()

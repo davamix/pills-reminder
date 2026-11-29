@@ -4,6 +4,7 @@ import android.app.NotificationManager
 import android.provider.Settings
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import io.github.davamix.pillsreminder.R
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Test
@@ -29,6 +30,6 @@ class ReminderChannelTest {
         assertEquals(Settings.System.DEFAULT_NOTIFICATION_URI, channel.sound)
         assertFalse(channel.shouldVibrate())
         assertFalse(channel.canBypassDnd())
-        assertEquals("Reminders", channel.name)
+        assertEquals(context.getString(R.string.reminders_channel_name), channel.name)
     }
 }

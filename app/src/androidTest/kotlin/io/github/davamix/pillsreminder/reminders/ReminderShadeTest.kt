@@ -7,6 +7,7 @@ import android.os.SystemClock
 import android.service.notification.StatusBarNotification
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import io.github.davamix.pillsreminder.R
 import io.github.davamix.pillsreminder.core.model.MedicineId
 import io.github.davamix.pillsreminder.core.model.TakeKey
 import org.junit.After
@@ -79,7 +80,8 @@ class ReminderShadeTest {
         assertEquals(content.dueAt.toEpochMilli(), notification.`when`)
         assertEquals("Amoxicillin: 1 capsule", notification.extras.getCharSequence(Notification.EXTRA_TITLE).toString())
         assertEquals("Example · with food", notification.extras.getCharSequence(Notification.EXTRA_TEXT).toString())
-        assertEquals(listOf("Taken", "Snooze", "Skip"), notification.actions.map { it.title.toString() })
+        val actions = listOf(R.string.reminder_action_taken, R.string.reminder_action_snooze, R.string.reminder_action_skip)
+        assertEquals(actions.map { context.getString(it) }, notification.actions.map { it.title.toString() })
         assertTrue("not cancelled by a tap (RM-5)", notification.flags and Notification.FLAG_AUTO_CANCEL == 0)
     }
 
@@ -144,7 +146,8 @@ class ReminderShadeTest {
 
         val summary = checkNotNull(active("$PREFIX-summary")) { "no summary" }.notification
         assertTrue(summary.flags and Notification.FLAG_GROUP_SUMMARY != 0)
-        assertEquals("2 takes due", summary.extras.getCharSequence(Notification.EXTRA_TITLE).toString())
+        val title = context.resources.getQuantityString(R.plurals.reminders_summary, 2, 2)
+        assertEquals(title, summary.extras.getCharSequence(Notification.EXTRA_TITLE).toString())
         assertEquals(Notification.GROUP_ALERT_CHILDREN, summary.groupAlertBehavior)
 
         shade.summary(0)
