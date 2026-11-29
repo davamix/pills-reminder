@@ -2,7 +2,7 @@
 
 An Android app that manages medical treatments and reminds the user when each medicine's next take is due. It runs on one phone, a POCO F3 (Android 13, API 33, Xiaomi HyperOS, portrait, 1080 × 2400). The emulator `PillsReminder_API_36` has the same screen.
 
-**Status:** the specification (v0.12) and the implementation plan (v0.9) are agreed. P1–P8 are done: version 1.0.0 is released (tag `v1.0.0`, a GitHub release with the signed APK), with its acceptance record in `docs/phases/P8-integration/ACCEPTANCE.md`. The phases' status is in plan §5.1. Built with Kotlin and Jetpack Compose.
+**Status:** the specification (v0.13) and the implementation plan (v0.10) are agreed. P1–P8 are done: version 1.0.0 is released (tag `v1.0.0`, a GitHub release with the signed APK), with its acceptance record in `docs/phases/P8-integration/ACCEPTANCE.md`. No later release is planned yet; its phases will go on from P9 (plan §6.5). The phases' status is in plan §5.1. Built with Kotlin and Jetpack Compose.
 
 ## Documents
 
@@ -14,14 +14,16 @@ When working on a phase, read only its HANDOVER.md and SPEC.md (skill `phase-sta
 
 **Precedence:** specification, then plan, then phase SPEC. Fix the higher document first, then let the change flow down.
 
+**Releases after 1.0** (plan §6.5): the specification and the plan stay one living document each, for every release, with their own version numbers. Spec §2 lists what each release holds, and §10 is the backlog. Phase numbers go on across releases (P9, P10, …, in `docs/phases/PN-<name>/`), never from P1 again, since code and docs cite IDs such as `P3-D3`. A small fix needs no phase: a `fix/<name>` branch and a pull request, out in the next release (a patch release, 1.0.1, if nothing else is waiting).
+
 ### The implementation plan
 
 It follows Workout Timer's plan, because the skills rely on its sections. Keep these when changing it:
 
 - §1 Tech stack, with the technical decisions `D-n` in §1.1.
 - §2 Architecture. §3 Security and privacy, including the permissions the app may declare. §4 Testing strategy.
-- §5 Phases: §5.1 a table with the columns Phase, Name, **Folder**, Depends on and Status, plus the rules for running phases in parallel; §5.2 a summary per phase, which its SPEC.md expands; §5.3 requirement coverage, each requirement ID to a phase.
-- §6 Working method: phase documents, phase lifecycle, git workflow, session routine.
+- §5 Phases: §5.1 a table with the columns Phase, Name, **Folder**, Release, Depends on and Status, plus the rules for running phases in parallel; §5.2 a summary per phase, which its SPEC.md expands; §5.3 requirement coverage, each requirement ID to a phase.
+- §6 Working method: phase documents, phase lifecycle, git workflow, session routine, releases after 1.0 (§6.5).
 - §7 Claude Code skills. §8 Open questions `PQ-n`, with an "Answered" table. §9 Change log.
 
 Phase statuses: Planned → Spec draft → Ready → In progress → Done.
@@ -165,7 +167,7 @@ Phase statuses: Planned → Spec draft → Ready → In progress → Done.
 
 - **The repo is public.** Never commit personal data or secrets: device serial numbers, names, e-mail or postal addresses, phone numbers, real treatments or screenshots that show them, keystores, passwords, `local.properties`. Examples and test data use the example in specification §4.4.
 - **The release keystore** is outside the repo, `%USERPROFILE%\.android\keystores\pills-reminder-release.jks`, and its password only in the user-level `~/.gradle/gradle.properties` (P8). Never print the password, or put it in a command line, a file in the repo or a commit.
-- `main` always builds. Each phase is built on its own branch, `phase/pN-<name>`, and merged through a pull request with green CI. The user merges.
+- `main` always builds. Each phase is built on its own branch, `phase/pN-<name>`, and merged through a pull request with green CI. The user merges. A small fix without a phase works the same way, on `fix/<name>` (plan §6.5).
 - **CI runs only on pull requests and on pushes to `main`.** Pushes to a phase branch before its pull request exists start no run, so don't wait for one (skill `handover`).
 - Draft documents (specification, plan, a phase's SPEC.md) are committed and pushed to `main` at every version. That includes a SPEC version made during implementation. Afterwards, merge `main` into the phase branch (skill `handover`).
 - Phase status changes in plan §5.1 also go straight to `main`.

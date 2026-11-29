@@ -2,17 +2,17 @@
 
 | | |
 |---|---|
-| **Status** | v0.9, agreed |
-| **Last updated** | 2026-11-22 |
-| **Based on** | [SPECIFICATION.md](SPECIFICATION.md) v0.11 |
+| **Status** | v0.10, agreed |
+| **Last updated** | 2026-11-29 |
+| **Based on** | [SPECIFICATION.md](SPECIFICATION.md) v0.13 |
 
-[SPECIFICATION.md](SPECIFICATION.md) says *what* the app does. This plan says *how* it is built: the architecture, the technical decisions, and the phases of work. Each phase gets its own specification and handover documents (see [§6](#6-working-method)).
+[SPECIFICATION.md](SPECIFICATION.md) says *what* the app does. This plan says *how* it is built: the architecture, the technical decisions, and the phases of work. Each phase gets its own specification and handover documents (see [§6](#6-working-method)). Like the specification, it is a living document for every release (§6.5).
 
 How to read it:
 
 - IDs are used the same way as in the specification, so each item can be accepted, changed or discarded on its own:
   - `D-n`: technical decisions
-  - `P1`–`P8`: phases
+  - `PN`: phases, numbered across releases: P1–P8 built 1.0, and later releases go on from P9
   - `SK-n`: Claude Code skills
   - `PQ-n`: open questions about the plan
 - Requirement IDs such as `RM-3` or `NF-1` refer to [SPECIFICATION.md](SPECIFICATION.md).
@@ -206,16 +206,20 @@ Rules:
 
 ### 5.1 Overview
 
-| Phase | Name | Folder | Depends on | Status |
-|---|---|---|---|---|
-| P1 | Project foundation | `docs/phases/P1-foundation/` | — | Done |
-| P2 | Domain model and schedule | `docs/phases/P2-domain/` | P1 | Done |
-| P3 | Storage | `docs/phases/P3-storage/` | P2 | Done |
-| P4 | Reminder planner | `docs/phases/P4-reminder-planner/` | P2 | Done |
-| P5 | Reminders on Android | `docs/phases/P5-reminders/` | P3, P4 | Done |
-| P6 | Treatment management UI | `docs/phases/P6-treatment-ui/` | P2 | Done |
-| P7 | Home screen and reminder check | `docs/phases/P7-home/` | P2 | Done |
-| P8 | Integration and v1.0 | `docs/phases/P8-integration/` | P5, P6, P7 | Done |
+Every phase of every release, in one table. A release adds its phases at the end, numbered on from the last one (§6.5).
+
+| Phase | Name | Folder | Release | Depends on | Status |
+|---|---|---|---|---|---|
+| P1 | Project foundation | `docs/phases/P1-foundation/` | 1.0 | — | Done |
+| P2 | Domain model and schedule | `docs/phases/P2-domain/` | 1.0 | P1 | Done |
+| P3 | Storage | `docs/phases/P3-storage/` | 1.0 | P2 | Done |
+| P4 | Reminder planner | `docs/phases/P4-reminder-planner/` | 1.0 | P2 | Done |
+| P5 | Reminders on Android | `docs/phases/P5-reminders/` | 1.0 | P3, P4 | Done |
+| P6 | Treatment management UI | `docs/phases/P6-treatment-ui/` | 1.0 | P2 | Done |
+| P7 | Home screen and reminder check | `docs/phases/P7-home/` | 1.0 | P2 | Done |
+| P8 | Integration and v1.0 | `docs/phases/P8-integration/` | 1.0 | P5, P6, P7 | Done |
+
+1.0's phases:
 
 ```mermaid
 flowchart LR
@@ -231,7 +235,7 @@ flowchart LR
     P7 --> P8
 ```
 
-**Running phases in parallel:**
+**Running phases in parallel** (1.0; a later release says which of its phases can run in parallel):
 
 - After P2, phases **P3, P4, P6 and P7** can run in parallel.
 - P5 starts once P3 and P4 are both done.
@@ -246,7 +250,7 @@ flowchart LR
 
 ### 5.2 Phase details
 
-The summaries below are the source for each phase's own SPEC.md, which expands them (§6.1).
+The summaries below are the source for each phase's own SPEC.md, which expands them (§6.1). P1–P8 built 1.0; a later release adds its phases' summaries after them.
 
 #### P1 — Project foundation
 
@@ -408,7 +412,7 @@ The summaries below are the source for each phase's own SPEC.md, which expands t
 
 ### 5.3 Requirement coverage
 
-Every requirement in the specification is assigned to at least one phase.
+Every requirement in the specification is assigned to at least one phase. The release of those phases, in §5.1, is the release that brought the requirement. A requirement a later release changes gets that release's phase added to its row.
 
 | Requirements | Phases |
 |---|---|
@@ -470,6 +474,7 @@ The status column in §5.1 is updated whenever a phase changes status. Status ch
 - `main` always builds and passes CI.
 - Each phase is built on its own branch, `phase/pN-<name>`, where `<name>` is its folder name without the `PN-` prefix. Phases running in parallel use separate git worktrees.
 - A phase is merged into `main` through a pull request once its done criteria pass. The pull request links to the phase documents. The user merges.
+- A small fix, without a phase, is built on a branch `fix/<name>` and merged the same way (§6.5).
 - Document drafts (specification, plan, phase SPEC.md files) are committed and pushed to `main` at each version.
 
 ### 6.4 Session routine
@@ -478,6 +483,24 @@ The status column in §5.1 is updated whenever a phase changes status. Status ch
 2. **Work:** follow the phase SPEC.md. Record any decision or deviation in the handover as it happens.
 3. **End:** run the checks, update the handover, then commit and push (skill `handover`).
 4. **After the merge:** close the phase on `main`, then review the skills (skill `phase-close`, `D-17`).
+
+### 6.5 Releases after 1.0
+
+- **Two living documents.** The specification and this plan cover every release: there is no copy per release. A release's tag keeps them as they were (`git show v1.0.0:docs/IMPLEMENTATION_PLAN.md`).
+- **Document versions are their own.** They keep counting across releases (specification v0.13, this plan v0.10, …), and a change-log entry names the release a change is for.
+- **Planning a release:**
+  1. Pick ideas from the specification's §10, the backlog, and turn them into requirements with new IDs, through a review (skill `doc-review`). The specification's §2 lists them under that release.
+  2. This plan adds the release's phases: their rows in §5.1, their summaries in §5.2 and their rows in §5.3, then a new version.
+  3. Each phase then follows §6.1–§6.4, with its SPEC.md and HANDOVER.md (skill `phase-docs`).
+- **Phase numbers go on across releases:** P9, P10, … with folders `docs/phases/PN-<name>/` and branches `phase/pN-<name>`, as in 1.0. Never start again from P1: the code and CLAUDE.md cite phases' decisions and questions by ID (`P3-D3`, `P6 Q5`), so each ID must stay unique.
+- **A release's last phase accepts it on the phone,** with an acceptance record (`ACCEPTANCE.md`) of how each requirement the release adds or changes was checked, as P8 did for 1.0. It ends with the `release` skill.
+- **Version numbers:** a release with new features raises the minor version (1.1.0); one with fixes only raises the patch (1.0.1). Each release raises `versionCode` by one and is signed with the same key as 1.0.0 (PQ-3).
+- **Small fixes don't need a phase.** A bug found in use, or a small change that needs no design decision and fits in one session:
+  - is tracked as a GitHub issue, without personal data or real treatments, since the repo is public;
+  - is built on a branch `fix/<name>` from `main`, and merged through a pull request with green CI, which the user merges;
+  - goes out in the next release, a patch release if nothing else is waiting.
+
+  If it changes what the specification describes, the specification changes first (skill `doc-review`). Anything that needs a design decision or more than one session is a phase.
 
 ## 7. Claude Code skills and context
 
@@ -531,3 +554,4 @@ None at the moment. New questions are numbered from PQ-4.
 | 0.7 | 2026-11-22 | From the skills review after P5. `D-8`: HyperOS shows no alarm-clock icon, and the next alarm nowhere (P5 Q12); the icon PQ-2 accepted is stock Android's. §7: SK-7's steps went into `phone`; SK-8 `deliberate-bugs` created. |
 | 0.8 | 2026-11-22 | From the P7 spec review (P7 Q1–Q6), confirming its draft assumptions. `D-4` and §2.4: the reminder check's own record is a second, small DataStore file, apart from the treatments. §2.1: P7's `check` package. P7 in §5.2: the Reminders channel; battery optimisation, which is HyperOS's battery saver; HyperOS's steps (Autostart, Floating and Lock screen notifications) on a Xiaomi phone; the permission asked when the check opens at first launch; Taken early with a confirmation. Now based on specification v0.10, which took Q2–Q6 into `RM-9` and §6. |
 | 0.9 | 2026-11-22 | From P7's measurements (P7 T1). P7 in §5.2: HyperOS's battery saver at "No restrictions" also turns battery optimisation off, rather than being the same setting. Now based on specification v0.11. |
+| 0.10 | 2026-11-29 | How releases after 1.0 are organised, decided by the user. §6.5: one living specification and plan for every release; phase numbers go on from P9, in `docs/phases/PN-<name>/`; a release's last phase accepts it on the phone and ends with the `release` skill; minor and patch versions; small fixes on `fix/<name>` branches without phase documents (also §6.3). §5.1 gets a Release column; §5.2 and §5.3 say how a release adds its phases. Now based on specification v0.13. |

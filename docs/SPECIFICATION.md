@@ -2,11 +2,14 @@
 
 | | |
 |---|---|
-| **Status** | v0.12, agreed: the base for the [implementation plan](IMPLEMENTATION_PLAN.md) |
-| **Last updated** | 2026-11-25 |
+| **Status** | v0.13, agreed: the base for the [implementation plan](IMPLEMENTATION_PLAN.md) |
+| **Last updated** | 2026-11-29 |
 | **Platform** | Android phone, single user, personal use |
+| **Releases** | 1.0.0 (2026-11-25) |
 
 This document describes *what* the app does. Once it is agreed, it is the base for the implementation plan.
+
+It is a living document: one specification for every release of the app, not a copy per release. [§2](#2-scope) says what each release holds, and [§10](#10-future-ideas) holds the ideas no release has taken yet. This document's version numbers are its own, not the app's; a release's tag keeps the document as it was then (`git show v1.0.0:docs/SPECIFICATION.md`).
 
 How to read it:
 
@@ -53,7 +56,9 @@ The app is a reminder. It doesn't give medical advice, check doses or know anyth
 
 ## 2. Scope
 
-### In scope (v1)
+What each release holds. A later release lists the requirements it adds or changes, by ID.
+
+### In 1.0
 
 - Creating, editing and deleting treatments and their medicines in the app.
 - Interval schedules: a dose every N hours, days or weeks, from a first take, for N days or weeks, or with no end.
@@ -62,7 +67,13 @@ The app is a reminder. It doesn't give medical advice, check doses or know anyth
 - Recording each take as taken or skipped.
 - Storing everything on the phone only.
 
-### Out of scope (v1)
+### Planned for the next release
+
+None yet. An idea from [§10](#10-future-ideas) picked for a release moves here, as requirements with new IDs, `Proposed` until a review agrees them.
+
+### Out of scope
+
+Until a release plans it here:
 
 - Accounts, cloud sync, or any network use.
 - Publishing on Google Play.
@@ -375,7 +386,7 @@ None at the moment. New questions are numbered from Q24, and each one lists the 
 
 ## 10. Future ideas
 
-Not planned for v1; listed so they are not lost.
+The backlog: ideas no release plans yet, listed so they are not lost. An idea picked for a release becomes requirements with new IDs in that release's part of [§2](#2-scope), and leaves this list.
 
 - Other schedules: fixed times of day, certain days of the week, "as needed" with a minimum gap, and doses that change during a treatment (Q2).
 - A history of the takes of each treatment, with a summary per medicine, and statistics across treatments (`TK-6`).
@@ -403,3 +414,4 @@ Not planned for v1; listed so they are not lost.
 | 0.10 | 2026-11-22 | From the P7 spec review (P7 Q2–Q6), confirming its draft assumptions. `RM-9`: the check also reads the app's Reminders notification category; battery optimisation counts, through Android's own dialog, and on HyperOS it is the app's battery saver; HyperOS's steps to confirm are Autostart, Floating notifications and Lock screen notifications; Android's dialog asks for the notification permission at the first launch; the home screen warns while a step isn't confirmed. §6: Home marks a next take Taken early, with a confirmation; Settings confirms HyperOS's steps. |
 | 0.11 | 2026-11-22 | From P7's measurements on the phone (P7 T1), decided by the user. `RM-9`: HyperOS's battery saver at "No restrictions" also turns Android's battery optimisation off, rather than being the same setting: going back to HyperOS's default doesn't undo an exemption given in Android's dialog. |
 | 0.12 | 2026-11-25 | From P8's acceptance on the phone (A11), decided by the user: a future idea in §10, a warning in the reminder check when the notification volume is muted or very low. Not in v1.0; no requirement changes. |
+| 0.13 | 2026-11-29 | How releases after 1.0 are organised, decided by the user: this specification is a living document for every release. §2 lists what each release holds ("In 1.0", "Planned for the next release", "Out of scope"), §10 is the backlog, and the document's versions stay its own. The header lists the releases. No requirement changes. |

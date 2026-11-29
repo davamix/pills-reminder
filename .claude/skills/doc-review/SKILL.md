@@ -38,13 +38,14 @@ Both documents follow these rules. Keep them.
    - the scope (§2), the screens and sketches (§6), the non-functional requirements (§7) and the future ideas (§10);
    - every place that mentions a changed or discarded ID. Search for it.
 4. **Version and change log:**
-   - Bump the minor version: v0.1 → v0.2, and v0.9 → v0.10. Version 1.0 is kept for the version that matches the app's first release.
+   - Bump the minor version: v0.1 → v0.2, and v0.9 → v0.10. The documents' versions are their own, not the app's: they keep counting across releases (plan §6.5).
    - Set "Last updated" to today's date.
-   - Add a change-log row that names what the round decided, by ID. For example: "First review: Q1–Q6 answered. RM-5 discarded. Added TR-14. New questions Q19 and Q20."
+   - Add a change-log row that names what the round decided, by ID. For example: "First review: Q1–Q6 answered. RM-5 discarded. Added TR-14. New questions Q19 and Q20." When the round is for a release after 1.0, name the release too ("For 1.1: …").
+   - **New requirements for a release** also go into specification §2, under that release, and an idea they come from leaves §10.
    - The plan's header names the specification version it's based on. If the plan changes in the same round, update it.
 5. **Flow down.** Once the plan and the phase documents exist, list what the change affects lower down: plan decisions or phases, a phase SPEC.md (which quotes requirement text and must quote the new version), or code already merged. Change those only if the user agrees, in this session or as a task for a phase.
 6. **Commit and push to `main`,** with the message `Specification v0.N: <summary>` or `Plan v0.N: <summary>`. Draft documents are pushed at every version. If this working copy is on a phase branch, don't switch it: use a worktree on `origin/main`, as the `phase-start` skill does.
-7. **Report to the user:** the new version, what changed by ID, any new proposals of yours, and the questions still open, each with its draft assumption. When none are left, say what comes next: for the specification, the implementation plan; for the plan, the `phase-docs` skill for P1.
+7. **Report to the user:** the new version, what changed by ID, any new proposals of yours, and the questions still open, each with its draft assumption. When none are left, say what comes next: for the specification, the plan's phases for that release (§6.5); for the plan, the `phase-docs` skill for the release's first phase.
 
 ## Writing requirements
 
