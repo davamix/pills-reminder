@@ -13,7 +13,7 @@
     <string name="home_row_when">%1$s · %2$s</string>
     <string name="home_row_progress">%1$s · %2$s de %3$s</string>
     <!-- The count after a colon, so that it agrees with any number: "registradas: 1" (P9 T1). -->
-    <string name="home_row_progress_no_end">%1$s · registradas: %2$s · sin\u00A0fin</string>
+    <string name="home_row_progress_no_end">%1$s · registradas:\u00A0%2$s · sin\u00A0fin</string>
     <string name="home_upcoming_starts">Empieza: %1$s · %2$s</string>
 
     <string name="home_time_in">en\u00A0%1$s</string>

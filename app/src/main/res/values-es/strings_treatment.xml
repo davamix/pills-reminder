@@ -12,7 +12,7 @@
 
     <string name="treatment_progress">%1$s de %2$s tomadas u omitidas</string>
     <!-- The count after a colon, so that it agrees with any number: "Tomadas u omitidas: 1" (P9 T1). -->
-    <string name="treatment_progress_no_end">Tomadas u omitidas: %1$s · sin fin</string>
+    <string name="treatment_progress_no_end">Tomadas u omitidas:\u00A0%1$s · sin\u00A0fin</string>
     <string name="treatment_no_takes">Sin tomas: el tratamiento se detuvo antes de la primera.</string>
     <string name="treatment_medicine_last_take">Última toma: %1$s</string>
     <string name="treatment_next">Próxima: %1$s · %2$s</string>

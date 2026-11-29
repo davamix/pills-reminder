@@ -25,11 +25,11 @@ Start or continue phase P9 (Spanish translation and v1.1) of the pills reminder.
 
 ## Current state
 
-T1–T4 are done. The app is in Spanish on a Spanish phone, follows Android's language setting for the app, and its Reminders category's name follows each change when the app opens. HyperOS has no menu to Android's language screen for an app (T2), so Settings has a Language line that opens it (T4, SPEC v0.3): on both devices a choice there brings the app back on Settings in the new language. The screens haven't been drawn in Spanish yet (T5, T6), and the instrumented suite hasn't run in both languages (T8).
+T1–T4 are done. The app is in Spanish on a Spanish phone, follows Android's language setting for the app, and its Reminders category's name follows each change when the app opens. HyperOS has no menu to Android's language screen for an app (T2), so Settings has a Language line that opens it (T4, SPEC v0.3): on both devices a choice there brings the app back on Settings in the new language. Home, Settings and Take are drawn in Spanish at font scales 1, 1.4 and 2 (T5), with two fixes; Treatments, Treatment and the editors aren't yet (T6), and the instrumented suite hasn't run in both languages (T8). The emulator's debug app is left in Spanish (`[es]`) for T6.
 
 ## Next steps
 
-1. T5 (`screen-gallery` skill): Home in every state, Settings (every line's status, the HyperOS steps, the Language line, the first launch) and the Take screen, with the debug app's language set to Spanish on the emulator (`cmd locale set-app-locales io.github.davamix.pillsreminder.debug --locales es`, and `--locales ""` afterwards), light and dark, font scale 1 and 2. The gallery's data: the example with Spanish names (SPEC §5). Show the user the sheets.
+1. T6 (`screen-gallery` skill): Treatments (every group, empty), Treatment (every status, ended, no takes, the end and delete dialogs) and both editors (validation errors, notes, a past first take, no end, the discard and remove dialogs, the date and time pickers, the unit dropdowns), on the emulator with the debug app in Spanish (it is `[es]` now; `cmd locale set-app-locales io.github.davamix.pillsreminder.debug --locales ""` puts it back), at font scales 1, 1.4 and 2; then the phone once, light and dark. T5's gallery file, `SpanishGallery.kt`, is in the session's scratchpad, which a new session doesn't have: write T6's from the screens' `…Content` composables. Show the user the sheets.
 
 ## Tasks
 
@@ -41,7 +41,7 @@ The task IDs come from SPEC.md §7.
 | T2 | Done | Measured on both devices ("Measurements (T2)"); HyperOS has no menu to the language screen, so the SPEC changes (Decisions) |
 | T3 | Done | The `APP_OPEN` reconcile prepares the shade; `RemindersTest` +2 tests, 3 deliberate bugs caught; checked on the emulator and the phone |
 | T4 | Done | The Language line in Settings (SPEC v0.3, Q4); `LanguageLineTest`, 3 tests, 3 of 4 deliberate bugs caught (the fourth can't be seen); checked on the emulator and the phone |
-| T5 | To do | Gallery in Spanish: Home, Settings, Take |
+| T5 | Done | Gallery in Spanish: Home (10 states), Settings (12), Take (14), at font scales 1, 1.4 and 2, light and dark; two fixes (Decisions); shown to the user |
 | T6 | To do | Gallery in Spanish: Treatments, Treatment, the editors; the phone once |
 | T7 | To do | The user's review of the wording |
 | T8 | To do | `SpanishTextsTest`; the instrumented suite in both languages |
@@ -63,6 +63,10 @@ Anything decided during implementation that isn't in SPEC.md, or that changes it
 | 2026-11-29 | From T2: `settings_autostart` is "Autoinicio en segundo plano", the title of HyperOS's Autostart list, and `settings_battery_hyperos` names its "Configuraciones de segundo plano", the heading of the app's battery saver page. `settings_notifications_no_pop_up` stays generic: the sentence shows on stock Android too, where the setting has another name (SPEC §4.3.6). | Read on the phone ("Measurements (T2)"). |
 | 2026-11-29 | **HyperOS has no menu to Android's language screen for an app** (T2). The user decided: Settings gets a Language line whose button opens that screen (`Settings.ACTION_APP_LOCALE_SETTINGS`); the app chooses and stores no language itself. Changes `NF-12` and its Q24, and plan `D-19`; a SPEC change and a new task, before the rest. | SPEC §4.3.4: "If it doesn't, the phase stops: the user decides again". The screen opened with the intent works on the phone; only HyperOS's menus don't reach it (the user looked). Options offered: this button, the app's own picker (`LocaleManager`), or no choice. |
 | 2026-11-29 | T3: the `APP_OPEN` reconcile prepares the shade (`Reminders.reconcile`); `Reconciler.kt`'s comment on `ReconcileTrigger` says so. | T2: the process survives a change of language on both devices, so `Reminders.start()`'s one `prepare()` left the category in the old language. Since a change rebuilds the activity, whose `onStart` reconciles with `APP_OPEN`, the name now changes at once when the app is in front. |
+| 2026-11-29 | T5: **the time picker's dialog at a large font** (`TimeField`, `ui/common/DateTimeFields.kt`, P6's) gives its `TimeInput` a least width, `TIME_INPUT_MIN_WIDTH` (264 dp). SPEC §4.1 allows a layout change where a Spanish text doesn't fit. | At font scale 2 the compact input left the dialog about 260 dp wide, and "Aceptar" broke mid-word beside "Cancelar"; English's "OK" fit. Filling the width, or a `fillMaxWidth` modifier on `TimePickerDialog`, took away the dialog's inner padding; a least width keeps it, and the dialog is about 312 dp on the phone's 392.7 dp. |
+| 2026-11-29 | T5: two counts keep their word with a non-breaking space after the colon, "registradas: 5" and "Tomadas u omitidas: 5", and "sin fin" gets one in the latter, like the former. | Home's row broke between "registradas:" and its count at font scale 1. |
+| 2026-11-29 | For the user's review in T7: the Take screen reads "Tomada", then "Tomada: 16:05" under it. English repeats the same way ("Taken", "Taken at 16:05"), but in Spanish it shows more. `taken_at` also serves the Treatment screen's "Última registrada: hoy 08:00 · Tomada: 08:05", where it reads well. | Seen in T5's sheets. |
+| 2026-11-29 | Finding, no change: on the emulator, with no 24-hour setting of its own, the app writes 24-hour times in Spanish ("16:05") and 12-hour in English ("4:05 PM"): Android takes the hour format from the language when the phone has no setting. The phone has one (24-hour). | T5's sheets; `DateFormat.is24HourFormat`. |
 | 2026-11-29 | T4's button follows SPEC §4.3.8; its texts: "Language", "The app follows the phone's language, in English or Spanish. You can choose one for this app only.", "Choose language"; "Idioma", "La aplicación sigue el idioma del teléfono, en español o en inglés. Puedes elegir uno solo para esta aplicación.", "Elegir idioma". | The SPEC's suggestions, unchanged. |
 | 2026-11-29 | Finding, no change: Android's language screen closes itself after a choice, and the app comes back on Settings, rebuilt in the new language, with the category's name changed (T4's manual check). The screen is in the phone's own language, not the app's: "System default" on the emulator, "Predeterminado del sistema" on the phone, whatever the app's language. | Seen on both devices. Worth knowing for L4 and for driving it over adb. |
 | 2026-11-29 | Finding, no change: with `set-app-locales fr`, the phone shows Spanish, the emulator English. | Android puts the app's languages before the phone's: on the phone `[fr]` falls back to the phone's Spanish, on the emulator to its English. `NF-12`'s "English for any other language" holds for the phone's own language; Android's setting for the app offers only English and Spanish. |
@@ -105,6 +109,11 @@ None: no earlier phase left anything for P9, and P9 leaves nothing for later.
 ## Session log
 
 Newest first.
+
+### 2026-11-29 (T5)
+
+- Done: T5. A throwaway `SpanishGallery` (Home 10 states, Settings 12, Take 14, with the example in Spanish names) on the emulator with the debug app at `[es]`, at font scales 1, 1.4 and 2, light and dark: 50 sheets, every text in Spanish, Material's pickers too ("Fecha", "Noviembre de 2026", L M X J V S D, "Cancelar", "Aceptar", "Hora", "Minutos"). Two fixes, checked with a second, smaller gallery: the time picker's dialog at a large font, and two counts kept with their word. `./gradlew build` passes: `:app` 270 tests, `:core` 177.
+- Notes: no word breaks mid-word elsewhere at font scale 2; at 1.4 and 2 the rows' buttons go under their texts (P7's rule); dark theme readable. A long dose typed by the user ("1 comprimido de 875 mg") wraps between "1" and "comprimido" at font scale 2, as in English: user text, not changed.
 
 ### 2026-11-29 (T4)
 

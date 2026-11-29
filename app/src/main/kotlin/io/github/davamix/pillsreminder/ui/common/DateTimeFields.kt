@@ -1,12 +1,14 @@
 package io.github.davamix.pillsreminder.ui.common
 
 import android.text.format.DateFormat
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material3.DatePicker
@@ -44,6 +46,9 @@ import java.util.Locale
 
 /** From this font scale on, the pickers open in their input mode: the calendar and the clock dial don't fit (NF-7). */
 private const val LARGE_FONT_SCALE = 1.5f
+
+/** The time input's least width, so the dialog's two buttons fit side by side at font scale 2 in Spanish (P9 T5). */
+private val TIME_INPUT_MIN_WIDTH = 264.dp
 
 /**
  * A date as a button, which opens Material 3's date picker. The picker works in UTC milliseconds, so the date is
@@ -132,7 +137,10 @@ fun TimeField(
         dismissButton = { TextButton(onClick = { open = false }) { Text(stringResource(R.string.action_cancel)) } },
         title = { Text(label) },
     ) {
-        if (large) TimeInput(state = state) else TimePicker(state = state)
+        // At a large font the compact TimeInput left the dialog too narrow for Spanish's "Cancelar" and "Aceptar", and
+        // "Aceptar" broke mid-word (P9 T5): its content gets a minimum width. Filling the width, or a modifier on the dialog
+        // itself, took away the dialog's inner padding.
+        if (large) Box(Modifier.widthIn(min = TIME_INPUT_MIN_WIDTH)) { TimeInput(state = state) } else TimePicker(state = state)
     }
 }
 
