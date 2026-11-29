@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Status** | In progress |
-| **Spec** | [SPEC.md](SPEC.md), version v0.2 |
+| **Spec** | [SPEC.md](SPEC.md), version v0.3 |
 | **Branch** | `phase/p9-spanish` |
 | **Last session** | 2026-11-29 |
 
@@ -19,18 +19,17 @@ Start or continue phase P9 (Spanish translation and v1.1) of the pills reminder.
 1. Use the phase-start skill for P9. Read only docs/phases/P9-spanish/HANDOVER.md and SPEC.md; they contain everything needed.
 2. Carry on from "Next steps" in the handover. Work through the tasks in SPEC.md §7 in order, on branch phase/p9-spanish. Commit after each task, once the build passes.
 3. Follow SPEC.md. If something in it is wrong or unclear, stop and ask me before changing course. Record every decision or deviation in the handover.
-4. T1 needs no device. T2 needs the emulator and the phone, and me with the phone to find Android's language setting for the app in HyperOS; if HyperOS doesn't have one, or the generated locale config lists other languages, stop and ask (SPEC §4.3.4). T4 and T5 draw screens on the emulator, with the debug app's language set to Spanish (cmd locale set-app-locales; put it back afterwards), and T5 on the phone once; show me the sheets, since I review the Spanish wording (T6). T7–T9 need the phone, unlocked, for the instrumented tests and the acceptance. Ask before changing anything on the phone; put the app's language, the font scale and the dark theme back as found. ACCEPTANCE.md is public: times and conditions only. The keystore's password never goes in the repo or in your output. Tag and release only after I've merged the pull request and said go (T10).
-5. Before the session ends, or once T1–T9 are done, use the handover skill. When the done criteria before the pull request pass, open the pull request and wait for me to merge it.
+4. T1–T3 are done. T4, the Language line in Settings, needs the emulator and the phone for its manual check (SPEC §6.1). T5 and T6 draw screens on the emulator, with the debug app's language set to Spanish (cmd locale set-app-locales; put it back afterwards), and T6 on the phone once; show me the sheets, since I review the Spanish wording (T7). T8–T10 need the phone, unlocked, for the instrumented tests and the acceptance. Ask before changing anything on the phone; put the app's language, the font scale and the dark theme back as found. ACCEPTANCE.md is public: times and conditions only. The keystore's password never goes in the repo or in your output. Tag and release only after I've merged the pull request and said go (T11).
+5. Before the session ends, or once T1–T10 are done, use the handover skill. When the done criteria before the pull request pass, open the pull request and wait for me to merge it.
 ```
 
 ## Current state
 
-T1–T3 are done. The app is in Spanish on a Spanish phone, follows Android's language setting for the app, and its Reminders category's name follows each change when the app opens. T2 found that **HyperOS has no menu to Android's language screen for an app**, though the screen itself works on the phone ("Measurements (T2)"). The user decided on a Language line in Settings that opens that screen (Decisions, 29 Nov): the specification, the plan and the SPEC change first, then it is built as a new task.
+T1–T3 are done. The app is in Spanish on a Spanish phone, follows Android's language setting for the app, and its Reminders category's name follows each change when the app opens. T2 found that **HyperOS has no menu to Android's language screen for an app**, though the screen itself works on the phone ("Measurements (T2)"). The user decided on a Language line in Settings that opens that screen (Decisions, 29 Nov). Specification v0.16, plan v0.13 and SPEC v0.3 say so, with a new T4 for it; `main` is merged into this branch.
 
 ## Next steps
 
-1. The SPEC change for the Language line (`phase-docs`, "SPEC change during implementation"): specification v0.16 (`NF-12`, §6's Settings, Q28), plan v0.13 (`D-19`, P9's summary), then P9 SPEC v0.3 with a new T4 for it and T4–T10 renumbered T5–T11. Then merge `main` into this branch.
-2. The new T4: the Language line in Settings, with its tests, and checked on the phone.
+1. T4 (SPEC §4.3.8): `openAppLanguage` in `ui/settings/AppLanguage.kt`; the line in `SettingsContent`, with `onOpenLanguage` from `SettingsScreen` through `dropUnlessResumed`; its three texts in `strings_settings.xml`, English and Spanish; `LanguageLineTest` with its deliberate bugs; then the manual check on the emulator and the phone.
 
 ## Tasks
 
@@ -41,13 +40,14 @@ The task IDs come from SPEC.md §7.
 | T1 | Done | The Spanish files, `TranslationsTest` (8 tests, 10 deliberate bugs caught), Lint's checks shown to fail (5 bugs) |
 | T2 | Done | Measured on both devices ("Measurements (T2)"); HyperOS has no menu to the language screen, so the SPEC changes (Decisions) |
 | T3 | Done | The `APP_OPEN` reconcile prepares the shade; `RemindersTest` +2 tests, 3 deliberate bugs caught; checked on the emulator and the phone |
-| T4 | To do | Gallery in Spanish: Home, Settings, Take |
-| T5 | To do | Gallery in Spanish: Treatments, Treatment, the editors; the phone once |
-| T6 | To do | The user's review of the wording |
-| T7 | To do | `SpanishTextsTest`; the instrumented suite in both languages |
-| T8 | To do | Release build 1.1.0; acceptance L1–L6 |
-| T9 | To do | A day of use (L7); ACCEPTANCE.md, README, CLAUDE.md; the pull request |
-| T10 | To do | After the merge, with the go-ahead: the release |
+| T4 | To do | The Language line in Settings (SPEC v0.3, Q4) |
+| T5 | To do | Gallery in Spanish: Home, Settings, Take |
+| T6 | To do | Gallery in Spanish: Treatments, Treatment, the editors; the phone once |
+| T7 | To do | The user's review of the wording |
+| T8 | To do | `SpanishTextsTest`; the instrumented suite in both languages |
+| T9 | To do | Release build 1.1.0; acceptance L1–L6 |
+| T10 | To do | A day of use (L7); ACCEPTANCE.md, README, CLAUDE.md; the pull request |
+| T11 | To do | After the merge, with the go-ahead: the release |
 
 ## Decisions and deviations
 
@@ -57,7 +57,7 @@ Anything decided during implementation that isn't in SPEC.md, or that changes it
 |---|---|---|
 | 2026-11-29 | `lint { error += listOf("MissingTranslation", "ExtraTranslation", "MissingQuantity") }` in `app/build.gradle.kts`. To fold into SPEC §2.1 and §4.3.7 at the end: D-20's "stay errors" needs them set. | Lint reported the 15 Spanish plurals without `many` as **warnings**, though `MissingQuantity`'s default level is error: it lowers a form that only serves large numbers. The build passed. With the setting, it failed on all 15. |
 | 2026-11-29 | Every Spanish plural has a `many` item, with its `other` text ("Cada %d minutos"). | Lint asks for it in Spanish: CLDR's `many`, for a million and its multiples. SPEC §4.3.1 foresaw it. |
-| 2026-11-29 | Two counts follow a colon, not the table's "5 registradas": `home_row_progress_no_end` is "%1$s · registradas: %2$s · sin fin", `treatment_progress_no_end` "Tomadas u omitidas: %1$s · sin fin". UI text, so no SPEC change; for the user's review in T6. | They are strings, not plurals, so "5 registradas" would read "1 registradas"; a plural would need a code change, which `NF-8` rules out for a translation. After a colon the word agrees with any count (SPEC §4.3.2's rule). |
+| 2026-11-29 | Two counts follow a colon, not the table's "5 registradas": `home_row_progress_no_end` is "%1$s · registradas: %2$s · sin fin", `treatment_progress_no_end` "Tomadas u omitidas: %1$s · sin fin". UI text, so no SPEC change; for the user's review in T7. | They are strings, not plurals, so "5 registradas" would read "1 registradas"; a plural would need a code change, which `NF-8` rules out for a translation. After a colon the word agrees with any count (SPEC §4.3.2's rule). |
 | 2026-11-29 | The debug build's `app_name` is `translatable="false"` too, and only `strings_debug.xml` has `tools:ignore="MissingTranslation"`. | The same name in both languages, like the app's; the debug tools' texts stay English (`NF-11`). Without the ignore, Lint found 35 `MissingTranslation` errors in the debug texts. |
 | 2026-11-29 | Until T2: `settings_notifications_no_pop_up` names the category's pop-up generically ("haz que la categoría Recordatorios aparezca en pantalla"), `settings_battery_hyperos` names HyperOS's battery saver in lower case, and `settings_autostart` is "Autoinicio". | SPEC §4.3.6: T2 reads the phone's names for these. |
 | 2026-11-29 | From T2: `settings_autostart` is "Autoinicio en segundo plano", the title of HyperOS's Autostart list, and `settings_battery_hyperos` names its "Configuraciones de segundo plano", the heading of the app's battery saver page. `settings_notifications_no_pop_up` stays generic: the sentence shows on stock Android too, where the setting has another name (SPEC §4.3.6). | Read on the phone ("Measurements (T2)"). |
@@ -98,7 +98,7 @@ None: no earlier phase left anything for P9, and P9 leaves nothing for later.
 ## How to verify
 
 - `./gradlew build`: compiles, runs the unit tests (`TranslationsTest` included, from T1) and Lint, whose translation checks fail on a missing Spanish text.
-- From T7: every instrumented test, on the emulator (English) and on the phone (Spanish), with the `phone` skill's `instrument`.
+- From T8: every instrumented test, on the emulator (English) and on the phone (Spanish), with the `phone` skill's `instrument`.
 
 ## Session log
 
