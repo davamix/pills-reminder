@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Draft v0.1 |
+| **Status** | Ready, v0.2 |
 | **Phase** | P9, see [Implementation plan §5](../../IMPLEMENTATION_PLAN.md#5-phases) |
 | **Release** | 1.1.0, this release's only phase, so also its last (plan §6.5) |
 | **Depends on** | P8 (1.0.0, released) |
@@ -146,7 +146,7 @@ No new types and no change to the stored data. The interfaces this phase uses:
 
 #### 4.3.3 The main texts
 
-Suggestions, for the review to read. The Spanish files are the source of the final wording, and the user's review in T6 may change any of them without a new SPEC version. Terms the specification's §4.1 doesn't fix are marked †, and Q2 asks about them.
+Read and agreed by the user in the SPEC's review (v0.2). The Spanish files are the source of the final wording, and the user's review in T6 may still change any of them without a new SPEC version. Terms the specification's §4.1 doesn't fix are marked †; Q2 agreed them.
 
 | Where | English | Spanish |
 |---|---|---|
@@ -309,7 +309,7 @@ Recorded in `ACCEPTANCE.md`, with the devices, the build, the APK's SHA-256 and 
 | T3 | **The channel's name at app open** (§4.3.5), if T2 shows the process survives: the `APP_OPEN` reconcile prepares the shade; `RemindersTest` with its deliberate bugs; checked on the phone with `dumpsys notification`. If not needed, record why in the handover. |
 | T4 | **Gallery in Spanish, part 1** (`screen-gallery` skill, the debug app set to `es`): Home in every state (Due, Next, Upcoming, the warning, empty, unreadable, the Taken early dialog), Settings (every line's status, the HyperOS steps, the first launch) and the Take screen (every state, Change time with its pickers). Emulator, light and dark, font scale 1 and 2. Fix any text that doesn't fit; show the sheets to the user. |
 | T5 | **Gallery in Spanish, part 2:** Treatments (every group, empty), Treatment (every status, ended, no takes, the end and delete dialogs) and both editors (validation errors, the notes, the past first take, no end, the discard and remove dialogs, the date and time pickers, the unit dropdowns). The same devices and scales; then the phone once, light and dark, where the libraries' texts follow its language. Show the sheets to the user. |
-| T6 | **The user's review of the wording** (NF-13): the user reads the sheets and the Spanish files, and answers Q1–Q2; the changes go into the files; the gallery again for the screens they change. `TranslationsTest` and `./gradlew build` pass. |
+| T6 | **The user's review of the wording** (NF-13): the user reads the sheets and the Spanish files; the changes go into the files; the gallery again for the screens they change. `TranslationsTest` and `./gradlew build` pass. |
 | T7 | **Tests in both languages** (§6.1): `SpanishTextsTest`, with its deliberate bugs; `EndToEndTest`'s `PREVIOUS_MONTH` and any other English literal read in the app's language. Every instrumented test passes on the emulator (English) and the phone (Spanish). |
 | T8 | **Release build 1.1.0 and the acceptance on the phone:** `versionName` 1.1.0, `versionCode` 2; `gradle assembleRelease`, signed, its signature checked with the same certificate as 1.0.0 (P8: SHA-256 digest `d28df13a…a5e7`) and its manifest as plan §3 says, `android:localeConfig` included. L1–L6, L6 on the emulator. Start `ACCEPTANCE.md`. |
 | T9 | **A day of use, and the documents:** L7, set up with the user and read the next day; `ACCEPTANCE.md` finished, with the automated test totals; README (what 1.1 adds, installing 1.1.0); CLAUDE.md (status; the "Text" convention: English and Spanish, `localeFilters` with both, `values-es/`, `TranslationsTest`). Every instrumented test passes on the emulator and the phone. Then the `handover` skill opens the pull request. |
@@ -335,18 +335,19 @@ After the merge (T10):
 
 ## 9. Open questions
 
-| # | Question | Draft assumption |
-|---|---|---|
-| Q1 | "Today", "Tomorrow" and "Yesterday" in Spanish: lower case, like the day and month names java.time writes ("hoy 16:00", "lun 23 nov 16:00", "Empieza: mañana 08:00"), or capitalised, like the English ("Hoy 16:00", "Empieza: Mañana 08:00")? | Lower case: a day then reads the same in every form, and is right after a colon (§4.3.2). |
-| Q2 | Terms the specification's §4.1 doesn't fix, marked † in §4.3.3: an *answered* take is "registrada" ("Última registrada", "5 registradas"); *Taken early* is "Ya tomada"; *End early* is "Detener tratamiento", and an ended treatment's line "Detenido: …", apart from "Terminado: …" for one that finished; Home's sections are "Pendientes", "Próximas" and "Por empezar". | As written. The user's review in T6 can change any of them. |
-| Q3 | The acceptance's day of use (L7): P8 used a day and a night and timed every alert. This phase changes no timing, so L7 is a day of the user's own use, reading the texts, with no alert timing. Enough? | Yes: one day, no timing. `NF-1` and `NF-2` were accepted in 1.0, and the reminder code changes at most where the channel is created. |
+None at the moment. New questions are numbered from Q4.
 
 ### Answered
 
-None yet.
+| # | Question | Decision |
+|---|---|---|
+| Q1 | "Today", "Tomorrow" and "Yesterday" in Spanish: lower case or capitalised? | Lower case, like the day and month names java.time writes: "hoy 16:00", "lun 23 nov 16:00", "Empieza: mañana 08:00" (§4.3.2). English keeps them capitalised. |
+| Q2 | Terms the specification's §4.1 doesn't fix (marked † in §4.3.3) | As proposed: an answered take is "registrada" ("Última registrada", "5 registradas"); Taken early is "Ya tomada"; End early is "Detener tratamiento", and an ended treatment's line "Detenido: …", apart from "Terminado: …" for one that finished; Home's sections are "Pendientes", "Próximas" and "Por empezar". T6's review can still change any of them. |
+| Q3 | The acceptance's day of use (L7) | One day of the user's own use, reading the texts, with no alert timing: this phase changes no timing, and `NF-1` and `NF-2` were accepted in 1.0 (§6.2). |
 
 ## 10. Change log
 
 | Version | Date | Changes |
 |---|---|---|
 | 0.1 | 2026-11-29 | First draft, from plan v0.12 (P9, `D-18`–`D-20`) and specification v0.15 (`NF-8`, `NF-11`–`NF-14`). |
+| 0.2 | 2026-11-29 | Review: Q1–Q3 answered, confirming the draft assumptions; §4.3.3's texts read and agreed by the user. No change to the specification or the plan. Ready. |

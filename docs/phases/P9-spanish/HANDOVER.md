@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Status** | Not started |
-| **Spec** | [SPEC.md](SPEC.md), version v0.1 |
+| **Spec** | [SPEC.md](SPEC.md), version v0.2 |
 | **Branch** | `phase/p9-spanish` |
 | **Last session** | 2026-11-29 |
 
@@ -25,11 +25,11 @@ Start or continue phase P9 (Spanish translation and v1.1) of the pills reminder.
 
 ## Current state
 
-Not started. SPEC.md v0.1 is a draft, waiting for its review (§9, Q1–Q3). 1.0.0 is released (P8); the app has English texts only, all in resources, with `localeFilters += "en"`.
+Not started. SPEC.md v0.2 is Ready: Q1–Q3 answered, and §4.3.3's texts agreed. 1.0.0 is released (P8); the app has English texts only, all in resources, with `localeFilters += "en"`.
 
 ## Next steps
 
-1. Once SPEC.md is `Ready`: T1. Write the `values-es/` files from SPEC §4.3.1–§4.3.3, add `es` to `localeFilters`, mark `app_name` untranslatable and the debug files out of Lint's translation checks, then write `TranslationsTest`.
+1. T1. Write the `values-es/` files from SPEC §4.3.1–§4.3.3, add `es` to `localeFilters`, mark `app_name` untranslatable and the debug files out of Lint's translation checks, then write `TranslationsTest`.
 
 ## Tasks
 
@@ -75,5 +75,5 @@ Newest first.
 
 ### 2026-11-29
 
-- Done: SPEC.md v0.1 and this handover written (`phase-docs`), from plan v0.12 and specification v0.15.
+- Done: SPEC.md v0.1 and this handover written (`phase-docs`), from plan v0.12 and specification v0.15; the review gave v0.2, Ready (Q1–Q3 as assumed, §4.3.3's texts agreed).
 - Notes: before the SPEC, the release was planned: specification v0.14–v0.15 (`NF-8`, `NF-11`–`NF-14`, Q24–Q27) and plan v0.11–v0.12 (`D-18`–`D-20`, P9).
