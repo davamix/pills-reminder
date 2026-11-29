@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Ready, v0.2 |
+| **Status** | Ready, v0.3 |
 | **Phase** | P9, see [Implementation plan §5](../../IMPLEMENTATION_PLAN.md#5-phases) |
 | **Release** | 1.1.0, this release's only phase, so also its last (plan §6.5) |
 | **Depends on** | P8 (1.0.0, released) |
@@ -13,19 +13,19 @@ This document holds everything needed to implement the phase. Working on it shou
 
 ## 1. Goal
 
-The app in Spanish: every text it shows, the libraries' own texts included, in Spain's Spanish. It follows the phone's language, and Android's language setting for the app can pick English or Spanish without changing the phone's language. The build fails on a text left without its translation. Every screen still fits in Spanish. The phase ends like P8: accepted on the phone with the signed release build, then released as 1.1.0 and installed over 1.0.0, keeping the treatments.
+The app in Spanish: every text it shows, the libraries' own texts included, in Spain's Spanish. It follows the phone's language, and Android's language setting for the app, which the app's Settings opens, can pick English or Spanish without changing the phone's language. The build fails on a text left without its translation. Every screen still fits in Spanish. The phase ends like P8: accepted on the phone with the signed release build, then released as 1.1.0 and installed over 1.0.0, keeping the treatments.
 
 ## 2. Requirements covered
 
-The text of each requirement is quoted from [SPECIFICATION.md](../../SPECIFICATION.md) (version v0.15), so this document stands on its own.
+The text of each requirement is quoted from [SPECIFICATION.md](../../SPECIFICATION.md) (version v0.16), so this document stands on its own.
 
 | ID | Requirement (quoted) | What this phase does for it |
 |---|---|---|
 | NF-8 | **Language and formats:** the UI is in English or Spanish (`NF-11`, `NF-12`). All user-facing text lives in resource files, so a translation needs no code changes. Times follow the phone's 24-hour clock setting. Day and month names are in the UI's language, such as "Mon 23 Nov" in English and "lun 23 nov" in Spanish, so a translation brings its own. (Changed for 1.1; in 1.0 the UI was in English only.) | `date_locale` is `es` in the Spanish files, so `DateTimeText` and the date picker write Spanish day and month names (§4.3.2). `SpanishTextsTest` checks "lun 23 nov". |
 | NF-11 | **Spanish translation:** every text the app shows has a Spanish translation: its screens and dialogs, its reminders and their actions, its Reminders notification category in Android's settings, and the texts of the libraries it uses, such as the date picker's. Texts you enter (names, doses, instructions, notes) are shown as you wrote them. The app's name stays "Pills Reminder" in both languages (Q25). The debug tools (plan `D-15`) stay in English. | The `values-es/` files (§4.3.1); `es` in `localeFilters` for the libraries; Lint and `TranslationsTest` fail on a missing text (§4.3.7). |
-| NF-12 | **Which language:** the app shows Spanish when the phone's language is Spanish, of any region, and English for any other language. Android's language setting for the app (Android 13 and later) can set it to English or Spanish without changing the phone's language; the app has no language choice of its own (Q24). A change of language shows on the app's screens at once. Reminders already in the shade keep their texts until they are posted again, at their next repeat or for the next take, and the Reminders category's name in Android's settings changes the next time the app opens (Q26). | The generated locale config (§4.3.4), measured on both devices first (T2). The channel's name set again when the app opens, if T2 shows it's needed (§4.3.5). |
-| NF-13 | **Spanish wording:** Spanish as written in Spain, addressing you as "tú", as Android's own Spanish texts do, with the terms in [§4.1](#41-glossary). Where the reminder check (`RM-9`) names a setting of Android or HyperOS, it uses the name the phone shows in Spanish. | The wording rules and the terms (§4.3.2), the settings' names read on the phone (§4.3.6), and the user's review of every text (T6). |
-| NF-14 | **Layout in Spanish:** Spanish texts are often longer than English ones; every screen, dialog and reminder still meets `NF-7` in Spanish, with the system's larger font sizes too. | Every screen drawn in Spanish with `screen-gallery`, at font scales 1 and 2 (T4, T5), and on the phone (L5). |
+| NF-12 | **Which language:** the app shows Spanish when the phone's language is Spanish, of any region, and English for any other language. Android's language setting for the app (Android 13 and later) can set it to English or Spanish without changing the phone's language. The app's Settings has a Language line whose button opens that setting, since HyperOS's menus don't lead to it; the app itself chooses and stores no language (Q24, Q28). A change of language shows on the app's screens at once. Reminders already in the shade keep their texts until they are posted again, at their next repeat or for the next take, and the Reminders category's name in Android's settings changes the next time the app opens (Q26). | The generated locale config (§4.3.4), measured on both devices first (T2). The channel's name set again when the app opens (§4.3.5, T3). The Language line in Settings (§4.3.8, T4). |
+| NF-13 | **Spanish wording:** Spanish as written in Spain, addressing you as "tú", as Android's own Spanish texts do, with the terms in [§4.1](#41-glossary). Where the reminder check (`RM-9`) names a setting of Android or HyperOS, it uses the name the phone shows in Spanish. | The wording rules and the terms (§4.3.2), the settings' names read on the phone (§4.3.6), and the user's review of every text (T7). |
+| NF-14 | **Layout in Spanish:** Spanish texts are often longer than English ones; every screen, dialog and reminder still meets `NF-7` in Spanish, with the system's larger font sizes too. | Every screen drawn in Spanish with `screen-gallery`, at font scales 1 and 2 (T5, T6), and on the phone (L5). |
 | NF-7 | **Phone layout:** portrait only, for a screen about 393 dp wide. Touch targets are at least 48 dp. Text stays usable with the system's larger font sizes. | Not changed: `NF-14` asks for it in Spanish. |
 
 The specification's terms in Spanish (its §4.1, agreed in Q27), which this phase uses:
@@ -48,11 +48,11 @@ The specification's terms in Spanish (its §4.1, agreed in Q27), which this phas
 
 ### 2.1 Plan decisions this phase applies
 
-| ID | Decision (plan v0.12) |
+| ID | Decision (plan v0.13) |
 |---|---|
 | D-14 | Each UI feature keeps its text in its own resource file (`strings_<feature>.xml`). |
 | D-18 | **Translations mirror the English files:** `values-es/` holds one file for each `strings_<feature>.xml` in `values/`, with the same names. `date_locale` is `es` there, for day and month names (`NF-8`). `localeFilters` lists every language the app has, `en` and `es`. The debug tools' texts (`app/src/debug/`) aren't translated (`NF-11`). |
-| D-19 | **Android's per-app language:** `generateLocaleConfig` in `androidResources`, with `unqualifiedResLocale=en` in `res/resources.properties`, gives the manifest an `android:localeConfig` that lists English and Spanish, so Android's language setting for the app offers them (`NF-12`). It is the platform's own support, from API 33: no AppCompat, and no language choice in the app (Q24). A device run or a test sets the app's language with `adb shell cmd locale set-app-locales <package> --locales es`. |
+| D-19 | **Android's per-app language:** `generateLocaleConfig` in `androidResources`, with `unqualifiedResLocale=en` in `res/resources.properties`, gives the manifest an `android:localeConfig` that lists English and Spanish, so Android's language setting for the app offers them (`NF-12`). It is the platform's own support, from API 33: no AppCompat. HyperOS has no menu to that setting (P9 T2), so the app's Settings has a Language line whose button opens it, `Settings.ACTION_APP_LOCALE_SETTINGS` for the app; the app chooses and stores no language itself (Q24, Q28). A device run or a test sets the app's language with `adb shell cmd locale set-app-locales <package> --locales es`. |
 | D-20 | **A missing translation fails the build.** Lint's `MissingTranslation`, `ExtraTranslation` and `MissingQuantity` (every plural form Spanish uses) stay errors, and `abortOnError` stops the build on them. |
 | §4 | **Both languages:** instrumented tests find each text through its resource, never as an English literal, so they pass in English and in Spanish. They run in English on the emulator and in Spanish on the phone, whose language is Spanish. A library's text, such as the date picker's, comes from that library in the app's language, so a test reads it in the same language. |
 | §6.5 | A release's last phase accepts it on the phone, with an acceptance record (`ACCEPTANCE.md`) of how each requirement the release adds or changes was checked, and ends with the `release` skill. A release with new features raises the minor version (1.1.0); each release raises `versionCode` by one and is signed with the same key as 1.0.0. |
@@ -65,15 +65,16 @@ The specification's terms in Spanish (its §4.1, agreed in Q27), which this phas
 - **The build:** `es` in `localeFilters`; the generated locale config; `app_name` untranslatable; the debug tools' files left out of Lint's translation checks; Lint's checks shown to fail on a missing or extra text (§4.3.7).
 - **Measurements on both devices (T2):** what Android and HyperOS do when the app's language changes, and the Spanish names of the settings the reminder check names (§4.3.4–§4.3.6).
 - **The channel's name** follows a change of language at the next app open, if T2 shows it doesn't already (§4.3.5).
+- **The Language line in Settings** (§4.3.8, Q28): a line after the reminder check whose button opens Android's language setting for the app.
 - **Tests:** `TranslationsTest` (JVM, the resource files), `SpanishTextsTest` (instrumented, the Spanish texts and dates), and the instrumented suite without English literals, passing in English on the emulator and in Spanish on the phone (§6.1).
-- **Layout:** every screen, dialog and picker drawn in Spanish with the `screen-gallery` skill (T4, T5); a layout change only where a Spanish text doesn't fit.
-- **The wording:** the session writes the Spanish texts; the user reviews them, on the gallery's sheets and on the phone, before the acceptance (T6).
-- **Release 1.1.0:** `versionName` 1.1.0, `versionCode` 2; the acceptance record `ACCEPTANCE.md` (§6.2), including a day of use in Spanish; README and CLAUDE.md; after the merge and with the user's go-ahead, the release with the `release` skill, installed over 1.0.0 (T10).
+- **Layout:** every screen, dialog and picker drawn in Spanish with the `screen-gallery` skill (T5, T6); a layout change only where a Spanish text doesn't fit.
+- **The wording:** the session writes the Spanish texts; the user reviews them, on the gallery's sheets and on the phone, before the acceptance (T7).
+- **Release 1.1.0:** `versionName` 1.1.0, `versionCode` 2; the acceptance record `ACCEPTANCE.md` (§6.2), including a day of use in Spanish; README and CLAUDE.md; after the merge and with the user's go-ahead, the release with the `release` skill, installed over 1.0.0 (T11).
 
 ### Out of scope
 
 - **Other languages** than English and Spanish (specification §2, "Out of scope"). The files and tests are written so that another language would add its own files, but none is planned.
-- **A language choice inside the app** (Q24). If T2 finds that HyperOS doesn't show Android's language setting for the app, the phase stops and the user decides again; the specification changes first.
+- **A language picker of the app's own** (Q28): the Language line opens Android's screen, which keeps the choice; the app chooses and stores no language, and shows no list of languages.
 - **Translating the debug tools** (`NF-11`): the "Pills debug" screen and the debug build's name, "Pills Reminder (debug)", stay in English.
 - **Translating what the user enters:** names, doses, instructions and notes are shown as written (`NF-11`). The tests' data stays the specification's example, in English.
 - **Re-posting reminders already in the shade** when the language changes: they keep their texts until their next post (`NF-12`, Q26). The reconciler's fingerprint covers the content and the time, not the language (P5-D5), so nothing re-posts them sooner.
@@ -92,24 +93,28 @@ The specification's terms in Spanish (its §4.1, agreed in Q27), which this phas
 | `app/src/main/res/resources.properties` | `unqualifiedResLocale=en`, for the generated locale config (D-19). |
 | `app/src/test/kotlin/io/github/davamix/pillsreminder/TranslationsTest.kt` | JVM tests that read the resource files (§6.1). |
 | `app/src/androidTest/kotlin/io/github/davamix/pillsreminder/SpanishTextsTest.kt` | Instrumented tests of the Spanish texts, in a Spanish configuration context, on any device (§6.1). |
+| `app/src/main/kotlin/io/github/davamix/pillsreminder/ui/settings/AppLanguage.kt` | `openAppLanguage(activity)`: opens Android's language setting for the app (§4.3.8). |
+| `app/src/androidTest/kotlin/io/github/davamix/pillsreminder/ui/LanguageLineTest.kt` | Compose tests of the Language line (§6.1). |
 | `docs/phases/P9-spanish/ACCEPTANCE.md` | 1.1.0's acceptance record (§6.2). |
 
 **Shared files changed** (P9's own entries only):
 
 | File | Change |
 |---|---|
-| `app/build.gradle.kts` | `localeFilters += listOf("en", "es")`, with its comment; `generateLocaleConfig = true` (D-19); `versionName = "1.1.0"`, `versionCode = 2` (T8). |
+| `app/build.gradle.kts` | `localeFilters += listOf("en", "es")`, with its comment; `generateLocaleConfig = true` (D-19); `versionName = "1.1.0"`, `versionCode = 2` (T9). |
 | `app/src/main/res/values/strings.xml` | `app_name` gets `translatable="false"` (§4.3.1). |
 | `app/src/main/res/values/strings_common.xml` | Its `date_locale` comment, if it needs one more word; no English text changes, unless the user's review changes one. |
 | `app/src/debug/res/values/strings.xml`, `strings_debug.xml` | `tools:ignore="MissingTranslation"` on `<resources>` (§4.3.1). |
-| `app/src/main/kotlin/io/github/davamix/pillsreminder/reminders/Reminders.kt` and its test, `RemindersTest` | Only if T2 shows it's needed: the shade prepared again on an `APP_OPEN` reconcile (§4.3.5). P5's package; this change only. |
+| `app/src/main/kotlin/io/github/davamix/pillsreminder/reminders/Reminders.kt` and its test, `RemindersTest` | Only if T2 shows it's needed: the shade prepared again on an `APP_OPEN` reconcile (§4.3.5). P5's package; this change only, and `Reconciler.kt`'s comment on `ReconcileTrigger`. Made in T3. |
+| `app/src/main/kotlin/io/github/davamix/pillsreminder/ui/settings/SettingsContent.kt` and `SettingsScreen.kt` | The Language line, and `SettingsContent`'s `onOpenLanguage`, which `SettingsScreen` passes (§4.3.8). P7's screen; this line only. |
+| `app/src/main/res/values/strings_settings.xml` and `values-es/strings_settings.xml` | The Language line's three texts (§4.3.8). |
 | `app/src/androidTest/kotlin/io/github/davamix/pillsreminder/EndToEndTest.kt` | `PREVIOUS_MONTH`, the date picker's English text, found in the app's language instead (§6.1). |
-| Any other instrumented test with an English literal T7 finds | The same. |
-| `README.md` | What 1.1 adds, and installing 1.1.0 (T9). |
-| `CLAUDE.md` | The status, and the "Text" convention, which says "English only for now" (T9). |
+| Any other instrumented test with an English literal T8 finds | The same. |
+| `README.md` | What 1.1 adds, and installing 1.1.0 (T10). |
+| `CLAUDE.md` | The status, and the "Text" convention, which says "English only for now" (T10). |
 | `docs/IMPLEMENTATION_PLAN.md` | P9's status in §5.1 only. |
 
-A layout change that T4 or T5 finds necessary goes into the screen's own file, in `ui/<feature>/`, and is listed in the handover.
+A layout change that T5 or T6 finds necessary goes into the screen's own file, in `ui/<feature>/`, and is listed in the handover.
 
 ### 4.2 Interfaces and data
 
@@ -120,6 +125,12 @@ No new types and no change to the stored data. The interfaces this phase uses:
 - **The date picker** (`ui/common/DateTimeFields.kt`, P6): its locale is `date_locale` with the phone's region (`pickerLocale()`), its title the field's label and its headline from `DateTimeText`. The picker's other texts (the month navigation's descriptions, the input mode's labels and errors) come from Material 3's own resources, in the app's language, which is why `localeFilters` must hold `es` (P6 Q8).
 - **The reminders** (`reminders/`, P5): `ReminderChannel.create(context)` creates the channel, or updates its name and description; `Reminders.start()` calls it once per process, through `shade.prepare()`. `AndroidReminderShade` writes each reminder's title, text, actions and the group's summary with the application context's `getString` and `getQuantityString` when it posts. `ReminderContent.fingerprint` covers the medicine, dose, treatment, instructions and the take's time, not the language.
 - **The tests' helpers** (`androidTest/…/ui/UiTesting.kt`): `text(id)`, `quantity(id, count)`, `dateTimeText()`, `tap(id)`, `type(label, value)` and `pickDay(day)` all read the resources, so they follow the app's language.
+- **Settings** (`ui/settings/`, P7): `SettingsScreen(deps, firstLaunch, onBack)` draws `SettingsContent(state, onBack, onOpen, onConfirm, onProblemShown)`, whose `onOpen(item)` opens a check line's screen through `deps.checkDevice` and `dropUnlessResumedWith`; the check is read again on each resume (`LifecycleResumeEffect`). New here: `SettingsContent(…, onOpenLanguage: () -> Unit)`, and in `AppLanguage.kt`:
+
+  ```kotlin
+  /** Opens Android's language setting for this app, or else its App info (NF-12, Q28). */
+  fun openAppLanguage(activity: Context)
+  ```
 
 ### 4.3 Behaviour
 
@@ -146,7 +157,7 @@ No new types and no change to the stored data. The interfaces this phase uses:
 
 #### 4.3.3 The main texts
 
-Read and agreed by the user in the SPEC's review (v0.2). The Spanish files are the source of the final wording, and the user's review in T6 may still change any of them without a new SPEC version. Terms the specification's §4.1 doesn't fix are marked †; Q2 agreed them.
+Read and agreed by the user in the SPEC's review (v0.2). The Spanish files are the source of the final wording, and the user's review in T7 may still change any of them without a new SPEC version. Terms the specification's §4.1 doesn't fix are marked †; Q2 agreed them.
 
 | Where | English | Spanish |
 |---|---|---|
@@ -212,7 +223,7 @@ Read and agreed by the user in the SPEC's review (v0.2). The Spanish files are t
 - **Setting the app's language** on a device, for T2, the gallery and the acceptance: `$adb shell cmd locale set-app-locales <package> --locales es` (or `en`, or `fr` for "any other language"), and `--locales ""` to go back to the phone's languages; `cmd locale get-app-locales <package>` reads it. The debug build's package is `io.github.davamix.pillsreminder.debug`. **Put it back** after each run.
 - **Measured in T2, on the emulator (API 36) and the phone (API 33, HyperOS):**
   1. `set-app-locales` works, and an open screen redraws in the new language at once.
-  2. Android's language setting for the app is reachable, and where: on the emulator, Settings › System › Languages › App languages, and the app's App info. On the phone, read with the user whether HyperOS shows it, and where. **If it doesn't,** the phase stops: the user decides again (specification Q24), and the specification changes first.
+  2. Android's language setting for the app is reachable, and where: on the emulator, Settings › System › Languages › App languages, and the app's App info. On the phone, read with the user whether HyperOS shows it, and where. **If it doesn't,** the phase stops: the user decides again (specification Q24), and the specification changes first. **Measured (T2):** on the phone the screen exists and works ("Idioma de la aplicación", opened with `ACTION_APP_LOCALE_SETTINGS`), but no HyperOS menu leads to it. The user decided on the Language line (§4.3.8, Q4, specification Q28).
   3. Whether the process survives a change of language (`pidof` before and after), which decides §4.3.5.
   4. Other languages: with `fr`, the app and its date picker are in English.
 
@@ -247,6 +258,22 @@ Three checks, from the cheapest:
 2. **`TranslationsTest`** (JVM, §6.1), what Lint doesn't check: the same file names in `values/` and `values-es/`; each Spanish text has the same placeholders as its English one; no Spanish text left equal to its English, apart from a short list of texts that are the same in both (`%1$s · %2$s`, `%1$s: %2$s`, `%1$s %2$s`, `HyperOS`, the patterns); `date_locale` is `es`; every non-breaking space of the English text is in the Spanish one.
 3. **`SpanishTextsTest`** (instrumented, §6.1), on Android's own java.time and plural rules: the Spanish dates, and every plural formatted with 1, 2 and 1,000,000 in Spanish.
 
+#### 4.3.8 The Language line in Settings (NF-12, Q28, P9-D4)
+
+- **Where:** the Settings screen, after the reminder check and HyperOS's steps, under a heading of its own. The first launch's check is the same screen, so it shows there too. On every device, not only on HyperOS: the button is a shorter way to the same setting on stock Android.
+- **What it says** (suggestions; the files hold the final wording):
+
+  | | English | Spanish |
+  |---|---|---|
+  | Heading | Language | Idioma |
+  | Text | The app follows the phone's language, in English or Spanish. You can choose one for this app only. | La aplicación sigue el idioma del teléfono, en español o en inglés. Puedes elegir uno solo para esta aplicación. |
+  | Button | Choose language | Elegir idioma |
+
+- **The button** opens Android's language setting for the app: `Intent(Settings.ACTION_APP_LOCALE_SETTINGS, Uri.fromParts("package", packageName, null))`. If no activity handles it (`ActivityNotFoundException`), the app's App info (`ACTION_APPLICATION_DETAILS_SETTINGS`), as the check's lines fall back (P7). A tap counts only while the screen is resumed (`dropUnlessResumed`), so a double tap opens one screen.
+- **Afterwards:** Android keeps the choice. When the user comes back, the activity has been rebuilt in the new language, if it changed (§4.3.5), and the screen reads the check again on resume, as it does after any other settings screen. The app reads, chooses and stores no language itself.
+- **Layout:** a card like the check's lines, its button under its text, full width, so it meets `NF-7` and `NF-14` at font scale 2 too; its touch target is at least 48 dp.
+- **No permission** is needed, and nothing is logged.
+
 ### 4.4 Dependencies
 
 - **No new library.** AGP's `generateLocaleConfig` (AGP 8.1 and later; the project has 9.3) and the platform's per-app language (API 33) need nothing.
@@ -257,7 +284,7 @@ Three checks, from the cheapest:
   - **Font scale 2 for the gallery:** set the system's `font_scale` (`settings put system font_scale 2.0`, and back to `1.0`); a `LocalDensity` around the content doesn't reach dialogs, which open in their own window (P6).
   - **The phone's content area is 392.7 × 796.4 dp,** smaller than the emulator's (P1, `phone` skill, "Devices"). A row's button goes under its texts from font scale 1.3 (`STACKED_FONT_SCALE`, P7), and "in 5 h 30 min" stays on one line through its non-breaking spaces (P7).
   - **Instrumented test names:** no ASCII punctuation but `-`, `_` and `$` (P1, P6). Name the new tests in English, like the others, even when they check Spanish texts.
-  - **Material's texts are private resources:** Material 3 1.4's AAR has an empty `public.txt`, so its strings, such as `m3c_date_picker_switch_to_previous_month` ("Change to previous month", "Cambiar al mes anterior" in its `values-es`), are private. A test may read one through `androidx.compose.material3.R.string`, where Lint's `PrivateResource` would warn in app code; T7 checks that Lint accepts it in `androidTest`, or the test avoids needing the text.
+  - **Material's texts are private resources:** Material 3 1.4's AAR has an empty `public.txt`, so its strings, such as `m3c_date_picker_switch_to_previous_month` ("Change to previous month", "Cambiar al mes anterior" in its `values-es`), are private. A test may read one through `androidx.compose.material3.R.string`, where Lint's `PrivateResource` would warn in app code; T8 checks that Lint accepts it in `androidTest`, or the test avoids needing the text.
   - **The reminder check's measurements on the phone** (P7 T1) touched only the app's own pages, never the lists of all apps: T2 does the same.
 
 ## 5. Security and privacy
@@ -279,12 +306,16 @@ Three checks, from the cheapest:
 | `RemindersTest`: an `APP_OPEN` reconcile prepares the shade; the other triggers don't prepare it again (only if §4.3.5's change is made) | Unit (JVM) | NF-12 |
 | `SpanishTextsTest`: in a Spanish configuration context (`context.createConfigurationContext` with `es`), `dateTimeText()`'s words and patterns give "lun 23 nov", "lun 30 nov 2027", "hoy 16:00" and "mañana 00:00"; every plural formats with 1, 2 and 1,000,000 without an error, and with the count in it; `date_locale` is `es`; in an English context, the same checks give the English texts. It runs on any device, whatever its language | Instrumented | NF-8, NF-11 |
 | The instrumented suite with no English literal (`EndToEndTest`'s `PREVIOUS_MONTH` read in the app's language), passing on the emulator in English and on the phone in Spanish | Instrumented | NF-11, plan §4 |
+| `LanguageLineTest` (Compose, `SettingsContent` with a check state): the Language line shows its heading, text and button, after the check; its button's touch height is at least 48 dp; a tap calls `onOpenLanguage` once | Instrumented | NF-12, NF-7 |
 
 New tests that pass on their first run are shown to fail with deliberate bugs (`deliberate-bugs` skill), and the handover lists each bug and the tests that caught it. At least:
 
 - `TranslationsTest`: a placeholder dropped from a Spanish text; a `%1$s` turned into `%1$d`; a Spanish text left in English; `date_locale` left `en`; a non-breaking space turned into a space; a Spanish file renamed.
 - `SpanishTextsTest`: `date_pattern` changed to `d MMM` in Spanish; `date_locale` left `en` in Spanish; a plural's `%d` removed from its `other` form.
 - `RemindersTest` (if made): the `APP_OPEN` reconcile not preparing; every reconcile preparing.
+- `LanguageLineTest`: the button calling nothing; the line left out of `SettingsContent`; the button with a fixed small height.
+
+**Manual check of the Language line** (T4), on the emulator and the phone, with the debug build: the button opens Android's language screen for the app (`top_activity`: `com.android.settings/.localepicker.AppLocalePickerActivity`); choosing English, then the system default, brings the app back in each language, Settings on screen.
 
 ### 6.2 Acceptance checks (manual)
 
@@ -295,7 +326,7 @@ Recorded in `ACCEPTANCE.md`, with the devices, the build, the APK's SHA-256 and 
 | L1 | Install 1.1.0 over 1.0.0 (`adb install -r`), with the user's treatments | It installs (same key, higher `versionCode`); every treatment, take and answer is kept; the reminders come back (`MY_PACKAGE_REPLACED`, with Autostart on); the app opens in Spanish | NF-11, NF-12 |
 | L2 | Every screen in Spanish: Home (with Due, Next and Upcoming rows, the warning), Treatments, a Treatment, both editors with their pickers and dialogs, a Take with Change time, Settings with its HyperOS steps | No English text but the user's data and "Pills Reminder"; dates as "lun 23 nov" and "hoy 16:00"; the date picker's own texts in Spanish, weeks from Monday; the check's settings named as on the phone | NF-8, NF-11, NF-13 |
 | L3 | A reminder in Spanish: from a test treatment, its heads-up, the shade, the lock screen; Posponer, then Tomada; two at once for the summary; the Reminders category in the app's notification settings | Actions "Tomada", "Posponer", "Omitir"; summary "2 tomas pendientes"; the category named "Recordatorios" | NF-11 |
-| L4 | Android's language setting for the app (where T2 found it): English, then back | The app in English while the phone stays Spanish, including the date picker; after the app opens, the category's name in English; reminders posted from then on in English; back to Spanish the same way | NF-12 |
+| L4 | Android's language setting for the app, opened from the Language line in Settings (§4.3.8): English, then back | Android's "Idioma de la aplicación" opens; the app in English while the phone stays Spanish, including the date picker; after the app opens, the category's name in English; reminders posted from then on in English; back to Spanish the same way | NF-12 |
 | L5 | The phone's larger font (1.4, its "big" size, with the user) in Spanish: Home, a Treatment, the medicine editor, Settings | Every text readable, nothing cut, buttons under their texts where P7's rule puts them | NF-14 |
 | L6 | On the emulator (English, 12-hour clock): the app in English; then `set-app-locales fr`: still English; then `es`: Spanish, with "4:00 p. m." as Android writes a 12-hour time in Spanish | English for English and for any other language; Spanish when set | NF-12, NF-8 |
 | L7 | A day of the user's own use in Spanish, with the release build (Q3) | The user reads every screen and reminder of that day; any wording to change goes into the files before the pull request, and the record says what changed | NF-13, NF-11 |
@@ -307,19 +338,20 @@ Recorded in `ACCEPTANCE.md`, with the devices, the build, the APK's SHA-256 and 
 | T1 | **The Spanish files** (§4.3.1–§4.3.3): every `values-es/` file; `app_name` untranslatable; the debug files out of the translation checks; `localeFilters` with `es`. `TranslationsTest`, with its deliberate bugs. Lint's checks shown to fail (§4.3.7), one at a time, and each put back. `./gradlew build` passes. |
 | T2 | **The app's language, measured first** (§4.3.4–§4.3.6): `generateLocaleConfig` and `resources.properties`; the generated config and the merged manifest read (exactly `en` and `es`). On the emulator and the phone, with the debug build: `set-app-locales`; where Android's setting for the app is (on the phone, with the user); whether the process survives a change; a reminder posted after a change, with the process alive; the channel's name before and after opening the app (`dumpsys notification`); `fr` gives English. On the phone, the settings' Spanish names §4.3.6 still lacks. Record it all in the handover. If HyperOS has no language setting for the app, or the generated config lists other languages, stop and ask. |
 | T3 | **The channel's name at app open** (§4.3.5), if T2 shows the process survives: the `APP_OPEN` reconcile prepares the shade; `RemindersTest` with its deliberate bugs; checked on the phone with `dumpsys notification`. If not needed, record why in the handover. |
-| T4 | **Gallery in Spanish, part 1** (`screen-gallery` skill, the debug app set to `es`): Home in every state (Due, Next, Upcoming, the warning, empty, unreadable, the Taken early dialog), Settings (every line's status, the HyperOS steps, the first launch) and the Take screen (every state, Change time with its pickers). Emulator, light and dark, font scale 1 and 2. Fix any text that doesn't fit; show the sheets to the user. |
-| T5 | **Gallery in Spanish, part 2:** Treatments (every group, empty), Treatment (every status, ended, no takes, the end and delete dialogs) and both editors (validation errors, the notes, the past first take, no end, the discard and remove dialogs, the date and time pickers, the unit dropdowns). The same devices and scales; then the phone once, light and dark, where the libraries' texts follow its language. Show the sheets to the user. |
-| T6 | **The user's review of the wording** (NF-13): the user reads the sheets and the Spanish files; the changes go into the files; the gallery again for the screens they change. `TranslationsTest` and `./gradlew build` pass. |
-| T7 | **Tests in both languages** (§6.1): `SpanishTextsTest`, with its deliberate bugs; `EndToEndTest`'s `PREVIOUS_MONTH` and any other English literal read in the app's language. Every instrumented test passes on the emulator (English) and the phone (Spanish). |
-| T8 | **Release build 1.1.0 and the acceptance on the phone:** `versionName` 1.1.0, `versionCode` 2; `gradle assembleRelease`, signed, its signature checked with the same certificate as 1.0.0 (P8: SHA-256 digest `d28df13a…a5e7`) and its manifest as plan §3 says, `android:localeConfig` included. L1–L6, L6 on the emulator. Start `ACCEPTANCE.md`. |
-| T9 | **A day of use, and the documents:** L7, set up with the user and read the next day; `ACCEPTANCE.md` finished, with the automated test totals; README (what 1.1 adds, installing 1.1.0); CLAUDE.md (status; the "Text" convention: English and Spanish, `localeFilters` with both, `values-es/`, `TranslationsTest`). Every instrumented test passes on the emulator and the phone. Then the `handover` skill opens the pull request. |
-| T10 | **After the merge, with the user's go-ahead:** the `release` skill for 1.1.0: tag `v1.1.0`, the GitHub release with the APK, installed on the phone over the accepted build, keeping the treatments. Then the `phase-close` skill. |
+| T4 | **The Language line in Settings** (§4.3.8, Q4): `openAppLanguage`, the line in `SettingsContent` and its three texts in both languages; `LanguageLineTest`, with its deliberate bugs; the manual check of §6.1 on the emulator and the phone. `./gradlew build` passes, with `TranslationsTest`. |
+| T5 | **Gallery in Spanish, part 1** (`screen-gallery` skill, the debug app set to `es`): Home in every state (Due, Next, Upcoming, the warning, empty, unreadable, the Taken early dialog), Settings (every line's status, the HyperOS steps, the Language line, the first launch) and the Take screen (every state, Change time with its pickers). Emulator, light and dark, font scale 1 and 2. Fix any text that doesn't fit; show the sheets to the user. |
+| T6 | **Gallery in Spanish, part 2:** Treatments (every group, empty), Treatment (every status, ended, no takes, the end and delete dialogs) and both editors (validation errors, the notes, the past first take, no end, the discard and remove dialogs, the date and time pickers, the unit dropdowns). The same devices and scales; then the phone once, light and dark, where the libraries' texts follow its language. Show the sheets to the user. |
+| T7 | **The user's review of the wording** (NF-13): the user reads the sheets and the Spanish files; the changes go into the files; the gallery again for the screens they change. `TranslationsTest` and `./gradlew build` pass. |
+| T8 | **Tests in both languages** (§6.1): `SpanishTextsTest`, with its deliberate bugs; `EndToEndTest`'s `PREVIOUS_MONTH` and any other English literal read in the app's language. Every instrumented test passes on the emulator (English) and the phone (Spanish). |
+| T9 | **Release build 1.1.0 and the acceptance on the phone:** `versionName` 1.1.0, `versionCode` 2; `gradle assembleRelease`, signed, its signature checked with the same certificate as 1.0.0 (P8: SHA-256 digest `d28df13a…a5e7`) and its manifest as plan §3 says, `android:localeConfig` included. L1–L6, L6 on the emulator. Start `ACCEPTANCE.md`. |
+| T10 | **A day of use, and the documents:** L7, set up with the user and read the next day; `ACCEPTANCE.md` finished, with the automated test totals; README (what 1.1 adds, installing 1.1.0); CLAUDE.md (status; the "Text" convention: English and Spanish, `localeFilters` with both, `values-es/`, `TranslationsTest`). Every instrumented test passes on the emulator and the phone. Then the `handover` skill opens the pull request. |
+| T11 | **After the merge, with the user's go-ahead:** the `release` skill for 1.1.0: tag `v1.1.0`, the GitHub release with the APK, installed on the phone over the accepted build, keeping the treatments. Then the `phase-close` skill. |
 
 ## 8. Done criteria
 
 Before the pull request:
 
-- [ ] T1–T9 done
+- [ ] T1–T10 done
 - [ ] Unit tests and lint pass locally and in CI; a string without its Spanish translation fails the build (shown in T1)
 - [ ] Every instrumented test passes on the emulator, in English, and on the phone, in Spanish
 - [ ] Every screen drawn in Spanish at font scale 1 and 2, and the user has reviewed the wording
@@ -327,7 +359,7 @@ Before the pull request:
 - [ ] Every row of `ACCEPTANCE.md` passes, on the device §6.2 names
 - [ ] README and CLAUDE.md updated; HANDOVER.md up to date, and the plan's status table updated
 
-After the merge (T10):
+After the merge (T11):
 
 - [ ] The user's go-ahead
 - [ ] `v1.1.0` tagged on `main`, and the GitHub release has the signed APK, its SHA-256 and the certificate's digest
@@ -335,15 +367,16 @@ After the merge (T10):
 
 ## 9. Open questions
 
-None at the moment. New questions are numbered from Q4.
+None at the moment. New questions are numbered from Q5.
 
 ### Answered
 
 | # | Question | Decision |
 |---|---|---|
 | Q1 | "Today", "Tomorrow" and "Yesterday" in Spanish: lower case or capitalised? | Lower case, like the day and month names java.time writes: "hoy 16:00", "lun 23 nov 16:00", "Empieza: mañana 08:00" (§4.3.2). English keeps them capitalised. |
-| Q2 | Terms the specification's §4.1 doesn't fix (marked † in §4.3.3) | As proposed: an answered take is "registrada" ("Última registrada", "5 registradas"); Taken early is "Ya tomada"; End early is "Detener tratamiento", and an ended treatment's line "Detenido: …", apart from "Terminado: …" for one that finished; Home's sections are "Pendientes", "Próximas" and "Por empezar". T6's review can still change any of them. |
+| Q2 | Terms the specification's §4.1 doesn't fix (marked † in §4.3.3) | As proposed: an answered take is "registrada" ("Última registrada", "5 registradas"); Taken early is "Ya tomada"; End early is "Detener tratamiento", and an ended treatment's line "Detenido: …", apart from "Terminado: …" for one that finished; Home's sections are "Pendientes", "Próximas" and "Por empezar". T7's review can still change any of them. |
 | Q3 | The acceptance's day of use (L7) | One day of the user's own use, reading the texts, with no alert timing: this phase changes no timing, and `NF-1` and `NF-2` were accepted in 1.0 (§6.2). |
+| Q4 | T2: HyperOS has Android's language screen for an app ("Idioma de la aplicación"), which works, but no menu leads to it (the user looked). What now, since Q24 relied on that setting? | Decided by the user, from three options (this button, the app's own picker with `LocaleManager`, or no choice): Settings gets a Language line whose button opens Android's screen (§4.3.8, T4). Specification v0.16 (`NF-12`, Q28) and plan v0.13 (`D-19`) changed first. |
 
 ## 10. Change log
 
@@ -351,3 +384,4 @@ None at the moment. New questions are numbered from Q4.
 |---|---|---|
 | 0.1 | 2026-11-29 | First draft, from plan v0.12 (P9, `D-18`–`D-20`) and specification v0.15 (`NF-8`, `NF-11`–`NF-14`). |
 | 0.2 | 2026-11-29 | Review: Q1–Q3 answered, confirming the draft assumptions; §4.3.3's texts read and agreed by the user. No change to the specification or the plan. Ready. |
+| 0.3 | 2026-11-29 | From T2 (Q4), decided by the user: the Language line in Settings, which opens Android's language setting for the app, since HyperOS's menus don't lead to it. §2 quotes specification v0.16 and plan v0.13; §3, §4.1, §4.2, §4.3.4, the new §4.3.8, §6.1, §6.2's L4 and §7 say so. A new T4; T4–T10 are now T5–T11. |
