@@ -19,17 +19,17 @@ Start or continue phase P9 (Spanish translation and v1.1) of the pills reminder.
 1. Use the phase-start skill for P9. Read only docs/phases/P9-spanish/HANDOVER.md and SPEC.md; they contain everything needed.
 2. Carry on from "Next steps" in the handover. Work through the tasks in SPEC.md §7 in order, on branch phase/p9-spanish. Commit after each task, once the build passes.
 3. Follow SPEC.md. If something in it is wrong or unclear, stop and ask me before changing course. Record every decision or deviation in the handover.
-4. T1–T3 are done. T4, the Language line in Settings, needs the emulator and the phone for its manual check (SPEC §6.1). T5 and T6 draw screens on the emulator, with the debug app's language set to Spanish (cmd locale set-app-locales; put it back afterwards), and T6 on the phone once; show me the sheets, since I review the Spanish wording (T7). T8–T10 need the phone, unlocked, for the instrumented tests and the acceptance. Ask before changing anything on the phone; put the app's language, the font scale and the dark theme back as found. ACCEPTANCE.md is public: times and conditions only. The keystore's password never goes in the repo or in your output. Tag and release only after I've merged the pull request and said go (T11).
+4. T1–T5 are done. T6 draws the rest of the screens on the emulator, with the debug app's language set to Spanish (cmd locale set-app-locales; put it back afterwards), and on the phone once; show me the sheets, since I review the Spanish wording (T7). T8–T10 need the phone, unlocked, for the instrumented tests and the acceptance. Ask before changing anything on the phone; put the app's language, the font scale and the dark theme back as found. ACCEPTANCE.md is public: times and conditions only. The keystore's password never goes in the repo or in your output. Tag and release only after I've merged the pull request and said go (T11).
 5. Before the session ends, or once T1–T10 are done, use the handover skill. When the done criteria before the pull request pass, open the pull request and wait for me to merge it.
 ```
 
 ## Current state
 
-T1–T4 are done. The app is in Spanish on a Spanish phone, follows Android's language setting for the app, and its Reminders category's name follows each change when the app opens. HyperOS has no menu to Android's language screen for an app (T2), so Settings has a Language line that opens it (T4, SPEC v0.3): on both devices a choice there brings the app back on Settings in the new language. Home, Settings and Take are drawn in Spanish at font scales 1, 1.4 and 2 (T5), with two fixes; Treatments, Treatment and the editors aren't yet (T6), and the instrumented suite hasn't run in both languages (T8). The emulator's debug app is left in Spanish (`[es]`) for T6.
+T1–T5 are done, pushed to `phase/p9-spanish`; no pull request yet. The app is in Spanish on a Spanish phone, follows Android's language setting for the app, and its Reminders category's name follows each change when the app opens. HyperOS has no menu to Android's language screen for an app (T2), so Settings has a Language line that opens it (T4, SPEC v0.3): on both devices a choice there brings the app back on Settings in the new language. Home, Settings and Take are drawn in Spanish at font scales 1, 1.4 and 2 (T5), with two fixes; Treatments, Treatment and the editors aren't yet (T6). `./gradlew build` passes (`:app` 270 tests, `:core` 177). The instrumented suite passes on the emulator in English but for one flaky test (Known issues); it hasn't run in Spanish on the phone yet, and `EndToEndTest` still has an English literal (T8). The merged manifests and release dependencies are the same as `main`'s.
 
 ## Next steps
 
-1. T6 (`screen-gallery` skill): Treatments (every group, empty), Treatment (every status, ended, no takes, the end and delete dialogs) and both editors (validation errors, notes, a past first take, no end, the discard and remove dialogs, the date and time pickers, the unit dropdowns), on the emulator with the debug app in Spanish (it is `[es]` now; `cmd locale set-app-locales io.github.davamix.pillsreminder.debug --locales ""` puts it back), at font scales 1, 1.4 and 2; then the phone once, light and dark. T5's gallery file, `SpanishGallery.kt`, is in the session's scratchpad, which a new session doesn't have: write T6's from the screens' `…Content` composables. Show the user the sheets.
+1. T6 (`screen-gallery` skill): Treatments (every group, empty), Treatment (every status, ended, no takes, the end and delete dialogs) and both editors (validation errors, notes, a past first take, no end, the discard and remove dialogs, the date and time pickers, the unit dropdowns), on the emulator with the debug app in Spanish (`cmd locale set-app-locales io.github.davamix.pillsreminder.debug --locales es` first, and `--locales ""` afterwards; it is `[]` now), at font scales 1, 1.4 and 2 (`gallery.sh … 1.4`); then the phone once, light and dark. T5's gallery file, `SpanishGallery.kt`, is in the session's scratchpad, which a new session doesn't have: write T6's from the screens' `…Content` composables. Show the user the sheets.
 
 ## Tasks
 
@@ -91,8 +91,9 @@ Anything decided during implementation that isn't in SPEC.md, or that changes it
 
 ## Known issues
 
+- **`EditStartedTreatmentTest` failed once in the full suite on the emulator** (English, font scale 1, 29 Nov): "a started medicine edited from 8 to 12 hours…": the note "Changes apply to takes from now on…" was "not displayed" right after `performScrollTo()`. Run alone it passed twice. P6's test, untouched by P9: it types into "Every", which raises the keyboard, then scrolls and asserts, and the window resizes when the keyboard comes up (CLAUDE.md, "Compose UI tests"). For T8: `closeSoftKeyboard()` before the scroll, then the suite again.
 - **For the skills review** (`phase-close`): the `phone` skill's install pitfalls could add HyperOS's list of apps blocked from installing over USB debugging, which gives `INSTALL_FAILED_USER_RESTRICTED` with its prompt closing at once (T2).
-- **For the skills review** (`phase-close`): the Write and Edit tools write a ` ` typed in a file's text as the raw character (bytes `C2 A0`). In the Spanish XML, Android reads it the same, but the files no longer read like the English ones, and a bugs file's `old` text with the escape no longer matched. T1 wrote the escapes back with a scratchpad script, and wrote `Char(0xA0)` in Kotlin. CLAUDE.md's "Environment" could say so.
+- **For the skills review** (`phase-close`): the Write and Edit tools write a `\u00A0` typed in a file's text as the raw character (bytes `C2 A0`). In the Spanish XML, Android reads it the same, but the files no longer read like the English ones, and a bugs file's `old` text with the escape no longer matched. T1 wrote the escapes back with a scratchpad script, and wrote `Char(0xA0)` in Kotlin. CLAUDE.md's "Environment" could say so.
 
 - From earlier phases: AGP's Gradle 10 deprecation notice and ktlint's `sun.misc.Unsafe` warnings on JDK 25 are harmless (P1).
 - The emulator's debug app keeps two notification categories from P5's probes ("Probe reminders" and `reminders-mutant`). They aren't the app's Reminders category, so L3's and T2's readings of the category's name ignore them.
@@ -104,11 +105,20 @@ None: no earlier phase left anything for P9, and P9 leaves nothing for later.
 ## How to verify
 
 - `./gradlew build`: compiles, runs the unit tests (`TranslationsTest` included, from T1) and Lint, whose translation checks fail on a missing Spanish text.
-- From T8: every instrumented test, on the emulator (English) and on the phone (Spanish), with the `phone` skill's `instrument`.
+- Every instrumented test: `source .claude/skills/phone/helpers.sh emulator && gradle installDebug installDebugAndroidTest && instrument`, with the debug app's language at `[]` on the emulator (English). From T8, on the phone too (Spanish).
+- The Language line by hand: Settings › "Choose language" (or "Elegir idioma") opens `com.android.settings/.localepicker.AppLocalePickerActivity` (`top_activity`); a choice there brings the app back on Settings in that language.
+- The app's language on a device: `$adb shell cmd locale get-app-locales <package>`; the category's name: `dumpsys notification --noredact`, in the app's own `AppSettings` section only.
 
 ## Session log
 
 Newest first.
+
+### 2026-11-29 (handover)
+
+- Checks: `ktlintFormat`, then `./gradlew build`: passes, `:app` 270 unit tests and `:core` 177, no failures, no Lint finding (on the T5 code; only this file changed since). Every instrumented test on the emulator (English, font scale 1, the debug app at `[]`), `instrument`: 52 tests, 51 passed; `EditStartedTreatmentTest` failed once and passed twice alone (Known issues). Not run on the phone: its run in Spanish is T8's, and `EndToEndTest`'s English literal would fail there until then. `compare-manifests.sh`: debug and release manifests the same as `main` (14 and 11 entries), release dependencies the same (120 libraries); the `android:localeConfig` attribute doesn't show there (D-19).
+- No new SPEC version: the session's decisions settle points the SPEC leaves open, or are UI text. The `lint { error += … }` setting is to fold into SPEC §2.1 and §4.3.7 at the end (Decisions).
+- Device state left behind: **emulator**, the debug app's language `[]`, font scale 1.0, no test treatment; the emulator stopped. **Phone**, the debug app freshly installed (it wasn't there before), its notifications allowed at its first launch, its language `[]`, no test treatment, nothing in the shade; the release app untouched. The debug app is off HyperOS's list of apps blocked from installing over USB debugging, which the user changed.
+- Slip, no record kept: during T2 one command printed the phone's launcher texts, because an intent opened nothing; reported to the user, and not written anywhere. Since then, screens are read only after `top_activity` shows the app or a settings screen.
 
 ### 2026-11-29 (T5)
 
