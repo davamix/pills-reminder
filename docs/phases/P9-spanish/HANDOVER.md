@@ -25,11 +25,11 @@ Start or continue phase P9 (Spanish translation and v1.1) of the pills reminder.
 
 ## Current state
 
-T1–T3 are done. The app is in Spanish on a Spanish phone, follows Android's language setting for the app, and its Reminders category's name follows each change when the app opens. T2 found that **HyperOS has no menu to Android's language screen for an app**, though the screen itself works on the phone ("Measurements (T2)"). The user decided on a Language line in Settings that opens that screen (Decisions, 29 Nov). Specification v0.16, plan v0.13 and SPEC v0.3 say so, with a new T4 for it; `main` is merged into this branch.
+T1–T4 are done. The app is in Spanish on a Spanish phone, follows Android's language setting for the app, and its Reminders category's name follows each change when the app opens. HyperOS has no menu to Android's language screen for an app (T2), so Settings has a Language line that opens it (T4, SPEC v0.3): on both devices a choice there brings the app back on Settings in the new language. The screens haven't been drawn in Spanish yet (T5, T6), and the instrumented suite hasn't run in both languages (T8).
 
 ## Next steps
 
-1. T4 (SPEC §4.3.8): `openAppLanguage` in `ui/settings/AppLanguage.kt`; the line in `SettingsContent`, with `onOpenLanguage` from `SettingsScreen` through `dropUnlessResumed`; its three texts in `strings_settings.xml`, English and Spanish; `LanguageLineTest` with its deliberate bugs; then the manual check on the emulator and the phone.
+1. T5 (`screen-gallery` skill): Home in every state, Settings (every line's status, the HyperOS steps, the Language line, the first launch) and the Take screen, with the debug app's language set to Spanish on the emulator (`cmd locale set-app-locales io.github.davamix.pillsreminder.debug --locales es`, and `--locales ""` afterwards), light and dark, font scale 1 and 2. The gallery's data: the example with Spanish names (SPEC §5). Show the user the sheets.
 
 ## Tasks
 
@@ -40,7 +40,7 @@ The task IDs come from SPEC.md §7.
 | T1 | Done | The Spanish files, `TranslationsTest` (8 tests, 10 deliberate bugs caught), Lint's checks shown to fail (5 bugs) |
 | T2 | Done | Measured on both devices ("Measurements (T2)"); HyperOS has no menu to the language screen, so the SPEC changes (Decisions) |
 | T3 | Done | The `APP_OPEN` reconcile prepares the shade; `RemindersTest` +2 tests, 3 deliberate bugs caught; checked on the emulator and the phone |
-| T4 | To do | The Language line in Settings (SPEC v0.3, Q4) |
+| T4 | Done | The Language line in Settings (SPEC v0.3, Q4); `LanguageLineTest`, 3 tests, 3 of 4 deliberate bugs caught (the fourth can't be seen); checked on the emulator and the phone |
 | T5 | To do | Gallery in Spanish: Home, Settings, Take |
 | T6 | To do | Gallery in Spanish: Treatments, Treatment, the editors; the phone once |
 | T7 | To do | The user's review of the wording |
@@ -63,6 +63,8 @@ Anything decided during implementation that isn't in SPEC.md, or that changes it
 | 2026-11-29 | From T2: `settings_autostart` is "Autoinicio en segundo plano", the title of HyperOS's Autostart list, and `settings_battery_hyperos` names its "Configuraciones de segundo plano", the heading of the app's battery saver page. `settings_notifications_no_pop_up` stays generic: the sentence shows on stock Android too, where the setting has another name (SPEC §4.3.6). | Read on the phone ("Measurements (T2)"). |
 | 2026-11-29 | **HyperOS has no menu to Android's language screen for an app** (T2). The user decided: Settings gets a Language line whose button opens that screen (`Settings.ACTION_APP_LOCALE_SETTINGS`); the app chooses and stores no language itself. Changes `NF-12` and its Q24, and plan `D-19`; a SPEC change and a new task, before the rest. | SPEC §4.3.4: "If it doesn't, the phase stops: the user decides again". The screen opened with the intent works on the phone; only HyperOS's menus don't reach it (the user looked). Options offered: this button, the app's own picker (`LocaleManager`), or no choice. |
 | 2026-11-29 | T3: the `APP_OPEN` reconcile prepares the shade (`Reminders.reconcile`); `Reconciler.kt`'s comment on `ReconcileTrigger` says so. | T2: the process survives a change of language on both devices, so `Reminders.start()`'s one `prepare()` left the category in the old language. Since a change rebuilds the activity, whose `onStart` reconciles with `APP_OPEN`, the name now changes at once when the app is in front. |
+| 2026-11-29 | T4's button follows SPEC §4.3.8; its texts: "Language", "The app follows the phone's language, in English or Spanish. You can choose one for this app only.", "Choose language"; "Idioma", "La aplicación sigue el idioma del teléfono, en español o en inglés. Puedes elegir uno solo para esta aplicación.", "Elegir idioma". | The SPEC's suggestions, unchanged. |
+| 2026-11-29 | Finding, no change: Android's language screen closes itself after a choice, and the app comes back on Settings, rebuilt in the new language, with the category's name changed (T4's manual check). The screen is in the phone's own language, not the app's: "System default" on the emulator, "Predeterminado del sistema" on the phone, whatever the app's language. | Seen on both devices. Worth knowing for L4 and for driving it over adb. |
 | 2026-11-29 | Finding, no change: with `set-app-locales fr`, the phone shows Spanish, the emulator English. | Android puts the app's languages before the phone's: on the phone `[fr]` falls back to the phone's Spanish, on the emulator to its English. `NF-12`'s "English for any other language" holds for the phone's own language; Android's setting for the app offers only English and Spanish. |
 
 ## Measurements (T2)
@@ -103,6 +105,12 @@ None: no earlier phase left anything for P9, and P9 leaves nothing for later.
 ## Session log
 
 Newest first.
+
+### 2026-11-29 (T4)
+
+- Done: the SPEC change for the Language line (specification v0.16, plan v0.13, SPEC v0.3, merged from `main`), then T4: `openAppLanguage` (`ui/settings/AppLanguage.kt`), the line in `SettingsContent` after HyperOS's steps, `onOpenLanguage` from `SettingsScreen` through `dropUnlessResumed`, three texts in both languages. `LanguageLineTest`, 3 instrumented tests, pass on the emulator. `./gradlew build` passes: `:app` 270 tests, `:core` 177, no Lint finding.
+- Deliberate bugs, `LanguageLineTest` on the emulator (3 of 4 caught): `button-calls-nothing` by the asks-once test; `line-left-out` by all three; `line-before-check` by the follows-the-check test. **`small-button` (the button as a 20 dp text with `toggleable`) not caught, and can't be:** Compose extends every clickable's touch area to the 48 dp minimum, and `touchBoundsInRoot` reports that area, so touches still work over 48 dp (`NF-7` holds). P7's touch-height checks rest on the same.
+- Manual check, both devices, debug build: the button opens `com.android.settings/.localepicker.AppLocalePickerActivity`. Emulator: Español (España), then System default; phone: English (United Kingdom), then Predeterminado del sistema. Each time the app came back on Settings in the chosen language, the category's name with it; both left at `[]`.
 
 ### 2026-11-29 (T2, T3)
 

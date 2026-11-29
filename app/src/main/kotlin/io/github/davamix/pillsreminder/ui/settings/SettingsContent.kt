@@ -68,7 +68,7 @@ data class SettingsState(
 
 /**
  * Settings: the reminder check (RM-9). Android's items, each with its button, then HyperOS's steps to confirm on a
- * HyperOS phone. Stateless: it draws [state].
+ * HyperOS phone, then the app's language, whose button calls [onOpenLanguage] (NF-12). Stateless: it draws [state].
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -78,6 +78,7 @@ fun SettingsContent(
     onOpen: (CheckItem) -> Unit,
     onConfirm: (HyperOsStep, Boolean) -> Unit,
     onProblemShown: () -> Unit,
+    onOpenLanguage: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val snackbar = remember { SnackbarHostState() }
@@ -87,7 +88,7 @@ fun SettingsContent(
         topBar = { TopAppBar(title = { Text(stringResource(R.string.settings_title)) }, navigationIcon = { BackButton(onBack) }) },
         snackbarHost = { SnackbarHost(snackbar) },
     ) { padding ->
-        if (state != null) CheckList(state.check, padding, onOpen, onConfirm)
+        if (state != null) CheckList(state.check, padding, onOpen, onConfirm, onOpenLanguage)
     }
 }
 
@@ -97,6 +98,7 @@ private fun CheckList(
     padding: PaddingValues,
     onOpen: (CheckItem) -> Unit,
     onConfirm: (HyperOsStep, Boolean) -> Unit,
+    onOpenLanguage: () -> Unit,
 ) {
     val direction = LocalLayoutDirection.current
     val (steps, android) = check.lines.partition { it.item.step != null }
@@ -121,6 +123,21 @@ private fun CheckList(
                 }
             }
             items(steps, key = { it.item.name }) { line -> LineCard(line, check.hyperOs, onOpen, onConfirm) }
+        }
+        item(key = "language") { LanguageCard(onOpenLanguage) }
+    }
+}
+
+/** The app's language (NF-12, P9 SPEC §4.3.8): its button opens Android's language setting for the app. */
+@Composable
+private fun LanguageCard(onOpenLanguage: () -> Unit) {
+    Column(Modifier.padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Heading(R.string.settings_language_heading)
+        Card(modifier = Modifier.fillMaxWidth()) {
+            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(stringResource(R.string.settings_language_text), style = MaterialTheme.typography.bodyMedium)
+                ActionButton(R.string.settings_language_choose, primary = false, onClick = onOpenLanguage)
+            }
         }
     }
 }

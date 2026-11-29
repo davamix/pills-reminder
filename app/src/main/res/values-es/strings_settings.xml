@@ -44,4 +44,8 @@
     <string name="settings_open">Abrir ajustes</string>
     <string name="settings_turn_off">Desactivar</string>
     <string name="settings_done">Hecho</string>
+
+    <string name="settings_language_heading">Idioma</string>
+    <string name="settings_language_text">La aplicación sigue el idioma del teléfono, en español o en inglés. Puedes elegir uno solo para esta aplicación.</string>
+    <string name="settings_language_choose">Elegir idioma</string>
 </resources>

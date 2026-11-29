@@ -44,4 +44,9 @@
     <string name="settings_open">Open settings</string>
     <string name="settings_turn_off">Turn off</string>
     <string name="settings_done">Done</string>
+
+    <!-- The app's language (NF-12, P9 SPEC §4.3.8): its button opens Android's language setting for the app. -->
+    <string name="settings_language_heading">Language</string>
+    <string name="settings_language_text">The app follows the phone\'s language, in English or Spanish. You can choose one for this app only.</string>
+    <string name="settings_language_choose">Choose language</string>
 </resources>
