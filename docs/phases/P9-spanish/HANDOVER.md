@@ -116,13 +116,21 @@ None: no earlier phase left anything for P9, and P9 leaves nothing for later.
 ## How to verify
 
 - `./gradlew build`: compiles, runs the unit tests (`TranslationsTest` included, from T1) and Lint, whose translation checks fail on a missing Spanish text.
-- Every instrumented test: `source .claude/skills/phone/helpers.sh emulator && gradle installDebug installDebugAndroidTest && instrument`, with the debug app's language at `[]` on the emulator (English). From T8, on the phone too (Spanish).
+- Every instrumented test: `source .claude/skills/phone/helpers.sh emulator && gradle installDebug installDebugAndroidTest && instrument`, with the debug app's language at `[]` on the emulator (English); the same with `phone` (Spanish), the phone unlocked. On the phone the first grant of op 10021 after the install may not hold: `allow_test_start`, then `instrument` again (Known issues).
+- The release build: `./gradlew assembleRelease`, then `apksigner verify --print-certs` (the digest `d28df13a…a5e7`) and the manifest (`release` skill, steps 2 and 3), whose `android:localeConfig` lists `en` and `es` (`aapt2 dump xmltree`).
+- The Spanish screens: a throwaway gallery (`screen-gallery` skill) with the debug app at `[es]` on the emulator; T5's and T6's gallery files were in their sessions' scratchpads.
 - The Language line by hand: Settings › "Choose language" (or "Elegir idioma") opens `com.android.settings/.localepicker.AppLocalePickerActivity` (`top_activity`); a choice there brings the app back on Settings in that language.
 - The app's language on a device: `$adb shell cmd locale get-app-locales <package>`; the category's name: `dumpsys notification --noredact`, in the app's own `AppSettings` section only.
 
 ## Session log
 
 Newest first.
+
+### 2026-11-29 (handover)
+
+- Checks: `ktlintFormat`, then `./gradlew build`: passes, `:app` 270 unit tests and `:core` 177, no failures, no Lint finding. `compare-manifests.sh`: debug and release manifests the same as `main` (14 and 11 entries), release dependencies the same (120 libraries); `android:localeConfig` doesn't show there, and T9 read it in the release APK. Instrumented tests not run again: the last full runs, 61 of 61 on the emulator (English) and on the phone (Spanish), were on `e1fbf28`; since then only the version (`22b431d`) and documents changed.
+- No pull request yet: L7, the user's day of use, runs until 30 November (done criteria).
+- Device state left behind: as in T9's entry; the emulator stopped.
 
 ### 2026-11-29 (T10, part)
 
