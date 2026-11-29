@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | v0.13, agreed: the base for the [implementation plan](IMPLEMENTATION_PLAN.md) |
+| **Status** | v0.14. 1.0's requirements are agreed: the base for the [implementation plan](IMPLEMENTATION_PLAN.md). 1.1's are proposed, under review ([§2](#planned-for-the-next-release)) |
 | **Last updated** | 2026-11-29 |
 | **Platform** | Android phone, single user, personal use |
 | **Releases** | 1.0.0 (2026-11-25) |
@@ -69,7 +69,15 @@ What each release holds. A later release lists the requirements it adds or chang
 
 ### Planned for the next release
 
-None yet. An idea from [§10](#10-future-ideas) picked for a release moves here, as requirements with new IDs, `Proposed` until a review agrees them.
+**1.1.0: the app in Spanish.** Its requirements are `Proposed` until a review agrees them:
+
+- Every text the app shows has a Spanish translation, the libraries' own texts included (`NF-11`).
+- The app shows the phone's language, Spanish or English, and Android's language setting for the app can choose either one on its own (`NF-12`, Q24).
+- The Spanish is Spain's, with the terms in [§4.1](#41-glossary) (`NF-13`, Q27).
+- Every screen still fits in Spanish, whose texts are often longer (`NF-14`).
+- `NF-8` changes: the UI is in English or Spanish.
+
+An idea from [§10](#10-future-ideas) picked for a later release moves here the same way, as requirements with new IDs.
 
 ### Out of scope
 
@@ -84,6 +92,7 @@ Until a release plans it here:
 - Treatments for several people, or profiles: you manage every treatment in the app yourself (Q14).
 - Backups and exports (Q17).
 - Tablets, landscape layout, smartwatches and home-screen widgets.
+- Languages other than English and Spanish.
 
 ## 3. Target device
 
@@ -107,7 +116,7 @@ What this means for the app:
 - **HyperOS restricts apps in the background.** For an app installed outside the store, HyperOS turns *Autostart* off and limits its battery use. Either can stop reminders after the app is swiped away or the phone restarts. The app can't change these settings, and can't read Autostart at all, so it guides you to them (`RM-9`). This was seen on this same phone in the owner's earlier project, [IAmOk](https://github.com/davamix/IAmOk/blob/main/docs/testing/device-matrix.md), which also found that a *Force stop* cancels every alarm (`NF-2`).
 - **Installing from the PC** needs *Install via USB* turned on in HyperOS's developer options.
 - **The emulator can't answer the riskiest question.** It has no HyperOS power management, and its Doze is not a real phone's. Whether reminders arrive on time is checked on the phone (`NF-1`).
-- **The system language is Spanish,** but the app starts in English, with every text ready for a Spanish translation (`NF-8`).
+- **The system language is Spanish.** 1.0 is in English, with every text ready for a translation (`NF-8`). From 1.1 the app follows the phone's language, so on this phone it is in Spanish (`NF-12`).
 - The layout targets a phone in portrait, about 393 dp wide.
 
 ## 4. Concepts
@@ -126,6 +135,24 @@ What this means for the app:
 | **Reminder** | The phone's alert for a take that is due. |
 | **Due** | A take whose time has come, and which hasn't been answered yet. |
 | **Snooze** | Asking a reminder to alert again a few minutes later. |
+
+**In Spanish** (`NF-13`, from 1.1), the app uses these terms. They are proposals, under review (Q27).
+
+| English | Spanish | Note |
+|---|---|---|
+| Treatment | tratamiento | |
+| Medicine | medicamento | |
+| Dose | dosis | |
+| Interval | intervalo | "cada 8 horas", "cada 2 días", "cada semana" |
+| Duration | duración | "durante 7 días", "durante 12 semanas", or "sin fin" |
+| First take | primera toma | |
+| Take | toma | Feminine, so its states are too: "Tomada", "Omitida". |
+| Reminder | recordatorio | The notification category is "Recordatorios". |
+| Snooze, Skip | posponer, omitir | The reminder's actions (`RM-3`): "Tomada", "Posponer", "Omitir". |
+| Take states: Pending, Due, Taken, Skipped, Missed | Programada, Pendiente, Tomada, Omitida, Olvidada | "Pendiente" is **Due**, not Pending: in Spanish a take is *pendiente* once its time has come. |
+| Treatment statuses: Active, Upcoming, Finished | Activo, Por empezar, Terminado | |
+| Reminder check | comprobación de recordatorios | |
+| Settings | Ajustes | As Android's own Spanish names its settings. |
 
 ### 4.2 Structure
 
@@ -339,13 +366,24 @@ Reminder:
 | NF-5 | **Battery:** nothing runs in the background between reminders. The app wakes only to alert. | Agreed |
 | NF-6 | **Compatibility:** runs on Android 13 (API 33) on the target phone, and keeps working if the phone is updated to a later Android version. The lowest version supported is set in the implementation plan. | Agreed |
 | NF-7 | **Phone layout:** portrait only, for a screen about 393 dp wide. Touch targets are at least 48 dp. Text stays usable with the system's larger font sizes. | Agreed |
-| NF-8 | **Language and formats:** the UI is in English. All user-facing text lives in resource files, so a Spanish translation can be added later without code changes. Times follow the phone's 24-hour clock setting. Day and month names are in the UI's language, such as "Mon 23 Nov", so a translation brings its own. | Agreed |
+| NF-8 | **Language and formats:** the UI is in English or Spanish (`NF-11`, `NF-12`). All user-facing text lives in resource files, so a translation needs no code changes. Times follow the phone's 24-hour clock setting. Day and month names are in the UI's language, such as "Mon 23 Nov" in English and "lun 23 nov" in Spanish, so a translation brings its own. (Changed for 1.1; in 1.0 the UI was in English only.) | Proposed |
 | NF-9 | **Distribution:** installed as an APK from the development machine (`adb` or Android Studio). It is never published on Google Play. | Agreed |
 | NF-10 | **Theme:** follows the system's light or dark setting. | Agreed |
+| NF-11 | **Spanish translation:** every text the app shows has a Spanish translation: its screens and dialogs, its reminders and their actions, its Reminders notification category in Android's settings, and the texts of the libraries it uses, such as the date picker's. Texts you enter (names, doses, instructions, notes) are shown as you wrote them. The debug tools (plan `D-15`) stay in English. | Proposed |
+| NF-12 | **Which language:** the app shows Spanish when the phone's language is Spanish, of any region, and English for any other language. Android's language setting for the app (Android 13 and later) can set it to English or Spanish without changing the phone's language (Q24). A change of language shows on the app's screens at once (Q26). | Proposed |
+| NF-13 | **Spanish wording:** Spanish as written in Spain, addressing you as "tú", as Android's own Spanish texts do, with the terms in [§4.1](#41-glossary). Where the reminder check (`RM-9`) names a setting of Android or HyperOS, it uses the name the phone shows in Spanish. | Proposed |
+| NF-14 | **Layout in Spanish:** Spanish texts are often longer than English ones; every screen, dialog and reminder still meets `NF-7` in Spanish, with the system's larger font sizes too. | Proposed |
 
 ## 8. Open questions
 
-None at the moment. New questions are numbered from Q24, and each one lists the assumption the document uses until it is answered.
+Each question lists the assumption this draft makes until it is answered. These four are for 1.1, the Spanish translation. New questions are numbered from Q28.
+
+| # | Question | Draft assumption |
+|---|---|---|
+| Q24 | How is the language chosen? Android 13 has a language setting per app, which the app only has to declare; whether HyperOS shows it on this phone is checked on the phone. The other way is a Language choice in the app's own Settings screen. | The phone's language, and Android's setting for the app; no choice inside the app (`NF-12`). If HyperOS doesn't show Android's setting, the phase asks again. |
+| Q25 | The app's name: does it stay "Pills Reminder" in Spanish, or get a Spanish name, such as "Recordatorio de pastillas"? It shows under the launcher icon, at the top of each reminder, and in HyperOS's Autostart list, which the reminder check tells you to find it in. | It stays "Pills Reminder" in both languages. |
+| Q26 | Reminders already in the shade when the language changes: Android keeps a posted notification's texts until the app posts it again. | They keep their texts until they are posted again: at their next repeat, or for the next take. The Reminders category's name changes the next time the app opens. |
+| Q27 | The Spanish terms in [§4.1](#41-glossary), in particular the take states (Programada, Pendiente, Tomada, Omitida, Olvidada), the treatment statuses (Activo, Por empezar, Terminado) and "sin fin" for no end. | The table as written (`NF-13`). |
 
 ## 9. Decisions
 
@@ -367,7 +405,7 @@ None at the moment. New questions are numbered from Q24, and each one lists the 
 | Q12 | Editing a started treatment | Changes apply from now on (`TR-10`). |
 | Q13 | Dose units | Free text, with no list of units and no limit on the amount, so thirds or any other fraction can be written (`TR-3`, `TR-7`). |
 | Q14 | Several people | No profiles. You manage every treatment in the app yourself (§2). |
-| Q15 | UI language | English first, with every text in resource files for a later Spanish translation (`NF-8`). |
+| Q15 | UI language | English first, with every text in resource files for a later Spanish translation (`NF-8`). 1.1 plans that translation (`NF-11`–`NF-14`). |
 | Q16 | Lock screen | It shows the reminder's full content (`RM-11`). |
 | Q17 | Backups | No backup and no export. Uninstalling the app deletes everything. (`NF-3`, `NF-4`) |
 | Q18 | Distribution | Installed from the PC only. It won't be published on Google Play. (`NF-9`) |
@@ -392,7 +430,6 @@ The backlog: ideas no release plans yet, listed so they are not lost. An idea pi
 - A history of the takes of each treatment, with a summary per medicine, and statistics across treatments (`TK-6`).
 - Counting the pills left, with a reminder to buy more.
 - Exporting and importing treatments, as a backup (Q17).
-- A Spanish translation (Q15).
 - A home-screen widget with the next takes.
 - An optional early warning a few minutes before a take.
 - A photo of the medicine or its box, to recognise it.
@@ -415,3 +452,4 @@ The backlog: ideas no release plans yet, listed so they are not lost. An idea pi
 | 0.11 | 2026-11-22 | From P7's measurements on the phone (P7 T1), decided by the user. `RM-9`: HyperOS's battery saver at "No restrictions" also turns Android's battery optimisation off, rather than being the same setting: going back to HyperOS's default doesn't undo an exemption given in Android's dialog. |
 | 0.12 | 2026-11-25 | From P8's acceptance on the phone (A11), decided by the user: a future idea in §10, a warning in the reminder check when the notification volume is muted or very low. Not in v1.0; no requirement changes. |
 | 0.13 | 2026-11-29 | How releases after 1.0 are organised, decided by the user: this specification is a living document for every release. §2 lists what each release holds ("In 1.0", "Planned for the next release", "Out of scope"), §10 is the backlog, and the document's versions stay its own. The header lists the releases. No requirement changes. |
+| 0.14 | 2026-11-29 | For 1.1, a Spanish translation, taken from §10 (Q15). Proposed: `NF-11` (every text in Spanish, the libraries' too; the debug tools stay in English), `NF-12` (the phone's language, or Android's setting for the app), `NF-13` (Spain's Spanish, with "tú", and the terms in a new Spanish table in §4.1), `NF-14` (every screen fits in Spanish); `NF-8` changed (English or Spanish). §2 lists them under the next release, and "Languages other than English and Spanish" is out of scope. §3 and Q15 updated. New questions Q24–Q27. |
