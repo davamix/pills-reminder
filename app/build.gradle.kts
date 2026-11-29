@@ -22,8 +22,9 @@ android {
         // Android 13, the phone (plan D-11).
         minSdk = 33
         targetSdk = 37
-        versionCode = 1
-        versionName = "1.0.0"
+        // One higher for each release, signed with the same key (plan §6.5): 1.0.0 was 1.
+        versionCode = 2
+        versionName = "1.1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
