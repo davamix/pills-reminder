@@ -58,9 +58,10 @@
     <string name="take_state_taken">Tomada</string>
     <string name="take_state_skipped">Omitida</string>
     <string name="take_state_missed">Olvidada</string>
-    <!-- A time or a day after a colon, never after "a las" or "el" (P9 SPEC §4.3.2). -->
-    <string name="taken_at">Tomada: %1$s</string>
-    <string name="taken_on">Tomada: %1$s</string>
+    <!-- A time or a day after a colon, never after "a las" or "el" (P9 SPEC §4.3.2), with a non-breaking space so
+         that the line doesn't break between "Tomada:" and its time (P9 T6). -->
+    <string name="taken_at">Tomada:\u00A0%1$s</string>
+    <string name="taken_on">Tomada:\u00A0%1$s</string>
 
     <string name="status_active">Activo</string>
     <string name="status_upcoming">Por empezar</string>

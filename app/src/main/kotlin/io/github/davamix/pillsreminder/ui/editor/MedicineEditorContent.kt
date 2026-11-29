@@ -37,6 +37,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -54,7 +55,6 @@ import io.github.davamix.pillsreminder.ui.common.DateField
 import io.github.davamix.pillsreminder.ui.common.DateTimeText
 import io.github.davamix.pillsreminder.ui.common.ShowProblem
 import io.github.davamix.pillsreminder.ui.common.TimeField
-import io.github.davamix.pillsreminder.ui.common.isLargeFont
 import io.github.davamix.pillsreminder.ui.common.rememberDateTimeText
 import java.time.LocalDate
 import java.time.LocalTime
@@ -220,7 +220,14 @@ private fun MedicineForm(
     }
 }
 
-/** The first take's date and time: side by side, or one under the other at a large font scale (NF-7). */
+/**
+ * From this font scale on, the first take's date and time go one under the other (NF-7, NF-14). At the phone's "big"
+ * font, 1.4, the date's half-width button broke "mié 25 nov" after the day's number (P9 T6). Home's rows stack from the
+ * same scale (P7). The pickers keep their own switch to their input mode, at 1.5 (`isLargeFont`).
+ */
+private const val STACKED_FONT_SCALE = 1.3f
+
+/** The first take's date and time: side by side, or one under the other from [STACKED_FONT_SCALE]. */
 @Composable
 private fun FirstTake(
     editing: MedicineEditing,
@@ -232,7 +239,7 @@ private fun FirstTake(
     val dateLabel = stringResource(R.string.editor_first_take_date)
     val timeLabel = stringResource(R.string.editor_first_take_time)
     Text(stringResource(R.string.editor_first_take), style = MaterialTheme.typography.titleSmall)
-    if (isLargeFont()) {
+    if (LocalDensity.current.fontScale >= STACKED_FONT_SCALE) {
         DateField(dateLabel, firstTake.toLocalDate(), today, text, actions.onFirstTakeDate, Modifier.fillMaxWidth())
         TimeField(timeLabel, firstTake.toLocalTime(), text, actions.onFirstTakeTime, Modifier.fillMaxWidth())
     } else {

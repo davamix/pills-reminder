@@ -25,11 +25,12 @@ Start or continue phase P9 (Spanish translation and v1.1) of the pills reminder.
 
 ## Current state
 
-T1–T5 are done, pushed to `phase/p9-spanish`; no pull request yet. The app is in Spanish on a Spanish phone, follows Android's language setting for the app, and its Reminders category's name follows each change when the app opens. HyperOS has no menu to Android's language screen for an app (T2), so Settings has a Language line that opens it (T4, SPEC v0.3): on both devices a choice there brings the app back on Settings in the new language. Home, Settings and Take are drawn in Spanish at font scales 1, 1.4 and 2 (T5), with two fixes; Treatments, Treatment and the editors aren't yet (T6). `./gradlew build` passes (`:app` 270 tests, `:core` 177). The instrumented suite passes on the emulator in English but for one flaky test (Known issues); it hasn't run in Spanish on the phone yet, and `EndToEndTest` still has an English literal (T8). The merged manifests and release dependencies are the same as `main`'s.
+T1–T6 are done, pushed to `phase/p9-spanish`; no pull request yet. T6 drew Treatments, Treatment and both editors in Spanish (emulator at font scales 1, 1.4 and 2; the phone once), with two fixes; the sheets wait for the user's review of the wording (T7). The app is in Spanish on a Spanish phone, follows Android's language setting for the app, and its Reminders category's name follows each change when the app opens. HyperOS has no menu to Android's language screen for an app (T2), so Settings has a Language line that opens it (T4, SPEC v0.3): on both devices a choice there brings the app back on Settings in the new language. Home, Settings and Take are drawn in Spanish at font scales 1, 1.4 and 2 (T5), with two fixes. `./gradlew build` passes (`:app` 270 tests, `:core` 177). The instrumented suite passes on the emulator in English but for one flaky test (Known issues); it hasn't run in Spanish on the phone yet, and `EndToEndTest` still has an English literal (T8). The merged manifests and release dependencies are the same as `main`'s.
 
 ## Next steps
 
-1. T6 (`screen-gallery` skill): Treatments (every group, empty), Treatment (every status, ended, no takes, the end and delete dialogs) and both editors (validation errors, notes, a past first take, no end, the discard and remove dialogs, the date and time pickers, the unit dropdowns), on the emulator with the debug app in Spanish (`cmd locale set-app-locales io.github.davamix.pillsreminder.debug --locales es` first, and `--locales ""` afterwards; it is `[]` now), at font scales 1, 1.4 and 2 (`gallery.sh … 1.4`); then the phone once, light and dark. T5's gallery file, `SpanishGallery.kt`, is in the session's scratchpad, which a new session doesn't have: write T6's from the screens' `…Content` composables. Show the user the sheets.
+1. T7: the user reviews the wording, on T5's and T6's sheets and in the `values-es/` files. The points already raised are in "Decisions" ("For the user's review in T7": "Tomada" then "Tomada: 16:05" on Take; "Última toma: Sin fin"), with the counts after a colon and the † terms. Their changes go into the files, then the gallery again for the screens they change (the gallery files are in the session's scratchpad, which a new session doesn't have: write them again from the screens' `…Content` composables), `TranslationsTest` and `./gradlew build`.
+2. T8: `SpanishTextsTest`, `EndToEndTest`'s literal, `EditStartedTreatmentTest`'s keyboard (Known issues); the suite on the emulator and on the phone.
 
 ## Tasks
 
@@ -42,7 +43,7 @@ The task IDs come from SPEC.md §7.
 | T3 | Done | The `APP_OPEN` reconcile prepares the shade; `RemindersTest` +2 tests, 3 deliberate bugs caught; checked on the emulator and the phone |
 | T4 | Done | The Language line in Settings (SPEC v0.3, Q4); `LanguageLineTest`, 3 tests, 3 of 4 deliberate bugs caught (the fourth can't be seen); checked on the emulator and the phone |
 | T5 | Done | Gallery in Spanish: Home (10 states), Settings (12), Take (14), at font scales 1, 1.4 and 2, light and dark; two fixes (Decisions); shown to the user |
-| T6 | To do | Gallery in Spanish: Treatments, Treatment, the editors; the phone once |
+| T6 | Done | Gallery in Spanish: Treatments (4 states), Treatment (12), the treatment editor (9), the medicine editor (15), at font scales 1, 1.4 and 2, light and dark; the phone once, light and dark; two fixes (Decisions); shown to the user |
 | T7 | To do | The user's review of the wording |
 | T8 | To do | `SpanishTextsTest`; the instrumented suite in both languages |
 | T9 | To do | Release build 1.1.0; acceptance L1–L6 |
@@ -69,6 +70,10 @@ Anything decided during implementation that isn't in SPEC.md, or that changes it
 | 2026-11-29 | Finding, no change: on the emulator, with no 24-hour setting of its own, the app writes 24-hour times in Spanish ("16:05") and 12-hour in English ("4:05 PM"): Android takes the hour format from the language when the phone has no setting. The phone has one (24-hour). | T5's sheets; `DateFormat.is24HourFormat`. |
 | 2026-11-29 | T4's button follows SPEC §4.3.8; its texts: "Language", "The app follows the phone's language, in English or Spanish. You can choose one for this app only.", "Choose language"; "Idioma", "La aplicación sigue el idioma del teléfono, en español o en inglés. Puedes elegir uno solo para esta aplicación.", "Elegir idioma". | The SPEC's suggestions, unchanged. |
 | 2026-11-29 | Finding, no change: Android's language screen closes itself after a choice, and the app comes back on Settings, rebuilt in the new language, with the category's name changed (T4's manual check). The screen is in the phone's own language, not the app's: "System default" on the emulator, "Predeterminado del sistema" on the phone, whatever the app's language. | Seen on both devices. Worth knowing for L4 and for driving it over adb. |
+| 2026-11-29 | T6: **the medicine editor's first take stacks its date and time from font scale 1.3** (`STACKED_FONT_SCALE` in `MedicineEditorContent.kt`, P6's screen), as Home's rows do (P7), instead of from 1.5 with the pickers' input mode (`isLargeFont`, unchanged). SPEC §4.1 allows a layout change where a Spanish text doesn't fit. | At 1.4, the phone's "big" font, the date's half-width button broke "mié 25 / nov" after the day's number. Not checked in English, whose "Wed 25 Nov" is about as wide. |
+| 2026-11-29 | T6: `taken_at` and `taken_on` keep "Tomada:" with its time through a non-breaking space ("Tomada: %1$s"), like T5's counts. | The Treatment screen's "Última registrada: hoy 08:00 · Tomada:" broke before "08:05" at font scale 1. Now the line breaks before "Tomada: 08:05". |
+| 2026-11-29 | For the user's review in T7: the Treatment card of a medicine with no end reads "Última toma: Sin fin", with a capital after the colon, while the line above reads "Tomadas u omitidas: 5 · sin fin". `no_end` is used only there, so "sin fin" would follow Q1's rule (lower case after a colon). Not changed: wording. | Seen in T6's sheets. |
+| 2026-11-29 | Finding, no change: at font scale 2, the editors' titles take two lines ("Nuevo / tratamiento", "Editar / medicamento"), inside the app bar, nothing cut; and "durante 7 / días" can split a count from its unit, at 2 only (fine at 1.4). Readable, as P7's rule asks at 2. | T6's sheets. English's shorter titles fit on one line. |
 | 2026-11-29 | Finding, no change: with `set-app-locales fr`, the phone shows Spanish, the emulator English. | Android puts the app's languages before the phone's: on the phone `[fr]` falls back to the phone's Spanish, on the emulator to its English. `NF-12`'s "English for any other language" holds for the phone's own language; Android's setting for the app offers only English and Spanish. |
 
 ## Measurements (T2)
@@ -93,6 +98,7 @@ Anything decided during implementation that isn't in SPEC.md, or that changes it
 
 - **`EditStartedTreatmentTest` failed once in the full suite on the emulator** (English, font scale 1, 29 Nov): "a started medicine edited from 8 to 12 hours…": the note "Changes apply to takes from now on…" was "not displayed" right after `performScrollTo()`. Run alone it passed twice. P6's test, untouched by P9: it types into "Every", which raises the keyboard, then scrolls and asserts, and the window resizes when the keyboard comes up (CLAUDE.md, "Compose UI tests"). For T8: `closeSoftKeyboard()` before the scroll, then the suite again.
 - **For the skills review** (`phase-close`): the `phone` skill's install pitfalls could add HyperOS's list of apps blocked from installing over USB debugging, which gives `INSTALL_FAILED_USER_RESTRICTED` with its prompt closing at once (T2).
+- **For the skills review** (`phase-close`): on the phone, over wireless debugging, `gallery.sh` stopped right after its install: `instrument` granted op 10021 and read it back still not allowed, though the app was installed. Granted again 30 s later, it held, and `instrument probe.<Gallery>` plus the pull loop ran the installed gallery (T6). HyperOS seems to reset the op once more just after an update; `instrument` could retry the grant after a short pause, on the device (`$adb shell sleep 2`).
 - **For the skills review** (`phase-close`): the Write and Edit tools write a `\u00A0` typed in a file's text as the raw character (bytes `C2 A0`). In the Spanish XML, Android reads it the same, but the files no longer read like the English ones, and a bugs file's `old` text with the escape no longer matched. T1 wrote the escapes back with a scratchpad script, and wrote `Char(0xA0)` in Kotlin. CLAUDE.md's "Environment" could say so.
 
 - From earlier phases: AGP's Gradle 10 deprecation notice and ktlint's `sun.misc.Unsafe` warnings on JDK 25 are harmless (P1).
@@ -112,6 +118,12 @@ None: no earlier phase left anything for P9, and P9 leaves nothing for later.
 ## Session log
 
 Newest first.
+
+### 2026-11-29 (T6)
+
+- Done: T6. A throwaway `SpanishGallery2` (Treatments 4 states, Treatment 12, the treatment editor 9, the medicine editor 15: every status, ended, no takes, no end, the end, delete, discard and remove dialogs, validation errors, minutes refused, the notes, both unit menus, the date and time pickers, the snackbar), with the example in Spanish names, on the emulator with the debug app at `[es]`, at font scales 1, 1.4 and 2, light and dark: 55 sheets. Then the phone once, at its own settings (Spanish, font scale 1.0, 24-hour), light and dark: 22 sheets, the same texts, the date picker's weeks from Monday. Two fixes (Decisions), checked with a smaller gallery at 1, 1.4 and 2. `./gradlew build` passes: `:app` 270 tests, `:core` 177.
+- Notes: no word breaks mid-word at any scale; dark theme readable. User text still wraps as typed ("Amoxicilina · 1 / cápsula" at 2, as in English).
+- Device state left behind: **emulator**, the debug app's language back to `[]`, font scale 1.0, night mode off. **Phone**, the debug app updated to this build (its data kept), op 10021 allowed, its language `[]`; no setting changed.
 
 ### 2026-11-29 (handover)
 
