@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| **Status** | v0.10, agreed |
+| **Status** | v0.11. 1.0's plan is agreed; 1.1's additions (`D-18`–`D-20`, P9) are a draft, under review |
 | **Last updated** | 2026-11-29 |
-| **Based on** | [SPECIFICATION.md](SPECIFICATION.md) v0.13 |
+| **Based on** | [SPECIFICATION.md](SPECIFICATION.md) v0.15 |
 
 [SPECIFICATION.md](SPECIFICATION.md) says *what* the app does. This plan says *how* it is built: the architecture, the technical decisions, and the phases of work. Each phase gets its own specification and handover documents (see [§6](#6-working-method)). Like the specification, it is a living document for every release (§6.5).
 
@@ -70,6 +70,9 @@ How to read it:
 | D-15 | **Debug builds can schedule in minutes.** They add a "minutes" unit to the interval, and a debug screen that creates a test schedule and shows the next alarm. Release builds have neither. | Checking a reminder on the phone (Doze, restarts, repeats, a missed take) would otherwise take hours per run. This changes nothing the user sees in a release build. |
 | D-16 | The data stays in Android's default, credential-encrypted storage. After a restart, reminders start again once the phone has been unlocked for the first time. A reminder that came due in between alerts as soon as the phone is unlocked. (PQ-1) | The phone has a password, so that storage stays locked until the first unlock, and the data is better protected. Device-encrypted storage, readable before the unlock, isn't needed. |
 | D-17 | **Skills are reviewed after each phase.** When a phase is closed, the session reviews what came up during it, and proposes new skills, or changes to existing skills or to CLAUDE.md, that would save time or give context to later phases. The user decides which to make (skill `phase-close`). | Asked for in the plan review. Each phase runs in its own session, so a lesson that isn't written into a skill or CLAUDE.md is lost to the next one. |
+| D-18 | **Translations mirror the English files** (1.1): `values-es/` holds one file for each `strings_<feature>.xml` in `values/`, with the same names. `date_locale` is `es` there, for day and month names (`NF-8`). `localeFilters` lists every language the app has, `en` and `es`. The debug tools' texts (`app/src/debug/`) aren't translated (`NF-11`). | The same split as `D-14`, so a feature's two files are read side by side. The filter keeps the libraries' texts, such as Material's date picker, in the app's language: on a phone in another language, the app and its libraries both fall back to English (P6 Q8). |
+| D-19 | **Android's per-app language** (1.1): `generateLocaleConfig` in `androidResources`, with `unqualifiedResLocale=en` in `res/resources.properties`, gives the manifest an `android:localeConfig` that lists English and Spanish, so Android's language setting for the app offers them (`NF-12`). It is the platform's own support, from API 33: no AppCompat, and no language choice in the app (Q24). A device run or a test sets the app's language with `adb shell cmd locale set-app-locales <package> --locales es`. | Android stores the choice and applies it to the app's resources before the app starts, so nothing in the app's code chooses a language. AppCompat's `setApplicationLocales` is only needed below Android 13, or for a choice inside the app. |
+| D-20 | **A missing translation fails the build** (1.1). Lint's `MissingTranslation`, `ExtraTranslation` and `MissingQuantity` (every plural form Spanish uses) stay errors, and `abortOnError` stops the build on them. | A text added later in English only would show in English in the Spanish app. CI runs Lint on every pull request, without a device, so the pull request catches it, not the phone. |
 
 ## 2. Architecture
 
@@ -201,6 +204,7 @@ Rules:
 - CI runs the build, unit tests, lint and the manifest checks on every push and pull request. CI has no device.
 - Instrumented tests run locally, on the emulator and the phone.
 - A device run counts only on the phone. The emulator has no HyperOS power management, so a pass there proves nothing about Doze or HyperOS. Each run records the Android and HyperOS versions and whether the power settings were stock.
+- **Both languages** (from 1.1): instrumented tests find each text through its resource, never as an English literal, so they pass in English and in Spanish. They run in English on the emulator and in Spanish on the phone, whose language is Spanish. A library's text, such as the date picker's, comes from that library in the app's language, so a test reads it in the same language.
 
 ## 5. Phases
 
@@ -218,6 +222,7 @@ Every phase of every release, in one table. A release adds its phases at the end
 | P6 | Treatment management UI | `docs/phases/P6-treatment-ui/` | 1.0 | P2 | Done |
 | P7 | Home screen and reminder check | `docs/phases/P7-home/` | 1.0 | P2 | Done |
 | P8 | Integration and v1.0 | `docs/phases/P8-integration/` | 1.0 | P5, P6, P7 | Done |
+| P9 | Spanish translation and v1.1 | `docs/phases/P9-spanish/` | 1.1 | P8 | Planned |
 
 1.0's phases:
 
@@ -240,6 +245,8 @@ flowchart LR
 - After P2, phases **P3, P4, P6 and P7** can run in parallel.
 - P5 starts once P3 and P4 are both done.
 - The critical path is P1 → P2 → P3 / P4 → P5 → P8. P5 is also the riskiest phase, so it should start as soon as it can.
+
+1.1 has one phase, P9, so nothing runs in parallel.
 
 **Rules that make parallel work safe:**
 
@@ -410,6 +417,30 @@ The summaries below are the source for each phase's own SPEC.md, which expands t
   - **Release:** a release build signed with a new keystore of its own, kept outside the repo, the `v1.0.0` tag, and a GitHub release with the APK attached (PQ-3). Tag and release only with the user's go-ahead.
 - **Done when:** every item in the acceptance record passes, and `v1.0.0` is tagged.
 
+#### P9 — Spanish translation and v1.1
+
+- **Goal:** the app in Spanish, accepted on the phone and released as 1.1.0. 1.1's only phase, so also its last (§6.5).
+- **Covers:** `NF-8` (changed for 1.1), `NF-11`–`NF-14`.
+- **Scope:**
+  - **Translation** (`D-18`):
+    - a `values-es/` file for each `strings_<feature>.xml`, with the specification's Spanish terms (§4.1) and every plural form Spanish uses;
+    - `date_locale` set to `es`, so dates read "lun 23 nov", "Hoy 16:00";
+    - the names of the settings the reminder check points to (Autostart, Floating notifications, Lock screen notifications, battery optimisation, …), as the phone shows them in Spanish, read from the phone (`NF-13`);
+    - the app's name stays "Pills Reminder" (Q25), and the debug tools' texts are marked untranslatable.
+  - **Languages:** `es` in `localeFilters`, so the libraries' texts come in Spanish; the generated locale config (`D-19`); a check on the phone that HyperOS shows Android's language setting for the app. If it doesn't, the user decides again (Q24).
+  - **A change of language** (`NF-12`, Q26): the screens follow it at once; the Reminders category's name is set again each time the app opens, not only when its process starts; the reminders in the shade change at their next post.
+  - **Lint:** a missing translation fails the build (`D-20`).
+  - **Tests** (§4, both languages):
+    - instrumented tests without English literals, such as the date picker's "Change to previous month" in the end-to-end test; the suite passes in English on the emulator and in Spanish on the phone;
+    - unit tests for the Spanish dates and times, "Hoy", "Mañana" and "Ayer".
+  - **Layout** (`NF-14`): every screen and dialog drawn in Spanish with the `screen-gallery` skill, light and dark, at font scales 1 and 2; the reminder and its three actions on the phone.
+  - **The wording:** the session writes the Spanish texts, and the user reviews them, on the gallery's sheets and on the phone, before the acceptance.
+  - **Acceptance and release:** an acceptance record (`ACCEPTANCE.md`) of `NF-8` and `NF-11`–`NF-14` on the phone, including a day of real use in Spanish; then 1.1.0, `versionCode` 2, with the `release` skill, installed over 1.0.0 with the treatments kept. Tag and release only with the user's go-ahead.
+- **Done when:**
+  - a string without its Spanish translation fails the build;
+  - the instrumented tests pass on the emulator in English and on the phone in Spanish;
+  - every item in the acceptance record passes, and `v1.1.0` is tagged.
+
 ### 5.3 Requirement coverage
 
 Every requirement in the specification is assigned to at least one phase. The release of those phases, in §5.1, is the release that brought the requirement. A requirement a later release changes gets that release's phase added to its row.
@@ -439,7 +470,8 @@ Every requirement in the specification is assigned to at least one phase. The re
 | `NF-4` | P3 |
 | `NF-5` | P5 |
 | `NF-6` | P1 (SDK levels), P5 (Android 14 and later, on the emulator), verified in P8 |
-| `NF-7`, `NF-8`, `NF-10` | P1 (foundation), P6, P7 |
+| `NF-7`, `NF-8`, `NF-10` | P1 (foundation), P6, P7; P9 for `NF-8`'s Spanish (1.1) |
+| `NF-11`–`NF-14` | P9 |
 | `NF-9` | P1, P8 (release) |
 
 ## 6. Working method
@@ -555,3 +587,4 @@ None at the moment. New questions are numbered from PQ-4.
 | 0.8 | 2026-11-22 | From the P7 spec review (P7 Q1–Q6), confirming its draft assumptions. `D-4` and §2.4: the reminder check's own record is a second, small DataStore file, apart from the treatments. §2.1: P7's `check` package. P7 in §5.2: the Reminders channel; battery optimisation, which is HyperOS's battery saver; HyperOS's steps (Autostart, Floating and Lock screen notifications) on a Xiaomi phone; the permission asked when the check opens at first launch; Taken early with a confirmation. Now based on specification v0.10, which took Q2–Q6 into `RM-9` and §6. |
 | 0.9 | 2026-11-22 | From P7's measurements (P7 T1). P7 in §5.2: HyperOS's battery saver at "No restrictions" also turns battery optimisation off, rather than being the same setting. Now based on specification v0.11. |
 | 0.10 | 2026-11-29 | How releases after 1.0 are organised, decided by the user. §6.5: one living specification and plan for every release; phase numbers go on from P9, in `docs/phases/PN-<name>/`; a release's last phase accepts it on the phone and ends with the `release` skill; minor and patch versions; small fixes on `fix/<name>` branches without phase documents (also §6.3). §5.1 gets a Release column; §5.2 and §5.3 say how a release adds its phases. Now based on specification v0.13. |
+| 0.11 | 2026-11-29 | For 1.1, the Spanish translation (specification v0.15, `NF-8` and `NF-11`–`NF-14`), a draft for review. Added `D-18` (Spanish files mirroring the English ones, `date_locale`, `localeFilters` with `en` and `es`, debug tools untranslated), `D-19` (Android's per-app language through a generated locale config, no AppCompat), `D-20` (a missing translation fails the build). §4: instrumented tests run in both languages. P9 "Spanish translation and v1.1" in §5.1, §5.2 and §5.3. Now based on specification v0.15. |
