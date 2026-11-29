@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Ready, v0.3 |
+| **Status** | Ready, v0.4 |
 | **Phase** | P9, see [Implementation plan §5](../../IMPLEMENTATION_PLAN.md#5-phases) |
 | **Release** | 1.1.0, this release's only phase, so also its last (plan §6.5) |
 | **Depends on** | P8 (1.0.0, released) |
@@ -101,15 +101,16 @@ The specification's terms in Spanish (its §4.1, agreed in Q27), which this phas
 
 | File | Change |
 |---|---|
-| `app/build.gradle.kts` | `localeFilters += listOf("en", "es")`, with its comment; `generateLocaleConfig = true` (D-19); `versionName = "1.1.0"`, `versionCode = 2` (T9). |
+| `app/build.gradle.kts` | `localeFilters += listOf("en", "es")`, with its comment; `generateLocaleConfig = true` (D-19); `lint { error += listOf("MissingTranslation", "ExtraTranslation", "MissingQuantity") }` (§4.3.7); `versionName = "1.1.0"`, `versionCode = 2` (T9). |
 | `app/src/main/res/values/strings.xml` | `app_name` gets `translatable="false"` (§4.3.1). |
 | `app/src/main/res/values/strings_common.xml` | Its `date_locale` comment, if it needs one more word; no English text changes, unless the user's review changes one. |
-| `app/src/debug/res/values/strings.xml`, `strings_debug.xml` | `tools:ignore="MissingTranslation"` on `<resources>` (§4.3.1). |
+| `app/src/debug/res/values/strings.xml`, `strings_debug.xml` | The debug build's `app_name` gets `translatable="false"`; `strings_debug.xml` gets `tools:ignore="MissingTranslation"` on `<resources>` (§4.3.1). |
 | `app/src/main/kotlin/io/github/davamix/pillsreminder/reminders/Reminders.kt` and its test, `RemindersTest` | Only if T2 shows it's needed: the shade prepared again on an `APP_OPEN` reconcile (§4.3.5). P5's package; this change only, and `Reconciler.kt`'s comment on `ReconcileTrigger`. Made in T3. |
 | `app/src/main/kotlin/io/github/davamix/pillsreminder/ui/settings/SettingsContent.kt` and `SettingsScreen.kt` | The Language line, and `SettingsContent`'s `onOpenLanguage`, which `SettingsScreen` passes (§4.3.8). P7's screen; this line only. |
 | `app/src/main/res/values/strings_settings.xml` and `values-es/strings_settings.xml` | The Language line's three texts (§4.3.8). |
 | `app/src/androidTest/kotlin/io/github/davamix/pillsreminder/EndToEndTest.kt` | `PREVIOUS_MONTH`, the date picker's English text, found in the app's language instead (§6.1). |
-| Any other instrumented test with an English literal T8 finds | The same. |
+| Any other instrumented test with an English literal T8 finds | The same: `reminders/ReminderChannelTest.kt` (the category's name) and `reminders/ReminderShadeTest.kt` (the actions and the summary). |
+| `app/src/androidTest/kotlin/io/github/davamix/pillsreminder/ui/EditStartedTreatmentTest.kt` | Closes the keyboard before it scrolls: it failed once in a full run, the window resizing while the keyboard came up (T8). |
 | `README.md` | What 1.1 adds, and installing 1.1.0 (T10). |
 | `CLAUDE.md` | The status, and the "Text" convention, which says "English only for now" (T10). |
 | `docs/IMPLEMENTATION_PLAN.md` | P9's status in §5.1 only. |
@@ -142,9 +143,9 @@ No new types and no change to the stored data. The interfaces this phase uses:
 - **Each file starts with one comment** naming its English file, which holds the comments on what each text is. The Spanish file repeats a comment only where the Spanish needs its own note.
 - **Untranslatable:**
   - `app_name` ("Pills Reminder") gets `translatable="false"` in `values/strings.xml` (Q25). A Spanish `app_name` in `main` would also hide the debug build's own `app_name`, "Pills Reminder (debug)", which is in the debug source set's `values/`: on a Spanish phone, the more specific `values-es` would win over it.
-  - The debug source set's files (`app/src/debug/res/values/strings.xml` and `strings_debug.xml`) get `tools:ignore="MissingTranslation"` on `<resources>`: `./gradlew build` lints the debug variant, whose merged resources include them, and they stay in English (`NF-11`).
-- **`date_locale`** is `es` in the Spanish `strings_common.xml`, and the date patterns stay `EEE d MMM` and `EEE d MMM yyyy`: java.time writes "lun 23 nov" and "lun 30 nov 2027" with them (checked on the JVM in P6's `DateTimeTextTest`; on Android by `SpanishTextsTest`).
-- **Plurals:** each Spanish plural has `one` and `other`, and every other form Lint's `MissingQuantity` asks for in Spanish. Recent CLDR gives Spanish a `many` form, for a million and its multiples ("1 millón de"); if Lint asks for it, it gets the same text as `other`. Android falls back to `other` for a form a plural doesn't have, so a missing `many` would never crash, but D-20 wants Lint's word on it.
+  - The debug source set's texts stay in English (`NF-11`), and `./gradlew build` lints the debug variant, whose merged resources include them: its `app_name`, "Pills Reminder (debug)", gets `translatable="false"` like the app's, and `strings_debug.xml` gets `tools:ignore="MissingTranslation"` on `<resources>`.
+- **`date_locale`** is `es` in the Spanish `strings_common.xml`, and the date patterns stay `EEE d MMM` and `EEE d MMM yyyy`: java.time writes "lun 23 nov" and "mar 30 nov 2027" with them (checked on the JVM in P6's `DateTimeTextTest`; on Android by `SpanishTextsTest`).
+- **Plurals:** each Spanish plural has `one` and `other`, and every other form Lint's `MissingQuantity` asks for in Spanish. Recent CLDR gives Spanish a `many` form, for a million and its multiples ("1 millón de"); Lint asks for it (T1), and it gets the same text as `other`. Android falls back to `other` for a form a plural doesn't have, so a missing `many` would never crash, but D-20 wants Lint's word on it.
 
 #### 4.3.2 Wording rules (NF-13, P9-D2)
 
@@ -162,7 +163,7 @@ Read and agreed by the user in the SPEC's review (v0.2). The Spanish files are t
 | Where | English | Spanish |
 |---|---|---|
 | Dates (common) | Today, Tomorrow, Yesterday | hoy, mañana, ayer (Q1) |
-| | Mon 23 Nov 16:00; Mon 30 Nov 2027 | lun 23 nov 16:00; lun 30 nov 2027 |
+| | Mon 23 Nov 16:00; Tue 30 Nov 2027 | lun 23 nov 16:00; mar 30 nov 2027 |
 | Schedules (common) | Every 8 hours, for 7 days | Cada 8 horas, durante 7 días |
 | | Every week, no end | Cada semana, sin fin |
 | | No end | Sin fin |
@@ -254,7 +255,7 @@ The reminder check names settings of Android and HyperOS. In Spanish, it uses th
 
 Three checks, from the cheapest:
 
-1. **Lint** (D-20), in `./gradlew build` and CI: `MissingTranslation` (a name without its Spanish), `ExtraTranslation` (a Spanish name with no English), `MissingQuantity` (a plural form Spanish needs) and `StringFormatMatches` (a placeholder of another type). T1 shows each fails the build: a string removed from a Spanish file, an extra one, and a plural form removed, one at a time, each put back.
+1. **Lint** (D-20), in `./gradlew build` and CI: `MissingTranslation` (a name without its Spanish), `ExtraTranslation` (a Spanish name with no English), `MissingQuantity` (a plural form Spanish needs) and `StringFormatMatches` (a placeholder of another type). `app/build.gradle.kts` sets the first three as errors (`lint { error += … }`): Lint reported the Spanish plurals without `many` as warnings, though `MissingQuantity`'s default level is error, since it lowers a form that only serves large numbers, and the build passed (T1). T1 shows each fails the build: a string removed from a Spanish file, an extra one, and a plural form removed, one at a time, each put back.
 2. **`TranslationsTest`** (JVM, §6.1), what Lint doesn't check: the same file names in `values/` and `values-es/`; each Spanish text has the same placeholders as its English one; no Spanish text left equal to its English, apart from a short list of texts that are the same in both (`%1$s · %2$s`, `%1$s: %2$s`, `%1$s %2$s`, `HyperOS`, the patterns); `date_locale` is `es`; every non-breaking space of the English text is in the Spanish one.
 3. **`SpanishTextsTest`** (instrumented, §6.1), on Android's own java.time and plural rules: the Spanish dates, and every plural formatted with 1, 2 and 1,000,000 in Spanish.
 
@@ -304,7 +305,7 @@ Three checks, from the cheapest:
 | Lint's `MissingTranslation`, `ExtraTranslation`, `MissingQuantity`, `StringFormatMatches` in `./gradlew build` (D-20), each shown to fail in T1 | Build (CI) | NF-11 |
 | `TranslationsTest`: the same files in both folders; the same placeholders per text; no Spanish text equal to its English except the allowed list; `date_locale` is `es`; the non-breaking spaces kept (§4.3.7). It reads `src/main/res/values*/strings*.xml` from the module's directory, with the JDK's XML parser | Unit (JVM) | NF-11, NF-8 |
 | `RemindersTest`: an `APP_OPEN` reconcile prepares the shade; the other triggers don't prepare it again (only if §4.3.5's change is made) | Unit (JVM) | NF-12 |
-| `SpanishTextsTest`: in a Spanish configuration context (`context.createConfigurationContext` with `es`), `dateTimeText()`'s words and patterns give "lun 23 nov", "lun 30 nov 2027", "hoy 16:00" and "mañana 00:00"; every plural formats with 1, 2 and 1,000,000 without an error, and with the count in it; `date_locale` is `es`; in an English context, the same checks give the English texts. It runs on any device, whatever its language | Instrumented | NF-8, NF-11 |
+| `SpanishTextsTest`: in a Spanish configuration context (`context.createConfigurationContext` with `es`), `dateTimeText()`'s words and patterns give "lun 23 nov", "mar 30 nov 2027", "hoy 16:00" and "mañana 00:00"; every plural formats with 1, 2 and 1,000,000 without an error, and with the count in it; `date_locale` is `es`; in an English context, the same checks give the English texts. It runs on any device, whatever its language | Instrumented | NF-8, NF-11 |
 | The instrumented suite with no English literal (`EndToEndTest`'s `PREVIOUS_MONTH` read in the app's language), passing on the emulator in English and on the phone in Spanish | Instrumented | NF-11, plan §4 |
 | `LanguageLineTest` (Compose, `SettingsContent` with a check state): the Language line shows its heading, text and button, after the check; its button's touch height is at least 48 dp; a tap calls `onOpenLanguage` once | Instrumented | NF-12, NF-7 |
 
@@ -328,7 +329,7 @@ Recorded in `ACCEPTANCE.md`, with the devices, the build, the APK's SHA-256 and 
 | L3 | A reminder in Spanish: from a test treatment, its heads-up, the shade, the lock screen; Posponer, then Tomada; two at once for the summary; the Reminders category in the app's notification settings | Actions "Tomada", "Posponer", "Omitir"; summary "2 tomas pendientes"; the category named "Recordatorios" | NF-11 |
 | L4 | Android's language setting for the app, opened from the Language line in Settings (§4.3.8): English, then back | Android's "Idioma de la aplicación" opens; the app in English while the phone stays Spanish, including the date picker; after the app opens, the category's name in English; reminders posted from then on in English; back to Spanish the same way | NF-12 |
 | L5 | The phone's larger font (1.4, its "big" size, with the user) in Spanish: Home, a Treatment, the medicine editor, Settings | Every text readable, nothing cut, buttons under their texts where P7's rule puts them | NF-14 |
-| L6 | On the emulator (English, 12-hour clock): the app in English; then `set-app-locales fr`: still English; then `es`: Spanish, with "4:00 p. m." as Android writes a 12-hour time in Spanish | English for English and for any other language; Spanish when set | NF-12, NF-8 |
+| L6 | On the emulator (English, 12-hour clock): the app in English; then `set-app-locales fr`: still English; then `es`: Spanish, in 24-hour form, which Android takes from the language when the device has no setting of its own; then, with the emulator's clock set to 12-hour for the check (`settings put system time_12_24 12`, removed afterwards), "4:00 p. m." as Android writes a 12-hour time in Spanish | English for English and for any other language; Spanish when set | NF-12, NF-8 |
 | L7 | A day of the user's own use in Spanish, with the release build (Q3) | The user reads every screen and reminder of that day; any wording to change goes into the files before the pull request, and the record says what changed | NF-13, NF-11 |
 
 ## 7. Tasks
@@ -367,7 +368,7 @@ After the merge (T11):
 
 ## 9. Open questions
 
-None at the moment. New questions are numbered from Q5.
+None at the moment. New questions are numbered from Q6.
 
 ### Answered
 
@@ -377,6 +378,7 @@ None at the moment. New questions are numbered from Q5.
 | Q2 | Terms the specification's §4.1 doesn't fix (marked † in §4.3.3) | As proposed: an answered take is "registrada" ("Última registrada", "5 registradas"); Taken early is "Ya tomada"; End early is "Detener tratamiento", and an ended treatment's line "Detenido: …", apart from "Terminado: …" for one that finished; Home's sections are "Pendientes", "Próximas" and "Por empezar". T7's review can still change any of them. |
 | Q3 | The acceptance's day of use (L7) | One day of the user's own use, reading the texts, with no alert timing: this phase changes no timing, and `NF-1` and `NF-2` were accepted in 1.0 (§6.2). |
 | Q4 | T2: HyperOS has Android's language screen for an app ("Idioma de la aplicación"), which works, but no menu leads to it (the user looked). What now, since Q24 relied on that setting? | Decided by the user, from three options (this button, the app's own picker with `LocaleManager`, or no choice): Settings gets a Language line whose button opens Android's screen (§4.3.8, T4). Specification v0.16 (`NF-12`, Q28) and plan v0.13 (`D-19`) changed first. |
+| Q5 | T8–T9: four points where the SPEC didn't match what was built: Lint's translation checks needed setting as errors (T1); 30 November 2027 is a Tuesday; L6's 12-hour Spanish time needs the emulator's 12-hour setting (T5, T9); `EditStartedTreatmentTest` needed its keyboard closed (T8). | Agreed by the user: v0.4 says so (§4.1, §4.3.1, §4.3.3, §4.3.7, §6.1, §6.2), with the debug build's `app_name` and Spanish's `many` items as built (T1). No change of course, and none to the specification or the plan. |
 
 ## 10. Change log
 
@@ -385,3 +387,4 @@ None at the moment. New questions are numbered from Q5.
 | 0.1 | 2026-11-29 | First draft, from plan v0.12 (P9, `D-18`–`D-20`) and specification v0.15 (`NF-8`, `NF-11`–`NF-14`). |
 | 0.2 | 2026-11-29 | Review: Q1–Q3 answered, confirming the draft assumptions; §4.3.3's texts read and agreed by the user. No change to the specification or the plan. Ready. |
 | 0.3 | 2026-11-29 | From T2 (Q4), decided by the user: the Language line in Settings, which opens Android's language setting for the app, since HyperOS's menus don't lead to it. §2 quotes specification v0.16 and plan v0.13; §3, §4.1, §4.2, §4.3.4, the new §4.3.8, §6.1, §6.2's L4 and §7 say so. A new T4; T4–T10 are now T5–T11. |
+| 0.4 | 2026-11-29 | From T1–T9 (Q5): the `lint { error += … }` setting (§4.1, §4.3.7); "mar 30 nov 2027", not "lun" (§4.3.1, §4.3.3, §6.1); L6 with the emulator's 12-hour setting (§6.2); `EditStartedTreatmentTest` and the reminder tests among the changed files (§4.1); the debug build's `app_name` untranslatable and `tools:ignore` on `strings_debug.xml` only, and Spanish's `many` items (§4.1, §4.3.1). |
