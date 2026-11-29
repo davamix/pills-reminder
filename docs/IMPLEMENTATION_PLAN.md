@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | v0.11. 1.0's plan is agreed; 1.1's additions (`D-18`–`D-20`, P9) are a draft, under review |
+| **Status** | v0.12, agreed |
 | **Last updated** | 2026-11-29 |
 | **Based on** | [SPECIFICATION.md](SPECIFICATION.md) v0.15 |
 
@@ -588,3 +588,4 @@ None at the moment. New questions are numbered from PQ-4.
 | 0.9 | 2026-11-22 | From P7's measurements (P7 T1). P7 in §5.2: HyperOS's battery saver at "No restrictions" also turns battery optimisation off, rather than being the same setting. Now based on specification v0.11. |
 | 0.10 | 2026-11-29 | How releases after 1.0 are organised, decided by the user. §6.5: one living specification and plan for every release; phase numbers go on from P9, in `docs/phases/PN-<name>/`; a release's last phase accepts it on the phone and ends with the `release` skill; minor and patch versions; small fixes on `fix/<name>` branches without phase documents (also §6.3). §5.1 gets a Release column; §5.2 and §5.3 say how a release adds its phases. Now based on specification v0.13. |
 | 0.11 | 2026-11-29 | For 1.1, the Spanish translation (specification v0.15, `NF-8` and `NF-11`–`NF-14`), a draft for review. Added `D-18` (Spanish files mirroring the English ones, `date_locale`, `localeFilters` with `en` and `es`, debug tools untranslated), `D-19` (Android's per-app language through a generated locale config, no AppCompat), `D-20` (a missing translation fails the build). §4: instrumented tests run in both languages. P9 "Spanish translation and v1.1" in §5.1, §5.2 and §5.3. Now based on specification v0.15. |
+| 0.12 | 2026-11-29 | For 1.1: review of v0.11, agreed as written: `D-18`–`D-20`, §4's rule on both languages, and P9. |
