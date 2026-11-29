@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | v0.15, agreed: the base for the [implementation plan](IMPLEMENTATION_PLAN.md) |
+| **Status** | v0.16, agreed: the base for the [implementation plan](IMPLEMENTATION_PLAN.md) |
 | **Last updated** | 2026-11-29 |
 | **Platform** | Android phone, single user, personal use |
 | **Releases** | 1.0.0 (2026-11-25) |
@@ -72,7 +72,7 @@ What each release holds. A later release lists the requirements it adds or chang
 **1.1.0: the app in Spanish**, with these requirements:
 
 - Every text the app shows has a Spanish translation, the libraries' own texts included (`NF-11`).
-- The app shows the phone's language, Spanish or English, and Android's language setting for the app can choose either one on its own (`NF-12`, Q24).
+- The app shows the phone's language, Spanish or English, and Android's language setting for the app, which the app's Settings opens, can choose either one on its own (`NF-12`, Q24, Q28).
 - The Spanish is Spain's, with the terms in [§4.1](#41-glossary) (`NF-13`, Q27). The app's name stays "Pills Reminder" (Q25).
 - Every screen still fits in Spanish, whose texts are often longer (`NF-14`).
 - `NF-8` changes: the UI is in English or Spanish.
@@ -299,7 +299,7 @@ All screens are portrait.
 | **Treatment editor** | The treatment's name, notes and medicines | Add, edit or remove a medicine (removing one that has started asks for confirmation); save; cancel (asks for confirmation if there are unsaved changes) |
 | **Medicine editor** | Name, dose, instructions, interval, duration (days or weeks, or no end) and first take. Shows the number of takes and the last one (`SC-2`, `SC-5`). | Done: back to the treatment editor, whose Save stores the treatment; cancel (asks for confirmation if there are unsaved changes) |
 | **Take** | One take: planned time, state, and time taken | Taken, Skip, change the time taken, undo (`TK-2`, `TK-5`) |
-| **Settings** | The reminder check (`RM-9`) | Open Android's settings, confirm HyperOS's steps, back |
+| **Settings** | The reminder check (`RM-9`), and the app's language (`NF-12`) | Open Android's settings, confirm HyperOS's steps, open Android's language setting for the app, back |
 | **Reminder** (a notification, not a screen) | A due take (`RM-1`) | Taken, Snooze, Skip; tap to open the take |
 
 Sketches (low fidelity, layout only), from the example in §4.4.
@@ -370,13 +370,13 @@ Reminder:
 | NF-9 | **Distribution:** installed as an APK from the development machine (`adb` or Android Studio). It is never published on Google Play. | Agreed |
 | NF-10 | **Theme:** follows the system's light or dark setting. | Agreed |
 | NF-11 | **Spanish translation:** every text the app shows has a Spanish translation: its screens and dialogs, its reminders and their actions, its Reminders notification category in Android's settings, and the texts of the libraries it uses, such as the date picker's. Texts you enter (names, doses, instructions, notes) are shown as you wrote them. The app's name stays "Pills Reminder" in both languages (Q25). The debug tools (plan `D-15`) stay in English. | Agreed |
-| NF-12 | **Which language:** the app shows Spanish when the phone's language is Spanish, of any region, and English for any other language. Android's language setting for the app (Android 13 and later) can set it to English or Spanish without changing the phone's language; the app has no language choice of its own (Q24). A change of language shows on the app's screens at once. Reminders already in the shade keep their texts until they are posted again, at their next repeat or for the next take, and the Reminders category's name in Android's settings changes the next time the app opens (Q26). | Agreed |
+| NF-12 | **Which language:** the app shows Spanish when the phone's language is Spanish, of any region, and English for any other language. Android's language setting for the app (Android 13 and later) can set it to English or Spanish without changing the phone's language. The app's Settings has a Language line whose button opens that setting, since HyperOS's menus don't lead to it; the app itself chooses and stores no language (Q24, Q28). A change of language shows on the app's screens at once. Reminders already in the shade keep their texts until they are posted again, at their next repeat or for the next take, and the Reminders category's name in Android's settings changes the next time the app opens (Q26). | Agreed |
 | NF-13 | **Spanish wording:** Spanish as written in Spain, addressing you as "tú", as Android's own Spanish texts do, with the terms in [§4.1](#41-glossary). Where the reminder check (`RM-9`) names a setting of Android or HyperOS, it uses the name the phone shows in Spanish. | Agreed |
 | NF-14 | **Layout in Spanish:** Spanish texts are often longer than English ones; every screen, dialog and reminder still meets `NF-7` in Spanish, with the system's larger font sizes too. | Agreed |
 
 ## 8. Open questions
 
-None at the moment. New questions are numbered from Q28, and each one lists the assumption the document uses until it is answered.
+None at the moment. New questions are numbered from Q29, and each one lists the assumption the document uses until it is answered.
 
 ## 9. Decisions
 
@@ -407,10 +407,11 @@ None at the moment. New questions are numbered from Q28, and each one lists the 
 | Q21 | Missed takes with long intervals | A take becomes Missed one interval after its planned time, whatever the interval's length (`TK-3`). |
 | Q22 | Where an answered take is changed | Only each medicine's last answered take can be changed, from the Treatment screen (`TK-5`). |
 | Q23 | Duration units | A number of days or weeks, or no end. No months: a number of months is easy to give in weeks. (`TR-3`, `TR-8`) |
-| Q24 | How the language is chosen (1.1) | The phone's language, and Android's language setting for the app (Android 13); no language choice inside the app (`NF-12`). Whether HyperOS shows Android's setting is checked on the phone; if it doesn't, the question comes back. |
+| Q24 | How the language is chosen (1.1) | The phone's language, and Android's language setting for the app (Android 13); no language choice inside the app (`NF-12`). Whether HyperOS shows Android's setting is checked on the phone; if it doesn't, the question comes back. Changed by Q28: the app's Settings opens that setting. |
 | Q25 | The app's name in Spanish (1.1) | It stays "Pills Reminder" in both languages (`NF-11`). |
 | Q26 | Reminders in the shade when the language changes (1.1) | They keep their texts until they are posted again, at their next repeat or for the next take. The Reminders category's name changes the next time the app opens. (`NF-12`) |
 | Q27 | The Spanish terms (1.1) | The table in §4.1, as proposed: take states Programada, Pendiente, Tomada, Omitida and Olvidada; treatment statuses Activo, Por empezar and Terminado; "sin fin" for no end (`NF-13`). |
+| Q28 | Choosing the language on HyperOS (1.1) | P9 T2 found that HyperOS has Android's language screen for an app, which works, but no menu leads to it. The app's Settings gets a Language line whose button opens that screen; the app itself chooses and stores no language (`NF-12`, §6). Decided by the user; it changes Q24's "no choice inside the app". |
 
 ### 9.2 Discarded proposals
 
@@ -451,3 +452,4 @@ The backlog: ideas no release plans yet, listed so they are not lost. An idea pi
 | 0.13 | 2026-11-29 | How releases after 1.0 are organised, decided by the user: this specification is a living document for every release. §2 lists what each release holds ("In 1.0", "Planned for the next release", "Out of scope"), §10 is the backlog, and the document's versions stay its own. The header lists the releases. No requirement changes. |
 | 0.14 | 2026-11-29 | For 1.1, a Spanish translation, taken from §10 (Q15). Proposed: `NF-11` (every text in Spanish, the libraries' too; the debug tools stay in English), `NF-12` (the phone's language, or Android's setting for the app), `NF-13` (Spain's Spanish, with "tú", and the terms in a new Spanish table in §4.1), `NF-14` (every screen fits in Spanish); `NF-8` changed (English or Spanish). §2 lists them under the next release, and "Languages other than English and Spanish" is out of scope. §3 and Q15 updated. New questions Q24–Q27. |
 | 0.15 | 2026-11-29 | For 1.1: review of v0.14, Q24–Q27 answered, confirming the draft assumptions. `NF-8` and `NF-11`–`NF-14` agreed. `NF-11`: the app's name stays "Pills Reminder" (Q25). `NF-12`: no language choice inside the app (Q24); reminders in the shade keep their texts until posted again, and the Reminders category's name changes when the app next opens (Q26). §4.1's Spanish terms agreed (Q27). |
+| 0.16 | 2026-11-29 | For 1.1, from P9 T2's measurements on the phone, decided by the user: Q28 (HyperOS has no menu to Android's language screen for an app). `NF-12`: the app's Settings has a Language line whose button opens that screen; the app chooses and stores no language itself. §2 and §6's Settings say so, and Q24's decision notes the change. |
