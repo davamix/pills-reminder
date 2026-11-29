@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Status** | In progress |
-| **Spec** | [SPEC.md](SPEC.md), version v0.3 |
+| **Spec** | [SPEC.md](SPEC.md), version v0.4 |
 | **Branch** | `phase/p9-spanish` |
 | **Last session** | 2026-11-29 |
 
@@ -19,7 +19,7 @@ Start or continue phase P9 (Spanish translation and v1.1) of the pills reminder.
 1. Use the phase-start skill for P9. Read only docs/phases/P9-spanish/HANDOVER.md and SPEC.md; they contain everything needed.
 2. Carry on from "Next steps" in the handover. Work through the tasks in SPEC.md §7 in order, on branch phase/p9-spanish. Commit after each task, once the build passes.
 3. Follow SPEC.md. If something in it is wrong or unclear, stop and ask me before changing course. Record every decision or deviation in the handover.
-4. T1–T5 are done. T6 draws the rest of the screens on the emulator, with the debug app's language set to Spanish (cmd locale set-app-locales; put it back afterwards), and on the phone once; show me the sheets, since I review the Spanish wording (T7). T8–T10 need the phone, unlocked, for the instrumented tests and the acceptance. Ask before changing anything on the phone; put the app's language, the font scale and the dark theme back as found. ACCEPTANCE.md is public: times and conditions only. The keystore's password never goes in the repo or in your output. Tag and release only after I've merged the pull request and said go (T11).
+4. T1–T9 are done, and T10 but for L7 and the pull request. L7 is the user's day of use of 1.1.0 in Spanish, from 29 November at 12:20: ask me what I read and anything to change, and record it in ACCEPTANCE.md (times and conditions only, no treatment from real use). Wording changes go into the values-es/ files, with the gallery again for the screens they change. The phone has the release build 1.1.0 with my treatments: ask before changing anything on it. If the app's code changes, the release build again and the instrumented suites on both devices. The keystore's password never goes in the repo or in your output. Tag and release only after I've merged the pull request and said go (T11).
 5. Before the session ends, or once T1–T10 are done, use the handover skill. When the done criteria before the pull request pass, open the pull request and wait for me to merge it.
 ```
 
@@ -30,8 +30,7 @@ T1–T9 are done, pushed to `phase/p9-spanish`; no pull request yet. The app is 
 ## Next steps
 
 1. T10, L7: the user uses 1.1.0 in Spanish from 29 November at 12:20 to 30 November (set up on 29 November: the release build is on the phone, nothing else to change). On 30 November, ask the user what they read and anything to change; check with `pkg=$release_pkg app_events "11-29 12:20"` that the reminders of that day alerted, as a record of the day, not a timing check (Q3). Wording changes go into `values-es/`, with `TranslationsTest` and `./gradlew build`, and the gallery again for the screens they change. Write L7 in `ACCEPTANCE.md`, and set its status.
-2. T10, the documents: README (what 1.1 adds, installing 1.1.0), CLAUDE.md (status; the "Text" convention: English and Spanish, `localeFilters` with both, `values-es/`, `TranslationsTest`, `SpanishTextsTest`). Fold into the SPEC (`phase-docs`, a SPEC change on `main`, then merge `main`): the `lint { error += … }` setting (§2.1, §4.3.7) and "mar 30 nov 2027" (§4.3.3, §6.1) (Decisions). If the app's code changes after L7, the release build again, and the instrumented suites on both devices.
-3. Then the `handover` skill, which opens the pull request when the done criteria pass.
+2. The pull request: if the app's code changes after L7, the release build again (T9's checks) and the instrumented suites on both devices. Then the `handover` skill, which opens the pull request when the done criteria pass. README, CLAUDE.md and SPEC v0.4 are done (T10).
 
 ## Tasks
 
@@ -48,7 +47,7 @@ The task IDs come from SPEC.md §7.
 | T7 | Done | The user reviewed T5's and T6's sheets and the `values-es/` files: correct as they are, no change (Decisions) |
 | T8 | Done | `SpanishTextsTest`, 9 tests, 8 deliberate bugs caught; four English literals read from the resources; `EditStartedTreatmentTest`'s keyboard closed; every instrumented test passes on the emulator (English) and the phone (Spanish), 61 each |
 | T9 | Done | Release build 1.1.0 (`22b431d`, SHA-256 `9319b040…69fd`), signed with 1.0.0's key, manifest with the locale config; installed on the phone over 1.0.0 with the user's treatments; L1–L5 on the phone and L6 on the emulator pass (`ACCEPTANCE.md`) |
-| T10 | In progress | L7, the user's day of use, from 29 November at 12:20; then `ACCEPTANCE.md`, README, CLAUDE.md, the SPEC's two fixes, the pull request |
+| T10 | In progress | README and CLAUDE.md done; SPEC v0.4 folds in T1–T9's deviations (Q5); L7, the user's day of use, from 29 November at 12:20, then the pull request |
 | T11 | To do | After the merge, with the go-ahead: the release |
 
 ## Decisions and deviations
@@ -57,7 +56,7 @@ Anything decided during implementation that isn't in SPEC.md, or that changes it
 
 | Date | Decision | Reason |
 |---|---|---|
-| 2026-11-29 | `lint { error += listOf("MissingTranslation", "ExtraTranslation", "MissingQuantity") }` in `app/build.gradle.kts`. To fold into SPEC §2.1 and §4.3.7 at the end: D-20's "stay errors" needs them set. | Lint reported the 15 Spanish plurals without `many` as **warnings**, though `MissingQuantity`'s default level is error: it lowers a form that only serves large numbers. The build passed. With the setting, it failed on all 15. |
+| 2026-11-29 | `lint { error += listOf("MissingTranslation", "ExtraTranslation", "MissingQuantity") }` in `app/build.gradle.kts`. In SPEC v0.4 (§4.1, §4.3.7). | Lint reported the 15 Spanish plurals without `many` as **warnings**, though `MissingQuantity`'s default level is error: it lowers a form that only serves large numbers. The build passed. With the setting, it failed on all 15. |
 | 2026-11-29 | Every Spanish plural has a `many` item, with its `other` text ("Cada %d minutos"). | Lint asks for it in Spanish: CLDR's `many`, for a million and its multiples. SPEC §4.3.1 foresaw it. |
 | 2026-11-29 | Two counts follow a colon, not the table's "5 registradas": `home_row_progress_no_end` is "%1$s · registradas: %2$s · sin fin", `treatment_progress_no_end` "Tomadas u omitidas: %1$s · sin fin". UI text, so no SPEC change; for the user's review in T7. | They are strings, not plurals, so "5 registradas" would read "1 registradas"; a plural would need a code change, which `NF-8` rules out for a translation. After a colon the word agrees with any count (SPEC §4.3.2's rule). |
 | 2026-11-29 | The debug build's `app_name` is `translatable="false"` too, and only `strings_debug.xml` has `tools:ignore="MissingTranslation"`. | The same name in both languages, like the app's; the debug tools' texts stay English (`NF-11`). Without the ignore, Lint found 35 `MissingTranslation` errors in the debug texts. |
@@ -76,7 +75,7 @@ Anything decided during implementation that isn't in SPEC.md, or that changes it
 | 2026-11-29 | For the user's review in T7: the Treatment card of a medicine with no end reads "Última toma: Sin fin", with a capital after the colon, while the line above reads "Tomadas u omitidas: 5 · sin fin". `no_end` is used only there, so "sin fin" would follow Q1's rule (lower case after a colon). Not changed: wording. | Seen in T6's sheets. |
 | 2026-11-29 | Finding, no change: at font scale 2, the editors' titles take two lines ("Nuevo / tratamiento", "Editar / medicamento"), inside the app bar, nothing cut; and "durante 7 / días" can split a count from its unit, at 2 only (fine at 1.4). Readable, as P7's rule asks at 2. | T6's sheets. English's shorter titles fit on one line. |
 | 2026-11-29 | T7: the user reviewed the sheets and the Spanish files and found them correct. Every point raised for the review stays as it is: "Tomada" then "Tomada: 16:05" on Take, "Última toma: Sin fin", the counts after a colon and the † terms. | The user's review. |
-| 2026-11-29 | T8: `SpanishTextsTest` expects "mar 30 nov 2027" and "Tue 30 Nov 2027", not the SPEC's "lun 30 nov 2027" (§4.3.3, §6.1): 30 November 2027 is a Tuesday, as P6's `DateTimeTextTest` has it. To fold into the SPEC at the end, with the `lint` setting. | A slip in the SPEC; the date's rule (the year when it isn't this year's) is what the test checks. |
+| 2026-11-29 | T8: `SpanishTextsTest` expects "mar 30 nov 2027" and "Tue 30 Nov 2027", not the SPEC's "lun 30 nov 2027" (§4.3.3, §6.1): 30 November 2027 is a Tuesday, as P6's `DateTimeTextTest` has it. In SPEC v0.4. | A slip in the SPEC; the date's rule (the year when it isn't this year's) is what the test checks. |
 | 2026-11-29 | T8: `SpanishTextsTest` checks more than §6.1 lists: every plural of the app is classified as a count, a unit name or the editor's preview, so a new plural can't be left out; a count's text for a million reads like its text for 2 (the `many` form); the unit names differ for 1 and 2; the editor's preview with the language's number format ("1.000.000 tomas", "1,000,000 takes"); "ayer 23:50". Times in 24-hour form, so it passes on any device. | §4.3.7's checks, made concrete. The plural rule for 1 allows a text without its count ("Cada hora", "Every hour"). |
 | 2026-11-29 | T8: four English literals read from the resources: `EndToEndTest`'s `PREVIOUS_MONTH` (Material's `m3c_date_picker_switch_to_previous_month`, through `androidx.compose.material3.R`), `ReminderChannelTest`'s "Reminders", `ReminderShadeTest`'s actions and its summary "2 takes due". Lint reports nothing on Material's private string in `androidTest` (SPEC §4.4's question). | The first phone run in Spanish found the summary's literal; a search for literals starting with a capital had missed it. |
 | 2026-11-29 | T9, L6: the emulator's clock set to 12-hour (`settings put system time_12_24 12`) for the Spanish step, then removed again (it had none). | With no setting, Android takes the hour format from the language: the emulator writes Spanish times in 24-hour form (T5), so L6's "4:00 p. m." needs the setting. Read both ways and recorded. |
@@ -124,6 +123,11 @@ None: no earlier phase left anything for P9, and P9 leaves nothing for later.
 ## Session log
 
 Newest first.
+
+### 2026-11-29 (T10, part)
+
+- Done: README (what 1.1 adds, installing and updating to 1.1.0, 1.1's documents) and CLAUDE.md (the status; the Text convention for English and Spanish; no English literal in instrumented tests). SPEC v0.4 on `main` (Q5, agreed by the user), merged into the branch: the lint setting, "mar 30 nov 2027", L6's 12-hour setting, the test files T8 changed, the debug build's `app_name` and Spanish's `many` items. The Write and Edit tools' `\u00A0` stays a skills-review item (Known issues), not in CLAUDE.md, for the user to decide in `phase-close`.
+- L7 runs: the user uses 1.1.0 in Spanish until 30 November.
 
 ### 2026-11-29 (T9)
 
