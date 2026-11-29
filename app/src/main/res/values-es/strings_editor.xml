@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Spanish of values/strings_editor.xml, whose comments say what each text is (P9 SPEC §4.3.1). -->
+<resources>
+    <string name="editor_new_treatment">Nuevo tratamiento</string>
+    <string name="editor_edit_treatment">Editar tratamiento</string>
+    <string name="editor_save">Guardar</string>
+    <string name="editor_treatment_name">Nombre</string>
+    <string name="editor_treatment_notes">Notas (opcional)</string>
+    <string name="editor_medicines">Medicamentos</string>
+    <string name="editor_add_medicine">Añadir medicamento</string>
+    <string name="editor_first_take_line">Primera toma: %1$s</string>
+    <string name="editor_remove_medicine">Quitar %1$s</string>
+    <string name="editor_remove_confirm">¿Quitar %1$s? Al guardar, se eliminan sus tomas registradas.</string>
+    <string name="editor_remove_action">Quitar</string>
+
+    <string name="editor_new_medicine">Nuevo medicamento</string>
+    <string name="editor_edit_medicine">Editar medicamento</string>
+    <string name="editor_done">Hecho</string>
+    <string name="editor_medicine_name">Nombre</string>
+    <string name="editor_dose">Dosis (opcional)</string>
+    <string name="editor_dose_hint">1 cápsula</string>
+    <string name="editor_instructions">Instrucciones (opcional)</string>
+    <string name="editor_instructions_hint">con comida</string>
+    <string name="editor_every">Cada</string>
+    <string name="editor_for">Durante</string>
+    <string name="editor_unit">Unidad</string>
+    <string name="editor_no_end">Sin fin</string>
+    <string name="editor_first_take">Primera toma</string>
+    <string name="editor_first_take_date">Fecha</string>
+    <string name="editor_first_take_time">Hora</string>
+    <plurals name="unit_minutes">
+        <item quantity="one">minuto</item>
+        <item quantity="other">minutos</item>
+        <item quantity="many">minutos</item>
+    </plurals>
+    <plurals name="unit_hours">
+        <item quantity="one">hora</item>
+        <item quantity="other">horas</item>
+        <item quantity="many">horas</item>
+    </plurals>
+    <plurals name="unit_days">
+        <item quantity="one">día</item>
+        <item quantity="other">días</item>
+        <item quantity="many">días</item>
+    </plurals>
+    <plurals name="unit_weeks">
+        <item quantity="one">semana</item>
+        <item quantity="other">semanas</item>
+        <item quantity="many">semanas</item>
+    </plurals>
+
+    <!-- The date and the time after a colon: "La última: lun 30 nov, 00:00." (P9 SPEC §4.3.2). -->
+    <plurals name="editor_preview">
+        <item quantity="one">%1$s toma: %2$s, %3$s.</item>
+        <item quantity="other">%1$s tomas. La última: %2$s, %3$s.</item>
+        <item quantity="many">%1$s tomas. La última: %2$s, %3$s.</item>
+    </plurals>
+    <string name="editor_preview_no_end">Sin fin: las tomas siguen hasta que se detenga el tratamiento o se quite este medicamento.</string>
+    <string name="editor_preview_missing">Rellena el intervalo y la duración para ver las tomas.</string>
+    <string name="editor_note_past">La primera toma ya ha pasado. Las tomas anteriores a ahora quedarán olvidadas, salvo la última mientras esté pendiente.</string>
+    <string name="editor_note_started">Los cambios se aplican a las tomas a partir de ahora. Las tomas ya pendientes o registradas mantienen su estado.</string>
+
+    <string name="editor_error_treatment_name">Escribe un nombre para el tratamiento.</string>
+    <string name="editor_error_no_medicine">Añade al menos un medicamento.</string>
+    <string name="editor_error_medicine_name">Escribe un nombre para el medicamento.</string>
+    <string name="editor_error_amount">Escribe un número entero, 1 o más.</string>
+    <string name="editor_error_duration">Escribe un número entero, 1 o más, o elige Sin fin.</string>
+    <string name="editor_error_minutes">Los minutos son solo para las versiones de depuración.</string>
+
+    <string name="editor_discard">¿Descartar los cambios?</string>
+    <string name="editor_discard_action">Descartar</string>
+    <string name="editor_keep_editing">Seguir editando</string>
+</resources>

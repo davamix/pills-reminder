@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Spanish of values/strings_common.xml, whose comments say what each text is (P9 SPEC §4.3.1). -->
+<resources>
+    <!-- java.time writes Spanish day and month names in lower case, "lun 23 nov"; "hoy", "mañana" and "ayer" too (P9 Q1). -->
+    <string name="date_locale">es</string>
+    <string name="date_pattern">EEE d MMM</string>
+    <string name="date_pattern_with_year">EEE d MMM yyyy</string>
+    <string name="day_today">hoy</string>
+    <string name="day_tomorrow">mañana</string>
+    <string name="day_yesterday">ayer</string>
+    <string name="day_and_time">%1$s %2$s</string>
+
+    <string name="problem_unreadable">No se pueden leer los datos guardados, así que no se puede mostrar ni cambiar nada. Se conservan tal como están.</string>
+    <string name="problem_not_saved">No guardado: no se pudo escribir el cambio. Inténtalo de nuevo.</string>
+    <string name="problem_not_changed">Sin cambios: esta toma ha cambiado mientras tanto.</string>
+
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_ok">Aceptar</string>
+
+    <string name="medicine_and_dose">%1$s · %2$s</string>
+    <string name="no_end">Sin fin</string>
+
+    <string name="schedule_summary">%1$s, %2$s</string>
+    <plurals name="schedule_every_minutes">
+        <item quantity="one">Cada minuto</item>
+        <item quantity="other">Cada %d minutos</item>
+        <item quantity="many">Cada %d minutos</item>
+    </plurals>
+    <plurals name="schedule_every_hours">
+        <item quantity="one">Cada hora</item>
+        <item quantity="other">Cada %d horas</item>
+        <item quantity="many">Cada %d horas</item>
+    </plurals>
+    <plurals name="schedule_every_days">
+        <item quantity="one">Cada día</item>
+        <item quantity="other">Cada %d días</item>
+        <item quantity="many">Cada %d días</item>
+    </plurals>
+    <plurals name="schedule_every_weeks">
+        <item quantity="one">Cada semana</item>
+        <item quantity="other">Cada %d semanas</item>
+        <item quantity="many">Cada %d semanas</item>
+    </plurals>
+    <plurals name="schedule_for_days">
+        <item quantity="one">durante %d día</item>
+        <item quantity="other">durante %d días</item>
+        <item quantity="many">durante %d días</item>
+    </plurals>
+    <plurals name="schedule_for_weeks">
+        <item quantity="one">durante %d semana</item>
+        <item quantity="other">durante %d semanas</item>
+        <item quantity="many">durante %d semanas</item>
+    </plurals>
+    <string name="schedule_no_end">sin fin</string>
+
+    <string name="take_state_pending">Programada</string>
+    <string name="take_state_due">Pendiente</string>
+    <string name="take_state_taken">Tomada</string>
+    <string name="take_state_skipped">Omitida</string>
+    <string name="take_state_missed">Olvidada</string>
+    <!-- A time or a day after a colon, never after "a las" or "el" (P9 SPEC §4.3.2). -->
+    <string name="taken_at">Tomada: %1$s</string>
+    <string name="taken_on">Tomada: %1$s</string>
+
+    <string name="status_active">Activo</string>
+    <string name="status_upcoming">Por empezar</string>
+    <string name="status_finished">Terminado</string>
+</resources>

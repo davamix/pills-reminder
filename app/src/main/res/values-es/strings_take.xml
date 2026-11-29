@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Spanish of values/strings_take.xml, whose comments say what each text is (P9 SPEC §4.3.1). -->
+<resources>
+    <string name="take_title">Toma</string>
+    <string name="take_missing">Esta toma ya no existe.</string>
+    <string name="take_missing_text">Puede que se haya eliminado su tratamiento, o que su medicamento se haya quitado o editado.</string>
+
+    <string name="take_planned">Prevista: %1$s</string>
+    <string name="take_missed_at">Olvidada si no se registra antes de: %1$s</string>
+    <string name="take_only_last">Solo se puede cambiar la última toma registrada de cada medicamento.</string>
+
+    <string name="take_taken">Tomada</string>
+    <string name="take_skip">Omitir</string>
+    <string name="take_change_time">Cambiar hora de la toma</string>
+    <string name="take_undo">Deshacer</string>
+
+    <string name="take_change_time_title">Hora de la toma</string>
+    <string name="take_change_time_date">Fecha</string>
+    <string name="take_change_time_time">Hora</string>
+    <string name="take_change_time_future">La hora de la toma no puede ser futura.</string>
+    <string name="take_change_time_save">Guardar</string>
+</resources>

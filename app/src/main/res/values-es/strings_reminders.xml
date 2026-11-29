@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Spanish of values/strings_reminders.xml, whose comments say what each text is (P9 SPEC §4.3.1). -->
+<resources>
+    <string name="reminders_channel_name">Recordatorios</string>
+    <string name="reminders_channel_description">Un aviso cuando toca una toma</string>
+
+    <string name="reminder_title">%1$s: %2$s</string>
+    <string name="reminder_text">%1$s · %2$s</string>
+
+    <string name="reminder_action_taken">Tomada</string>
+    <string name="reminder_action_snooze">Posponer</string>
+    <string name="reminder_action_skip">Omitir</string>
+
+    <plurals name="reminders_summary">
+        <item quantity="one">%d toma pendiente</item>
+        <item quantity="other">%d tomas pendientes</item>
+        <item quantity="many">%d tomas pendientes</item>
+    </plurals>
+</resources>

@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Pills Reminder</string>
+    <!-- The same in every language (NF-11). Untranslatable also keeps the debug build's own name, "Pills Reminder
+         (debug)", which a translation here would hide on a phone in that language (P9 SPEC §4.3.1). -->
+    <string name="app_name" translatable="false">Pills Reminder</string>
     <string name="navigate_back">Back</string>
 </resources>

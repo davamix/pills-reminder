@@ -25,11 +25,11 @@ Start or continue phase P9 (Spanish translation and v1.1) of the pills reminder.
 
 ## Current state
 
-Not started. SPEC.md v0.2 is Ready: Q1–Q3 answered, and §4.3.3's texts agreed. 1.0.0 is released (P8); the app has English texts only, all in resources, with `localeFilters += "en"`.
+T1 is done: every text has its Spanish in `values-es/`, `localeFilters` holds `en` and `es`, and the build fails on a missing or extra Spanish text, a missing plural form or a placeholder of another type. `TranslationsTest` checks what Lint doesn't. Not yet checked on a device: T2 measures the app's language on both, and the settings' Spanish names are still the ones P7 read, with two texts left generic until then (Decisions, 29 Nov).
 
 ## Next steps
 
-1. T1. Write the `values-es/` files from SPEC §4.3.1–§4.3.3, add `es` to `localeFilters`, mark `app_name` untranslatable and the debug files out of Lint's translation checks, then write `TranslationsTest`.
+1. T2, with the emulator and the phone, and the user for HyperOS's language setting. Add `generateLocaleConfig = true` in `androidResources` and `res/resources.properties` (`unqualifiedResLocale=en`); read the generated config and the merged manifest (exactly `en` and `es`, or stop and ask). Then SPEC §4.3.4's four measurements, and §4.3.5's reminder and channel name after a change with the process alive, on both devices; then the settings' names §4.3.6 still lacks, on the phone. Record it all here.
 
 ## Tasks
 
@@ -37,7 +37,7 @@ The task IDs come from SPEC.md §7.
 
 | Task | Status | Notes |
 |---|---|---|
-| T1 | To do | The Spanish files, `TranslationsTest`, Lint's checks shown to fail |
+| T1 | Done | The Spanish files, `TranslationsTest` (8 tests, 10 deliberate bugs caught), Lint's checks shown to fail (5 bugs) |
 | T2 | To do | The app's language measured on both devices; the settings' Spanish names |
 | T3 | To do | The channel's name at app open, if T2 shows it's needed |
 | T4 | To do | Gallery in Spanish: Home, Settings, Take |
@@ -54,8 +54,15 @@ Anything decided during implementation that isn't in SPEC.md, or that changes it
 
 | Date | Decision | Reason |
 |---|---|---|
+| 2026-11-29 | `lint { error += listOf("MissingTranslation", "ExtraTranslation", "MissingQuantity") }` in `app/build.gradle.kts`. To fold into SPEC §2.1 and §4.3.7 at the end: D-20's "stay errors" needs them set. | Lint reported the 15 Spanish plurals without `many` as **warnings**, though `MissingQuantity`'s default level is error: it lowers a form that only serves large numbers. The build passed. With the setting, it failed on all 15. |
+| 2026-11-29 | Every Spanish plural has a `many` item, with its `other` text ("Cada %d minutos"). | Lint asks for it in Spanish: CLDR's `many`, for a million and its multiples. SPEC §4.3.1 foresaw it. |
+| 2026-11-29 | Two counts follow a colon, not the table's "5 registradas": `home_row_progress_no_end` is "%1$s · registradas: %2$s · sin fin", `treatment_progress_no_end` "Tomadas u omitidas: %1$s · sin fin". UI text, so no SPEC change; for the user's review in T6. | They are strings, not plurals, so "5 registradas" would read "1 registradas"; a plural would need a code change, which `NF-8` rules out for a translation. After a colon the word agrees with any count (SPEC §4.3.2's rule). |
+| 2026-11-29 | The debug build's `app_name` is `translatable="false"` too, and only `strings_debug.xml` has `tools:ignore="MissingTranslation"`. | The same name in both languages, like the app's; the debug tools' texts stay English (`NF-11`). Without the ignore, Lint found 35 `MissingTranslation` errors in the debug texts. |
+| 2026-11-29 | Until T2: `settings_notifications_no_pop_up` names the category's pop-up generically ("haz que la categoría Recordatorios aparezca en pantalla"), `settings_battery_hyperos` names HyperOS's battery saver in lower case, and `settings_autostart` is "Autoinicio". | SPEC §4.3.6: T2 reads the phone's names for these. |
 
 ## Known issues
+
+- **For the skills review** (`phase-close`): the Write and Edit tools write a ` ` typed in a file's text as the raw character (bytes `C2 A0`). In the Spanish XML, Android reads it the same, but the files no longer read like the English ones, and a bugs file's `old` text with the escape no longer matched. T1 wrote the escapes back with a scratchpad script, and wrote `Char(0xA0)` in Kotlin. CLAUDE.md's "Environment" could say so.
 
 - From earlier phases: AGP's Gradle 10 deprecation notice and ktlint's `sun.misc.Unsafe` warnings on JDK 25 are harmless (P1).
 - The emulator's debug app keeps two notification categories from P5's probes ("Probe reminders" and `reminders-mutant`). They aren't the app's Reminders category, so L3's and T2's readings of the category's name ignore them.
@@ -72,6 +79,12 @@ None: no earlier phase left anything for P9, and P9 leaves nothing for later.
 ## Session log
 
 Newest first.
+
+### 2026-11-29 (T1)
+
+- Done: T1. Nine `values-es/` files, from SPEC §4.3.3 with the decisions above; `localeFilters += listOf("en", "es")`; `app_name` untranslatable (main and debug); the debug texts out of the translation check; Lint's three checks set as errors. `TranslationsTest`, 8 tests. `./gradlew build` passes: `:app` 268 tests, `:core` 177, no Lint finding.
+- Deliberate bugs, `TranslationsTest` (10 of 10 caught): `placeholder-dropped` ("Prevista: %1$s" without it), `placeholder-type` (`%1$s` to `%1$d`) and `many-placeholder-dropped` (a `many` item without `%d`) by the placeholders test; `left-in-english` ("Undo") by the left-in-English test; `nbsp-lost` (`en %1$s`) by the non-breaking spaces test; `date-locale-english` (Spanish `date_locale` `en`) by the Spanish day names test and the left-in-English test; `english-date-locale-spanish` by the English day names test and the left-in-English test; `string-missing` and `string-extra` by the mirrored files test; `listed-same-translated` (`home_minutes` translated) by the same-in-both test.
+- Lint's checks, each stopping `lintDebug` (one bug at a time, each file restored): a Spanish string removed, `MissingTranslation`; an extra one, `ExtraTranslation`; a `many` item removed, `MissingQuantity`; `%1$s` to `%1$d`, `StringFormatMatches`; `tools:ignore` removed from the debug texts, 35 `MissingTranslation`.
 
 ### 2026-11-29
 

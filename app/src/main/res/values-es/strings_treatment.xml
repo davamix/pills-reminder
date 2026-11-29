@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Spanish of values/strings_treatment.xml, whose comments say what each text is (P9 SPEC §4.3.1). -->
+<resources>
+    <string name="treatment_title">Tratamiento</string>
+    <string name="treatment_edit">Editar tratamiento</string>
+    <string name="treatment_missing">Este tratamiento ya no existe.</string>
+
+    <string name="treatment_status_detail">%1$s · %2$s</string>
+    <string name="treatment_starts">Empieza: %1$s</string>
+    <string name="treatment_ended">Detenido: %1$s</string>
+    <string name="treatment_last_take">Última toma: %1$s</string>
+
+    <string name="treatment_progress">%1$s de %2$s tomadas u omitidas</string>
+    <!-- The count after a colon, so that it agrees with any number: "Tomadas u omitidas: 1" (P9 T1). -->
+    <string name="treatment_progress_no_end">Tomadas u omitidas: %1$s · sin fin</string>
+    <string name="treatment_no_takes">Sin tomas: el tratamiento se detuvo antes de la primera.</string>
+    <string name="treatment_medicine_last_take">Última toma: %1$s</string>
+    <string name="treatment_next">Próxima: %1$s · %2$s</string>
+    <string name="treatment_last_answered">Última registrada: %1$s · %2$s</string>
+
+    <string name="treatment_end">Detener tratamiento</string>
+    <string name="treatment_end_confirm">¿Detener %1$s ahora? Se quitan sus tomas futuras, y una toma pendiente pasa a olvidada.</string>
+    <string name="treatment_end_action">Detener</string>
+    <string name="treatment_delete">Eliminar tratamiento</string>
+    <string name="treatment_delete_confirm">¿Eliminar %1$s? Se eliminan sus medicamentos y todas sus tomas registradas. No se puede deshacer.</string>
+    <string name="treatment_delete_action">Eliminar</string>
+</resources>

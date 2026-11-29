@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Spanish of values/strings_settings.xml, whose comments say what each text is (P9 SPEC §4.3.1). Android's and
+     HyperOS's settings are named as the phone shows them in Spanish (NF-13, P9 SPEC §4.3.6). -->
+<resources>
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_check_heading">Comprobación de recordatorios</string>
+    <string name="settings_check_intro">Los recordatorios dependen de estos ajustes.</string>
+    <string name="settings_check_all_set">Los recordatorios tienen todo lo que necesitan.</string>
+    <plurals name="settings_check_to_check">
+        <item quantity="one">%d ajuste por revisar.</item>
+        <item quantity="other">%d ajustes por revisar.</item>
+        <item quantity="many">%d ajustes por revisar.</item>
+    </plurals>
+
+    <string name="settings_status_ok">Correcto</string>
+    <string name="settings_status_missing">Falta</string>
+    <string name="settings_status_to_confirm">Por confirmar</string>
+    <string name="settings_status_confirmed">Confirmado</string>
+
+    <string name="settings_notifications">Notificaciones</string>
+    <string name="settings_notifications_ok">Permitidas.</string>
+    <string name="settings_notifications_not_allowed">No permitidas: no puede aparecer ningún recordatorio.</string>
+    <string name="settings_notifications_channel_off">La categoría Recordatorios está desactivada: no puede aparecer ningún recordatorio.</string>
+    <string name="settings_notifications_no_pop_up">Los recordatorios no aparecen en pantalla ni suenan: haz que la categoría Recordatorios aparezca en pantalla.</string>
+
+    <string name="settings_exact_alarms">Alarmas exactas</string>
+    <string name="settings_exact_alarms_ok">Permitidas.</string>
+    <string name="settings_exact_alarms_missing">No permitidas: los recordatorios pueden llegar tarde.</string>
+
+    <string name="settings_battery">Optimización de batería</string>
+    <string name="settings_battery_ok">Desactivada para esta aplicación.</string>
+    <string name="settings_battery_missing">Activada: Android puede retrasar los recordatorios. Desactivarla no gasta batería: la aplicación solo se ejecuta para avisar.</string>
+    <string name="settings_battery_hyperos">Esto también pone en Sin restricciones el ahorro de batería de HyperOS para esta aplicación.</string>
+
+    <string name="settings_hyperos_heading">HyperOS</string>
+    <string name="settings_hyperos_intro">La aplicación no puede leer estos ajustes. Revisa cada uno y márcalo como hecho.</string>
+    <string name="settings_autostart">Autoinicio</string>
+    <string name="settings_autostart_text">Activa el Autoinicio, para que los recordatorios vuelvan justo después de actualizar la aplicación. Busca %1$s en la lista.</string>
+    <string name="settings_floating">Notificaciones flotantes</string>
+    <string name="settings_floating_text">Mantén activadas las Notificaciones flotantes, para que los recordatorios aparezcan en pantalla.</string>
+    <string name="settings_lock_screen">Notificaciones en la Pantalla de bloqueo</string>
+    <string name="settings_lock_screen_text">Mantén activadas las Notificaciones en la Pantalla de bloqueo, para que los recordatorios se vean con el teléfono bloqueado.</string>
+
+    <string name="settings_open">Abrir ajustes</string>
+    <string name="settings_turn_off">Desactivar</string>
+    <string name="settings_done">Hecho</string>
+</resources>

@@ -63,14 +63,18 @@ android {
     }
 
     androidResources {
-        // The UI is in English (NF-8). Without this, the libraries' own texts, such as Material's date picker title,
-        // follow the phone's language (Spanish on the phone) in an English app (P6). A translation adds its language.
-        localeFilters += "en"
+        // The UI is in English and Spanish (NF-8, D-18). The libraries keep only these two languages too, so their own
+        // texts, such as Material's date picker, are in the app's language, and fall back to English with it (P6 Q8).
+        // A translation adds its language here.
+        localeFilters += listOf("en", "es")
     }
 
     lint {
         abortOnError = true
         warningsAsErrors = false
+        // A text without its translation fails the build (D-20). Lint reports a missing plural form as a warning when
+        // it only serves large numbers, such as Spanish's "many" for a million (P9 T1), so the three are set here.
+        error += listOf("MissingTranslation", "ExtraTranslation", "MissingQuantity")
     }
 
     testOptions {
