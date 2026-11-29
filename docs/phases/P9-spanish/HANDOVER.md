@@ -25,11 +25,13 @@ Start or continue phase P9 (Spanish translation and v1.1) of the pills reminder.
 
 ## Current state
 
-T1–T8 are done, pushed to `phase/p9-spanish`; no pull request yet. The app is in Spanish on a Spanish phone, follows Android's language setting for the app, and its Reminders category's name follows each change when the app opens. HyperOS has no menu to Android's language screen for an app (T2), so Settings has a Language line that opens it (T4, SPEC v0.3). Every screen is drawn in Spanish at font scales 1, 1.4 and 2 (T5, T6), with four layout fixes, and the user found the wording correct (T7). `./gradlew build` passes (`:app` 270 tests, `:core` 177). Every instrumented test passes on the emulator in English and on the phone in Spanish, 61 each, `SpanishTextsTest` included (T8). Next is the release build and the acceptance on the phone (T9).
+T1–T9 are done, pushed to `phase/p9-spanish`; no pull request yet. The app is in Spanish on a Spanish phone, follows Android's language setting for the app, and its Reminders category's name follows each change when the app opens. HyperOS has no menu to Android's language screen for an app (T2), so Settings has a Language line that opens it (T4, SPEC v0.3). Every screen is drawn in Spanish at font scales 1, 1.4 and 2 (T5, T6), with four layout fixes, and the user found the wording correct (T7). `./gradlew build` passes (`:app` 270 tests, `:core` 177); every instrumented test passes on the emulator in English and on the phone in Spanish, 61 each (T8). The signed release build of 1.1.0 (`22b431d`) is installed on the phone over 1.0.0, with the user's treatments, and L1–L6 pass (`ACCEPTANCE.md`). Next: L7, the user's day of use in Spanish, then the documents and the pull request (T10).
 
 ## Next steps
 
-1. T9: `versionName = "1.1.0"`, `versionCode = 2` in `app/build.gradle.kts`; `gradle assembleRelease`, signed (CLAUDE.md, "Commands"); `apksigner verify --print-certs`, the certificate's SHA-256 digest the same as 1.0.0's (`d28df13a…a5e7`); its manifest as plan §3 says, with `android:localeConfig`; its SHA-256. Start `ACCEPTANCE.md` from P8's (`docs/phases/P8-integration/ACCEPTANCE.md`): times and conditions only. Then L1–L5 on the phone with the user, **asking first**: L1 installs 1.1.0 over the user's 1.0.0, with their treatments; L4 changes the app's language; L5 the font size. L6 on the emulator, which is English with no 24-hour setting.
+1. T10, L7: the user uses 1.1.0 in Spanish from 29 November at 12:20 to 30 November (set up on 29 November: the release build is on the phone, nothing else to change). On 30 November, ask the user what they read and anything to change; check with `pkg=$release_pkg app_events "11-29 12:20"` that the reminders of that day alerted, as a record of the day, not a timing check (Q3). Wording changes go into `values-es/`, with `TranslationsTest` and `./gradlew build`, and the gallery again for the screens they change. Write L7 in `ACCEPTANCE.md`, and set its status.
+2. T10, the documents: README (what 1.1 adds, installing 1.1.0), CLAUDE.md (status; the "Text" convention: English and Spanish, `localeFilters` with both, `values-es/`, `TranslationsTest`, `SpanishTextsTest`). Fold into the SPEC (`phase-docs`, a SPEC change on `main`, then merge `main`): the `lint { error += … }` setting (§2.1, §4.3.7) and "mar 30 nov 2027" (§4.3.3, §6.1) (Decisions). If the app's code changes after L7, the release build again, and the instrumented suites on both devices.
+3. Then the `handover` skill, which opens the pull request when the done criteria pass.
 
 ## Tasks
 
@@ -45,8 +47,8 @@ The task IDs come from SPEC.md §7.
 | T6 | Done | Gallery in Spanish: Treatments (4 states), Treatment (12), the treatment editor (9), the medicine editor (15), at font scales 1, 1.4 and 2, light and dark; the phone once, light and dark; two fixes (Decisions); shown to the user |
 | T7 | Done | The user reviewed T5's and T6's sheets and the `values-es/` files: correct as they are, no change (Decisions) |
 | T8 | Done | `SpanishTextsTest`, 9 tests, 8 deliberate bugs caught; four English literals read from the resources; `EditStartedTreatmentTest`'s keyboard closed; every instrumented test passes on the emulator (English) and the phone (Spanish), 61 each |
-| T9 | In progress | Release build 1.1.0 (`22b431d`, SHA-256 `9319b040…69fd`), signed with 1.0.0's key, manifest checked; `ACCEPTANCE.md` started; L6 passes on the emulator; L1–L5 on the phone with the user to do |
-| T10 | To do | A day of use (L7); ACCEPTANCE.md, README, CLAUDE.md; the pull request |
+| T9 | Done | Release build 1.1.0 (`22b431d`, SHA-256 `9319b040…69fd`), signed with 1.0.0's key, manifest with the locale config; installed on the phone over 1.0.0 with the user's treatments; L1–L5 on the phone and L6 on the emulator pass (`ACCEPTANCE.md`) |
+| T10 | In progress | L7, the user's day of use, from 29 November at 12:20; then `ACCEPTANCE.md`, README, CLAUDE.md, the SPEC's two fixes, the pull request |
 | T11 | To do | After the merge, with the go-ahead: the release |
 
 ## Decisions and deviations
@@ -122,6 +124,12 @@ None: no earlier phase left anything for P9, and P9 leaves nothing for later.
 ## Session log
 
 Newest first.
+
+### 2026-11-29 (T9)
+
+- Done: T9. `versionCode` 2, `versionName` 1.1.0 (`22b431d`); `assembleRelease` signed with 1.0.0's key (`d28df13a…a5e7`); the manifest as 1.0.0's, plus `android:localeConfig` (`en`, `es`). `ACCEPTANCE.md`: L6 on the emulator (about 09:36, the 1.1.0 build over the emulator's 1.0.0 release app), then L1–L5 on the phone with the user, 11:51 to 12:19, all pass. The test treatment "Ejemplo" deleted afterwards.
+- Notes: in L3 a tap on the pop-up's buttons reached nothing, as in P8; from the shade it worked. In L4 the group's summary posted in English kept its text after the return to Spanish, as Q26 says of reminders in the shade. Home's warning wasn't seen on the release build (every setting in place); T5's gallery drew it on the phone. The adb server stopped once and the old session's emulator ended with it, leaving its 12-hour setting and the release app's `[es]` from L6: both put back after a restart.
+- Device state left behind: **phone**, the release app 1.1.0 (this build) with the user's treatments, its language `[]`, font scale 1.0, light theme; the group summary in the shade reads "7 takes due" until its next post; the debug app as after T8. **Emulator**, the release app 1.1.0 over 1.0.0, both apps at `[]`, no 24-hour setting, font scale 1.0.
 
 ### 2026-11-29 (T7, T8)
 
