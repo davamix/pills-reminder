@@ -58,6 +58,7 @@ CLAUDE.md asks every new test that passes on its first run to be shown able to f
 
 ## Notes
 
+- **After an instrumented run, the device holds the last bug's build,** though every file is restored: install again (`gradle installDebug installDebugAndroidTest`) before any other device run, or a full suite tests mutated code (P9).
 - **The runner** is [run.sh](run.sh), with [apply_bug.py](apply_bug.py) for the file format. They live in files because the skill loader replaces shell positional parameters in this text (the `handover` skill found it in P2).
 - **JVM tests** are read from the JUnit XML that Gradle writes during the run; **instrumented tests** from the runner's numbered failures (`1) name(Class)`). A Gradle run that stops at compilation writes no XML, hence "failed with no failing test".
 - **Ktlint** isn't run on the mutated code, so a bug may leave an odd blank line: the file is restored afterwards.

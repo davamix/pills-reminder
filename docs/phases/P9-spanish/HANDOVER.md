@@ -119,6 +119,7 @@ Newest first.
 
 - The user merged pull request #10 (merge commit `6be4a79`, CI passed on `main`). T11 with the user's go-ahead (`release` skill): the release APK built on `main`, signed with 1.0.0's key, its manifest as accepted with the locale config; the release notes shown to the user and approved; `v1.1.0` tagged and the GitHub release published with `pills-reminder-1.1.0.apk` (SHA-256 `43ee8306ef2043296b0de12f9654370565b115239ad492c95cb4745509437f6f`), the downloaded asset the same. Installed on the phone over the accepted build at 18:47:09: `installPackageLI`, `MY_PACKAGE_REPLACED` at 18:47:11.21 and the reminders posted again 0.4 s later; the installed APK's hash the published one; the treatments unchanged. Recorded in CLAUDE.md and `ACCEPTANCE.md`.
 - Phase closed: P9 `Done` in plan §5.1, SPEC §8 ticked.
+- Skills review, all five agreed by the user: `phone`, `instrument` grants op 10021 a second time when the first doesn't hold (checked on the phone after an install); three pitfalls (HyperOS's list of blocked installs, `input text` types ASCII only, the emulator's hour format follows the app's language); two helpers, `app_locale` and `channel_name`. CLAUDE.md: the Write and Edit tools turn a typed escape for a non-breaking space into the raw character. `deliberate-bugs`: install again after an instrumented run.
 
 ### 2026-11-30 (T10, handover)
 

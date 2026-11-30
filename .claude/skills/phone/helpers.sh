@@ -99,8 +99,14 @@ instrument() {
     if [ "$device" = phone ] && ! $adb shell cmd appops get $pkg 10021 2> /dev/null | grep -q ': allow'; then
         echo "instrument: op 10021 isn't allowed for $pkg (an install, an update or a restart resets it): granting it."
         allow_test_start > /dev/null
+        # Right after an install, the first grant doesn't hold: it reads back "No operations." (P9, three times, even
+        # 15 s after the install). A second grant always did.
         if ! $adb shell cmd appops get $pkg 10021 2> /dev/null | grep -q ': allow'; then
-            echo "instrument: op 10021 is still not allowed, so HyperOS would block the test runner. Is $pkg installed?"
+            $adb shell sleep 2
+            allow_test_start > /dev/null
+        fi
+        if ! $adb shell cmd appops get $pkg 10021 2> /dev/null | grep -q ': allow'; then
+            echo "instrument: op 10021 is still not allowed after two grants, so HyperOS would block the test runner. Is $pkg installed?"
             return 1
         fi
     fi
@@ -215,6 +221,23 @@ alarms() {
         /^ +[A-Z_]+ #[0-9]+: Alarm\{/ { show = index($0, " " p "}") > 0; if (show) print; next }
         !/^      / { show = 0 }
         show { print }'
+}
+
+# The app's own language (P9, plan D-19): with no argument, prints it (`[]` follows the device's language); with a
+# language tag, such as es or en-GB, sets it and prints it; with "", puts it back to the device's. Read it first, and
+# put it back afterwards. Works on the release app too (pkg=$release_pkg).
+app_locale() {
+    if [ $# -gt 0 ]; then
+        $adb shell cmd locale set-app-locales "$pkg" --locales "$1" || return 1
+    fi
+    $adb shell cmd locale get-app-locales "$pkg" | tr -d '\r'
+}
+
+# The name of the app's Reminders category as Android holds it (P9: it follows the app's language when the app opens).
+# It reads the app's own AppSettings section of `dumpsys notification` only: the rest lists every app's channels.
+channel_name() {
+    $adb shell dumpsys notification --noredact | tr -d '\r' | grep -A80 "AppSettings: $pkg (" |
+        grep -o -m1 "NotificationChannel{mId='reminders', mName=[^,]*" | sed 's/.*mName=//'
 }
 
 # Lists the app's notifications in the shade, one per line: id, channel, title and text.
