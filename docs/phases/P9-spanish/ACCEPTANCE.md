@@ -5,7 +5,7 @@
 | **Status** | Every requirement passes, as each row of §4 says (2026-11-30) |
 | **App** | Version 1.1.0 (`versionCode` 2), release build, signed |
 | **Commit** | The app's code as of `22b431d` ("P9 T9: version 1.1.0, versionCode 2") |
-| **APK SHA-256** | `9319b0400095e7029bde498d9658437e79ee909a3e24c3794eff0f01f53069fd`: the build checked here, from `22b431d`, installed on the phone over 1.0.0 on 29 November at 11:52 (L1) and on the emulator (L6) |
+| **APK SHA-256** | `9319b0400095e7029bde498d9658437e79ee909a3e24c3794eff0f01f53069fd`: the build checked here, from `22b431d`, installed on the phone over 1.0.0 on 29 November at 11:52 (L1) and on the emulator (L6). The release's own APK, `pills-reminder-1.1.0.apk` on the [v1.1.0 release](https://github.com/davamix/pills-reminder/releases/tag/v1.1.0), was built again from the tagged merge commit `6be4a79`, the same app code, with the same key: SHA-256 `43ee8306ef2043296b0de12f9654370565b115239ad492c95cb4745509437f6f`. It was installed on the phone over the accepted build on 30 November at 18:47, and the treatments were kept. |
 | **Certificate** | `CN=Pills Reminder`, RSA 4096; SHA-256 digest `d28df13a9531debbba7c7d73eb2305121cea03bce885157ae533b4c4a263a5e7`, the same key as 1.0.0 |
 | **Specification** | [SPECIFICATION.md](../../SPECIFICATION.md) v0.16 |
 | **How** | [P9 SPEC](SPEC.md) v0.4, §6.2: checks L1–L7 |

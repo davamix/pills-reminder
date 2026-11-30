@@ -2,7 +2,7 @@
 
 An Android app that manages medical treatments and reminds the user when each medicine's next take is due. It runs on one phone, a POCO F3 (Android 13, API 33, Xiaomi HyperOS, portrait, 1080 × 2400). The emulator `PillsReminder_API_36` has the same screen.
 
-**Status:** the specification (v0.16) and the implementation plan (v0.13) are agreed. P1–P8 are done: version 1.0.0 is released (tag `v1.0.0`, a GitHub release with the signed APK), with its acceptance record in `docs/phases/P8-integration/ACCEPTANCE.md`. P9 builds 1.1.0, the Spanish translation (`docs/phases/P9-spanish/`), accepted on the phone in its `ACCEPTANCE.md`; it is released after its pull request is merged (plan §6.5). The phases' status is in plan §5.1. Built with Kotlin and Jetpack Compose.
+**Status:** the specification (v0.16) and the implementation plan (v0.13) are agreed. P1–P8 are done: version 1.0.0 is released (tag `v1.0.0`, a GitHub release with the signed APK), with its acceptance record in `docs/phases/P8-integration/ACCEPTANCE.md`. P9 built 1.1.0, the Spanish translation (`docs/phases/P9-spanish/`): released (tag `v1.1.0`, a GitHub release with the signed APK), with its acceptance record in `docs/phases/P9-spanish/ACCEPTANCE.md`. No later release is planned yet; its phases will go on from P10 (plan §6.5). The phases' status is in plan §5.1. Built with Kotlin and Jetpack Compose.
 
 ## Documents
 
