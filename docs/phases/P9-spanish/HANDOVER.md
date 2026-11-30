@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | In progress: all tasks before the merge done; pull request [#10](https://github.com/davamix/pills-reminder/pull/10) is waiting for the user to merge it |
+| **Status** | Done. Merged in pull request [#10](https://github.com/davamix/pills-reminder/pull/10) on 2026-11-30. |
 | **Spec** | [SPEC.md](SPEC.md), version v0.4 |
 | **Branch** | `phase/p9-spanish` |
 | **Last session** | 2026-11-30 |
@@ -11,27 +11,15 @@ This document tracks the phase as it's built. Update it at the end of every sess
 
 ## Prompt to start or continue
 
-Paste this prompt into a new Claude Code session to start or continue the phase. When the phase is done, replace it with "Phase done: no prompt needed."
-
-```text
-Start or continue phase P9 (Spanish translation and v1.1) of the pills reminder.
-
-1. Use the phase-start skill for P9. Read only docs/phases/P9-spanish/HANDOVER.md and SPEC.md; they contain everything needed.
-2. Carry on from "Next steps" in the handover. Work through the tasks in SPEC.md §7 in order, on branch phase/p9-spanish. Commit after each task, once the build passes.
-3. Follow SPEC.md. If something in it is wrong or unclear, stop and ask me before changing course. Record every decision or deviation in the handover.
-4. T1–T10 are done, and pull request #10 is open: it may have been merged, or have review comments, by now. Deal with any comments on the phase branch. After the merge, T11: the release skill for 1.1.0, only once I've said go; then the phase-close skill. The phone has the release build 1.1.0 with my treatments: ask before changing anything on it. The keystore's password never goes in the repo or in your output.
-5. Before the session ends, use the handover skill (or, after the merge, phase-close).
-```
+Phase done: no prompt needed.
 
 ## Current state
 
-T1–T10 are done; pull request [#10](https://github.com/davamix/pills-reminder/pull/10) is open, CI passed on `118788a` (run 46474494552). The app is in Spanish on a Spanish phone, follows Android's language setting for the app, which Settings' Language line opens (HyperOS has no menu to it), and its Reminders category's name follows each change when the app opens. Every screen is drawn in Spanish at font scales 1, 1.4 and 2, with four layout fixes, and the user found the wording correct (T7). `./gradlew build` passes (`:app` 270 tests, `:core` 177); every instrumented test passes on the emulator in English and on the phone in Spanish, 61 each (T8, at `e1fbf28`). The signed release build 1.1.0 (`22b431d`) is on the phone over 1.0.0 with the user's treatments, and every row of `ACCEPTANCE.md` passes, L7 included (30 November). README, CLAUDE.md and SPEC v0.4 are done. Left: the merge, then the release (T11) and `phase-close`.
+Merged into `main` in pull request [#10](https://github.com/davamix/pills-reminder/pull/10) on 2026-11-30, and released as 1.1.0 (tag `v1.1.0`, the [GitHub release](https://github.com/davamix/pills-reminder/releases/tag/v1.1.0) with the signed APK, SHA-256 `43ee8306…7f6f`), installed on the phone over the accepted build with the treatments kept. The app is in Spanish on a Spanish phone, follows Android's language setting for the app, which Settings' Language line opens (HyperOS has no menu to it), and its Reminders category's name follows each change when the app opens. A missing translation fails the build (Lint, `TranslationsTest`), and `SpanishTextsTest` checks the dates and every plural in both languages. Every screen was drawn in Spanish at font scales 1, 1.4 and 2, with four layout fixes, and the user reviewed the wording. Every instrumented test passes on the emulator in English and on the phone in Spanish, 61 each, and every row of `ACCEPTANCE.md` passes.
 
 ## Next steps
 
-1. Wait for the user to merge #10; deal with any review comments on the phase branch first (the `handover` skill's CI wait after each push).
-2. After the merge, with the user's go-ahead, T11: the `release` skill for 1.1.0, from `main`. It builds the APK again from the merged commit (a new SHA-256, the same key `d28df13a…a5e7`), shows the release notes first, tags `v1.1.0`, publishes the GitHub release, and installs it on the phone over the accepted build, keeping the treatments. Record the release in `ACCEPTANCE.md`'s header, as P8 did.
-3. Then the `phase-close` skill: P9 `Done` in plan §5.1, SPEC §8 ticked, and the skills review, with Known issues' three items for it (op 10021's first grant, HyperOS's list of blocked installs, the Write and Edit tools and `\u00A0`).
+None for P9. No later phase is planned: plan §5.1 lists none after P9, so every phase is `Done`. A next release starts from the specification's backlog (§10) and a new phase, P10 (plan §6.5).
 
 ## Tasks
 
@@ -48,8 +36,8 @@ The task IDs come from SPEC.md §7.
 | T7 | Done | The user reviewed T5's and T6's sheets and the `values-es/` files: correct as they are, no change (Decisions) |
 | T8 | Done | `SpanishTextsTest`, 9 tests, 8 deliberate bugs caught; four English literals read from the resources; `EditStartedTreatmentTest`'s keyboard closed; every instrumented test passes on the emulator (English) and the phone (Spanish), 61 each |
 | T9 | Done | Release build 1.1.0 (`22b431d`, SHA-256 `9319b040…69fd`), signed with 1.0.0's key, manifest with the locale config; installed on the phone over 1.0.0 with the user's treatments; L1–L5 on the phone and L6 on the emulator pass (`ACCEPTANCE.md`) |
-| T10 | In review | L7 passes (the user's day of use, no wording change); `ACCEPTANCE.md` complete; README and CLAUDE.md; SPEC v0.4; pull request [#10](https://github.com/davamix/pills-reminder/pull/10) |
-| T11 | To do | After the merge, with the go-ahead: the release |
+| T10 | Done | L7 passes (the user's day of use, no wording change); `ACCEPTANCE.md` complete; README and CLAUDE.md; SPEC v0.4; pull request [#10](https://github.com/davamix/pills-reminder/pull/10), merged |
+| T11 | Done | With the user's go-ahead: `v1.1.0` tagged on `6be4a79`, the GitHub release with the APK and its notes, the published asset checked, installed on the phone over the accepted build at 18:47 with the treatments kept |
 
 ## Decisions and deviations
 
@@ -126,6 +114,11 @@ None: no earlier phase left anything for P9, and P9 leaves nothing for later.
 ## Session log
 
 Newest first.
+
+### 2026-11-30 (close)
+
+- The user merged pull request #10 (merge commit `6be4a79`, CI passed on `main`). T11 with the user's go-ahead (`release` skill): the release APK built on `main`, signed with 1.0.0's key, its manifest as accepted with the locale config; the release notes shown to the user and approved; `v1.1.0` tagged and the GitHub release published with `pills-reminder-1.1.0.apk` (SHA-256 `43ee8306ef2043296b0de12f9654370565b115239ad492c95cb4745509437f6f`), the downloaded asset the same. Installed on the phone over the accepted build at 18:47:09: `installPackageLI`, `MY_PACKAGE_REPLACED` at 18:47:11.21 and the reminders posted again 0.4 s later; the installed APK's hash the published one; the treatments unchanged. Recorded in CLAUDE.md and `ACCEPTANCE.md`.
+- Phase closed: P9 `Done` in plan §5.1, SPEC §8 ticked.
 
 ### 2026-11-30 (T10, handover)
 

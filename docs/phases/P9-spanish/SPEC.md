@@ -352,19 +352,19 @@ Recorded in `ACCEPTANCE.md`, with the devices, the build, the APK's SHA-256 and 
 
 Before the pull request:
 
-- [ ] T1–T10 done
-- [ ] Unit tests and lint pass locally and in CI; a string without its Spanish translation fails the build (shown in T1)
-- [ ] Every instrumented test passes on the emulator, in English, and on the phone, in Spanish
-- [ ] Every screen drawn in Spanish at font scale 1 and 2, and the user has reviewed the wording
-- [ ] The signed release APK of 1.1.0: signed with 1.0.0's key, `versionCode` 2, its manifest as plan §3 says with the locale config
-- [ ] Every row of `ACCEPTANCE.md` passes, on the device §6.2 names
-- [ ] README and CLAUDE.md updated; HANDOVER.md up to date, and the plan's status table updated
+- [x] T1–T10 done
+- [x] Unit tests and lint pass locally and in CI; a string without its Spanish translation fails the build (shown in T1)
+- [x] Every instrumented test passes on the emulator, in English, and on the phone, in Spanish
+- [x] Every screen drawn in Spanish at font scale 1 and 2, and the user has reviewed the wording
+- [x] The signed release APK of 1.1.0: signed with 1.0.0's key, `versionCode` 2, its manifest as plan §3 says with the locale config
+- [x] Every row of `ACCEPTANCE.md` passes, on the device §6.2 names
+- [x] README and CLAUDE.md updated; HANDOVER.md up to date, and the plan's status table updated
 
 After the merge (T11):
 
-- [ ] The user's go-ahead
-- [ ] `v1.1.0` tagged on `main`, and the GitHub release has the signed APK, its SHA-256 and the certificate's digest
-- [ ] That APK installed on the phone over the accepted one, with the treatments kept
+- [x] The user's go-ahead
+- [x] `v1.1.0` tagged on `main`, and the GitHub release has the signed APK, its SHA-256 and the certificate's digest
+- [x] That APK installed on the phone over the accepted one, with the treatments kept
 
 ## 9. Open questions
 
