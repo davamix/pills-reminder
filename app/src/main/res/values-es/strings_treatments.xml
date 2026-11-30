@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Spanish of values/strings_treatments.xml, whose comments say what each text is (P9 SPEC §4.3.1). -->
+<resources>
+    <string name="treatments_title">Tratamientos</string>
+    <string name="treatments_new">Nuevo tratamiento</string>
+    <string name="treatments_starts">Empieza: %1$s</string>
+    <string name="treatments_ended">Detenido: %1$s</string>
+    <string name="treatments_finished">Terminado: %1$s</string>
+    <string name="treatments_empty_title">Aún no hay tratamientos</string>
+    <string name="treatments_empty_text">Un tratamiento agrupa los medicamentos recetados juntos. Crea uno para que te recuerde cada toma.</string>
+</resources>

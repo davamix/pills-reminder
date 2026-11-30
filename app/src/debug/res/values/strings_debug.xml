@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The debug tools (D-15, P5 SPEC §4.3.9): debug builds only. The wording is a suggestion; this file holds the final one. -->
-<resources>
+<!-- The debug tools (D-15, P5 SPEC §4.3.9): debug builds only. The wording is a suggestion; this file holds the final one.
+     They stay in English (NF-11), so Lint's translation check leaves them out (P9 SPEC §4.3.1). -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="debug_app_name">Pills debug</string>
     <string name="debug_title">Debug tools</string>
 

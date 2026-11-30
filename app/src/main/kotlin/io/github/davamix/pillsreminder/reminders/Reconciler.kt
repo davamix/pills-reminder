@@ -17,7 +17,7 @@ import java.time.Duration
 import java.time.Instant
 import java.time.ZonedDateTime
 
-/** Why a reconcile runs (P5 SPEC §4.3.2). Only the debug log uses it. */
+/** Why a reconcile runs (P5 SPEC §4.3.2). The debug log uses it, and `Reminders` prepares the shade on [APP_OPEN] (P9). */
 enum class ReconcileTrigger {
     APP_START,
     APP_OPEN,

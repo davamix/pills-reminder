@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Spanish of values/strings_home.xml, whose comments say what each text is (P9 SPEC §4.3.1). -->
+<resources>
+    <string name="home_title">Próximas tomas</string>
+    <string name="home_all_treatments">Todos los tratamientos</string>
+    <string name="home_new_treatment">Nuevo tratamiento</string>
+    <string name="home_settings">Ajustes</string>
+
+    <string name="home_due">Pendientes</string>
+    <string name="home_next">Próximas</string>
+    <string name="home_upcoming">Por empezar</string>
+
+    <string name="home_row_when">%1$s · %2$s</string>
+    <string name="home_row_progress">%1$s · %2$s de %3$s</string>
+    <!-- The count after a colon, so that it agrees with any number: "registradas: 1" (P9 T1). -->
+    <string name="home_row_progress_no_end">%1$s · registradas:\u00A0%2$s · sin\u00A0fin</string>
+    <string name="home_upcoming_starts">Empieza: %1$s · %2$s</string>
+
+    <string name="home_time_in">en\u00A0%1$s</string>
+    <string name="home_time_ago">hace\u00A0%1$s</string>
+    <string name="home_time_now">ahora</string>
+    <string name="home_minutes">%1$d\u00A0min</string>
+    <string name="home_hours">%1$d\u00A0h</string>
+    <string name="home_hours_minutes">%1$d\u00A0h\u00A0%2$d\u00A0min</string>
+    <plurals name="home_days">
+        <item quantity="one">%d\u00A0día</item>
+        <item quantity="other">%d\u00A0días</item>
+        <item quantity="many">%d\u00A0días</item>
+    </plurals>
+    <string name="home_days_hours">%1$s\u00A0%2$d\u00A0h</string>
+
+    <string name="home_taken">Tomada</string>
+    <string name="home_taken_early">Ya tomada</string>
+    <string name="home_taken_early_title">¿Marcar como tomada ahora?</string>
+    <string name="home_taken_early_confirm">%1$s, prevista: %2$s. Su recordatorio no sonará.</string>
+
+    <plurals name="home_check_warning">
+        <item quantity="one">Puede que los recordatorios no funcionen: %d ajuste por revisar.</item>
+        <item quantity="other">Puede que los recordatorios no funcionen: %d ajustes por revisar.</item>
+        <item quantity="many">Puede que los recordatorios no funcionen: %d ajustes por revisar.</item>
+    </plurals>
+    <string name="home_check_open">Revisar</string>
+
+    <string name="home_empty_title">No hay tratamientos activos ni por empezar.</string>
+    <string name="home_empty_text">Crea uno con Nuevo tratamiento.</string>
+</resources>

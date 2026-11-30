@@ -19,6 +19,11 @@ It is a reminder only. It doesn't give medical advice or check doses. It works o
 - **Takes:** Taken, Skipped or Missed. The time taken can be corrected, and each medicine's last answer changed.
 - **Reminder check:** what reminders need on the phone, with a button to each setting. It opens at the first launch, and stays in Settings.
 
+## What's new in 1.1
+
+- **Spanish:** every screen, dialog and reminder, and the reminders' category in Android's settings, in Spain's Spanish, with day and month names such as "lun 23 nov". The date picker's own texts too. What you type (names, doses, instructions, notes) is shown as you wrote it.
+- **Which language:** the app follows the phone's language: Spanish on a phone in Spanish, of any region, and English otherwise. Settings › Language opens Android's language setting for the app, to choose English or Spanish for this app only.
+
 ## Screenshots
 
 From the emulator, with the specification's example: Amoxicillin, 1 capsule every 8 hours for 7 days, and Atrovent, 3 puffs every 8 hours for 5 days.
@@ -35,9 +40,9 @@ A reminder in the notification shade:
 
 The app is installed from a computer; it isn't on Google Play. It needs Android 13 or later.
 
-1. Download `pills-reminder-1.0.0.apk` from the [releases](https://github.com/davamix/pills-reminder/releases). The release notes give its SHA-256, and the SHA-256 digest of its signing certificate.
+1. Download `pills-reminder-1.1.0.apk` from the [releases](https://github.com/davamix/pills-reminder/releases). The release notes give its SHA-256, and the SHA-256 digest of its signing certificate, the same for every version.
 2. On the phone, turn on USB debugging in the developer options; on a Xiaomi phone, also *Install via USB*.
-3. Install it with `adb install pills-reminder-1.0.0.apk`. A later version installs over it with `adb install -r`, keeping your treatments.
+3. Install it with `adb install pills-reminder-1.1.0.apk`. To update from 1.0.0, or any later version, use `adb install -r pills-reminder-1.1.0.apk`: it installs over it and keeps your treatments.
 4. Open it. The reminder check asks for permission to send notifications, then lists what's still missing: Android's battery optimisation, and, on a Xiaomi phone, HyperOS's Autostart, Floating notifications and Lock screen notifications. Each has a button to its setting. Home warns until everything is set.
 
 Reminders play at the phone's notification volume: check it isn't too low to hear.
@@ -51,5 +56,5 @@ With Android Studio 2026.1 or its JDK: `./gradlew build` compiles, runs the unit
 ## Documents
 
 - [Specification](docs/SPECIFICATION.md): what the app does.
-- [Implementation plan](docs/IMPLEMENTATION_PLAN.md): how it is built, in eight phases, each with its own specification and handover in [docs/phases/](docs/phases/).
-- [Acceptance record](docs/phases/P8-integration/ACCEPTANCE.md): how each requirement was checked on the phone before version 1.0.
+- [Implementation plan](docs/IMPLEMENTATION_PLAN.md): how it is built, in phases, each with its own specification and handover in [docs/phases/](docs/phases/): P1–P8 built 1.0, and P9 the Spanish translation of 1.1.
+- Acceptance records: how each requirement was checked on the phone before [version 1.0](docs/phases/P8-integration/ACCEPTANCE.md), and what [version 1.1](docs/phases/P9-spanish/ACCEPTANCE.md) adds.

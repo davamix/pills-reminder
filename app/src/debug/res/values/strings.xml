@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Tells the debug build apart from a release build installed next to it (P1-D2). -->
-    <string name="app_name">Pills Reminder (debug)</string>
+    <!-- Tells the debug build apart from a release build installed next to it (P1-D2). Untranslatable, like the app's
+         name (NF-11, P9 SPEC §4.3.1). -->
+    <string name="app_name" translatable="false">Pills Reminder (debug)</string>
 </resources>

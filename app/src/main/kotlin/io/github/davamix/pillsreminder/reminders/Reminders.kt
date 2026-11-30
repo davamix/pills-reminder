@@ -49,8 +49,15 @@ class Reminders(
         }
     }
 
-    /** Reconciles now: for the receivers, `MainActivity` and the debug screen. */
-    suspend fun reconcile(trigger: ReconcileTrigger): ReconcileResult = reconciler.reconcile(trigger)
+    /**
+     * Reconciles now: for the receivers, `MainActivity` and the debug screen. When the app comes to the front
+     * ([ReconcileTrigger.APP_OPEN]), it prepares the shade first, so the Reminders category's name in Android's settings
+     * follows a change of language: the process outlives that change, and [start] prepares only once (NF-12, P9 T2).
+     */
+    suspend fun reconcile(trigger: ReconcileTrigger): ReconcileResult {
+        if (trigger == ReconcileTrigger.APP_OPEN) shade.prepare()
+        return reconciler.reconcile(trigger)
+    }
 
     /**
      * Reconciles for a receiver of the system's broadcasts: the alarm, a restart, an update, a change of time. When the
