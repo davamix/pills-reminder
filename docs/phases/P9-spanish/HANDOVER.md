@@ -2,10 +2,10 @@
 
 | | |
 |---|---|
-| **Status** | In progress |
+| **Status** | In progress: all tasks before the merge done; pull request [#10](https://github.com/davamix/pills-reminder/pull/10) is waiting for the user to merge it |
 | **Spec** | [SPEC.md](SPEC.md), version v0.4 |
 | **Branch** | `phase/p9-spanish` |
-| **Last session** | 2026-11-29 |
+| **Last session** | 2026-11-30 |
 
 This document tracks the phase as it's built. Update it at the end of every session, so the next one can continue from here.
 
@@ -19,18 +19,19 @@ Start or continue phase P9 (Spanish translation and v1.1) of the pills reminder.
 1. Use the phase-start skill for P9. Read only docs/phases/P9-spanish/HANDOVER.md and SPEC.md; they contain everything needed.
 2. Carry on from "Next steps" in the handover. Work through the tasks in SPEC.md §7 in order, on branch phase/p9-spanish. Commit after each task, once the build passes.
 3. Follow SPEC.md. If something in it is wrong or unclear, stop and ask me before changing course. Record every decision or deviation in the handover.
-4. T1–T9 are done, and T10 but for L7 and the pull request. L7 is the user's day of use of 1.1.0 in Spanish, from 29 November at 12:20: ask me what I read and anything to change, and record it in ACCEPTANCE.md (times and conditions only, no treatment from real use). Wording changes go into the values-es/ files, with the gallery again for the screens they change. The phone has the release build 1.1.0 with my treatments: ask before changing anything on it. If the app's code changes, the release build again and the instrumented suites on both devices. The keystore's password never goes in the repo or in your output. Tag and release only after I've merged the pull request and said go (T11).
-5. Before the session ends, or once T1–T10 are done, use the handover skill. When the done criteria before the pull request pass, open the pull request and wait for me to merge it.
+4. T1–T10 are done, and pull request #10 is open: it may have been merged, or have review comments, by now. Deal with any comments on the phase branch. After the merge, T11: the release skill for 1.1.0, only once I've said go; then the phase-close skill. The phone has the release build 1.1.0 with my treatments: ask before changing anything on it. The keystore's password never goes in the repo or in your output.
+5. Before the session ends, use the handover skill (or, after the merge, phase-close).
 ```
 
 ## Current state
 
-T1–T9 are done, pushed to `phase/p9-spanish`; no pull request yet. The app is in Spanish on a Spanish phone, follows Android's language setting for the app, and its Reminders category's name follows each change when the app opens. HyperOS has no menu to Android's language screen for an app (T2), so Settings has a Language line that opens it (T4, SPEC v0.3). Every screen is drawn in Spanish at font scales 1, 1.4 and 2 (T5, T6), with four layout fixes, and the user found the wording correct (T7). `./gradlew build` passes (`:app` 270 tests, `:core` 177); every instrumented test passes on the emulator in English and on the phone in Spanish, 61 each (T8). The signed release build of 1.1.0 (`22b431d`) is installed on the phone over 1.0.0, with the user's treatments, and L1–L6 pass (`ACCEPTANCE.md`). Next: L7, the user's day of use in Spanish, then the documents and the pull request (T10).
+T1–T10 are done; pull request [#10](https://github.com/davamix/pills-reminder/pull/10) is open, CI passed on `118788a` (run 46474494552). The app is in Spanish on a Spanish phone, follows Android's language setting for the app, which Settings' Language line opens (HyperOS has no menu to it), and its Reminders category's name follows each change when the app opens. Every screen is drawn in Spanish at font scales 1, 1.4 and 2, with four layout fixes, and the user found the wording correct (T7). `./gradlew build` passes (`:app` 270 tests, `:core` 177); every instrumented test passes on the emulator in English and on the phone in Spanish, 61 each (T8, at `e1fbf28`). The signed release build 1.1.0 (`22b431d`) is on the phone over 1.0.0 with the user's treatments, and every row of `ACCEPTANCE.md` passes, L7 included (30 November). README, CLAUDE.md and SPEC v0.4 are done. Left: the merge, then the release (T11) and `phase-close`.
 
 ## Next steps
 
-1. T10, L7: the user uses 1.1.0 in Spanish from 29 November at 12:20 to 30 November (set up on 29 November: the release build is on the phone, nothing else to change). On 30 November, ask the user what they read and anything to change; check with `pkg=$release_pkg app_events "11-29 12:20"` that the reminders of that day alerted, as a record of the day, not a timing check (Q3). Wording changes go into `values-es/`, with `TranslationsTest` and `./gradlew build`, and the gallery again for the screens they change. Write L7 in `ACCEPTANCE.md`, and set its status.
-2. The pull request: if the app's code changes after L7, the release build again (T9's checks) and the instrumented suites on both devices. Then the `handover` skill, which opens the pull request when the done criteria pass. README, CLAUDE.md and SPEC v0.4 are done (T10).
+1. Wait for the user to merge #10; deal with any review comments on the phase branch first (the `handover` skill's CI wait after each push).
+2. After the merge, with the user's go-ahead, T11: the `release` skill for 1.1.0, from `main`. It builds the APK again from the merged commit (a new SHA-256, the same key `d28df13a…a5e7`), shows the release notes first, tags `v1.1.0`, publishes the GitHub release, and installs it on the phone over the accepted build, keeping the treatments. Record the release in `ACCEPTANCE.md`'s header, as P8 did.
+3. Then the `phase-close` skill: P9 `Done` in plan §5.1, SPEC §8 ticked, and the skills review, with Known issues' three items for it (op 10021's first grant, HyperOS's list of blocked installs, the Write and Edit tools and `\u00A0`).
 
 ## Tasks
 
@@ -47,7 +48,7 @@ The task IDs come from SPEC.md §7.
 | T7 | Done | The user reviewed T5's and T6's sheets and the `values-es/` files: correct as they are, no change (Decisions) |
 | T8 | Done | `SpanishTextsTest`, 9 tests, 8 deliberate bugs caught; four English literals read from the resources; `EditStartedTreatmentTest`'s keyboard closed; every instrumented test passes on the emulator (English) and the phone (Spanish), 61 each |
 | T9 | Done | Release build 1.1.0 (`22b431d`, SHA-256 `9319b040…69fd`), signed with 1.0.0's key, manifest with the locale config; installed on the phone over 1.0.0 with the user's treatments; L1–L5 on the phone and L6 on the emulator pass (`ACCEPTANCE.md`) |
-| T10 | In progress | README and CLAUDE.md done; SPEC v0.4 folds in T1–T9's deviations (Q5); L7, the user's day of use, from 29 November at 12:20, then the pull request |
+| T10 | In review | L7 passes (the user's day of use, no wording change); `ACCEPTANCE.md` complete; README and CLAUDE.md; SPEC v0.4; pull request [#10](https://github.com/davamix/pills-reminder/pull/10) |
 | T11 | To do | After the merge, with the go-ahead: the release |
 
 ## Decisions and deviations
@@ -125,6 +126,13 @@ None: no earlier phase left anything for P9, and P9 leaves nothing for later.
 ## Session log
 
 Newest first.
+
+### 2026-11-30 (T10, handover)
+
+- Done: L7. The user used 1.1.0 in Spanish from 29 November at 12:20 to 30 November and found the app's and the reminders' texts correct, the rest working as before; no wording change. The phone's events for the app (times only) recorded the day's reminder alerting at 21:00:02.2 and repeating at +10, +20 and +30 minutes, and four removals after the user's answers. `ACCEPTANCE.md` complete: every row passes.
+- Checks: `ktlintFormat`, then `./gradlew build`: passes, `:app` 270 unit tests and `:core` 177, no failures, no Lint finding. Instrumented tests not run again: the last full runs, 61 of 61 on both devices, were on `e1fbf28`; since then only the version and documents changed. Manifests and dependencies as on 29 November (same as `main`).
+- Pull request [#10](https://github.com/davamix/pills-reminder/pull/10) opened; CI passed on `118788a` (run 46474494552).
+- Device state left behind: none changed today; the phone was only read (`app_events`).
 
 ### 2026-11-29 (handover)
 
