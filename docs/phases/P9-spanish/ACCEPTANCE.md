@@ -2,13 +2,13 @@
 
 | | |
 |---|---|
-| **Status** | In progress: L1–L6 pass (2026-11-29); L7, a day of use, to do |
+| **Status** | Every requirement passes, as each row of §4 says (2026-11-30) |
 | **App** | Version 1.1.0 (`versionCode` 2), release build, signed |
 | **Commit** | The app's code as of `22b431d` ("P9 T9: version 1.1.0, versionCode 2") |
 | **APK SHA-256** | `9319b0400095e7029bde498d9658437e79ee909a3e24c3794eff0f01f53069fd`: the build checked here, from `22b431d`, installed on the phone over 1.0.0 on 29 November at 11:52 (L1) and on the emulator (L6) |
 | **Certificate** | `CN=Pills Reminder`, RSA 4096; SHA-256 digest `d28df13a9531debbba7c7d73eb2305121cea03bce885157ae533b4c4a263a5e7`, the same key as 1.0.0 |
 | **Specification** | [SPECIFICATION.md](../../SPECIFICATION.md) v0.16 |
-| **How** | [P9 SPEC](SPEC.md) §6.2: checks L1–L7 |
+| **How** | [P9 SPEC](SPEC.md) v0.4, §6.2: checks L1–L7 |
 
 This record says how each requirement that release 1.1.0 adds or changes was checked: by the automated tests of P9, and by hand, on the phone, with the signed release build. The requirements 1.0.0 accepted are in [P8's record](../P8-integration/ACCEPTANCE.md); 1.1.0 changes no reminder timing. The repository is public, so this record holds times and conditions only: no treatment from real use, and no device serial number.
 
@@ -48,7 +48,7 @@ At the app's code with its tests (`e1fbf28`; `22b431d` changes only the version)
 | NF-8 | English or Spanish; text in resources; the 24-hour setting; day and month names in the UI's language | P6, P9 | L2, L4, L6 | 2026-11-29 | Pass |
 | NF-11 | Every text in Spanish, the libraries' too; the user's texts as written; the debug tools in English | P9 | L1, L2, L3 | 2026-11-29 | Pass |
 | NF-12 | Spanish for a Spanish phone, English for any other language; Android's setting for the app, opened from Settings | P9 | L1, L4, L6 | 2026-11-29 | Pass; reminders already in the shade keep their language until posted again (L4) |
-| NF-13 | Spain's Spanish with "tú"; the settings' names as the phone shows them | P9 (the user's review, T7) | L2, L7 | 2026-11-29 | L2 passes; L7 to do |
+| NF-13 | Spain's Spanish with "tú"; the settings' names as the phone shows them | P9 (the user's review, T7) | L2, L7 | 2026-11-30 | Pass |
 | NF-14 | Every screen meets NF-7 in Spanish, at large font sizes too | P9 (galleries, T5 and T6) | L5 | 2026-11-29 | Pass |
 
 ## 5. Checks
@@ -114,6 +114,16 @@ The system's font scale at 1.4, HyperOS's "big" font, then back to 1.0 (NF-14, N
 **Result:** pass.
 
 **Afterwards:** the test treatment deleted (its reminders and alarm with it); the Treatments list again as before L1; the font scale 1.0, the light theme and the app's language `[]`, as found.
+
+### L7. A day of use in Spanish (29 November 12:20 to 30 November 18:30)
+
+The user used 1.1.0, the build of §2, as usual, with the phone in Spanish, and read the app's screens and its reminders of that day (NF-13, NF-11; Q3: no alert timing).
+
+**The user's reading:** the texts of the app and of its reminders were correct, and the rest of the app worked as before. No wording changed, so the files are those of the user's review (T7) and of L1–L6.
+
+**The phone's record of the day,** from Android's events for the app, times only: one reminder of the user's, for 21:00 on 29 November, alerted at 21:00:02.2 with sound and without vibration, and again at 21:10:02.8, 21:20:02.3 and 21:30:02.7 while unanswered (RM-5); each time, the app's alarm had woken the phone less than a second before. The user's answers in the app removed reminders from the shade four times.
+
+**Result:** pass.
 
 ### L6. The emulator: English, any other language, Spanish (2026-11-29)
 
